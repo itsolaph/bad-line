@@ -29,6 +29,7 @@ EXTRACT_MODEL = os.environ.get("BADLINE_EXTRACT_MODEL", "deepseek/deepseek-v4.1-
 REWRITE_MODEL = os.environ.get("BADLINE_REWRITE_MODEL", "google/gemini-4-hydrogen")
 MAX_REWRITES = int(os.environ.get("BADLINE_MAX_REWRITES", "3"))
 PROBE_SEEDS = int(os.environ.get("BADLINE_PROBE_SEEDS", "2"))
+FIRST_CANDIDATES = int(os.environ.get("BADLINE_FIRST_CANDIDATES", "2"))
 
 
 def _load_connectors():
@@ -419,15 +420,23 @@ def norm_size(s):
     return t or None
 
 
+CLOSING = {"nothing else", "thats all", "that is all", "thats it", "that is it", "thats everything",
+           "that is everything", "nothing more", "thats the order", "that is the order"}
+
+
 def _concepts(item):
     out = []
     for m in item.get("modifiers") or []:
+        if " ".join(_norm_str(m)) in CLOSING:
+            continue
         c, n = concept(m, False)
-        if c:
+        if c and not any(c == o[0] and n == o[1] for o in out):
             out.append([c, n, m])
     for m in item.get("negations") or []:
+        if " ".join(_norm_str(m)) in CLOSING:
+            continue
         c, n = concept(m, True)
-        if c:
+        if c and not any(c == o[0] and n == o[1] for o in out):
             out.append([c, n, m])
     return out
 
@@ -504,6 +513,12 @@ def compare_item(L, E, idx):
             continue
         if not n and (c <= ({Ls} if Ls else set()) or c <= Li):
             continue
+        # a second mention of something already matched: same polarity is just repetition, opposite is a flip
+        dup = [i for i in match if _concept_score(Lc[i][0], c) > 0 and _digits(Lc[i][0]) == _digits(c)]
+        if dup:
+            if any(Lc[i][1] != n for i in dup) and not any(Lc[i][1] == n for i in dup):
+                diffs.append(dict(item=idx, field="negations", kind="negation_flip", expected=Lc[dup[0]][2], got=label))
+            continue
         diffs.append(dict(item=idx, field=("negations" if n else "modifiers"),
                           kind=("negation_inserted" if n else "modifier_inserted"), expected=None, got=label))
     return diffs
@@ -570,7 +585,12 @@ def diff_text(diffs):
 # ------------------------------------------------------------------ orders
 def load_orders():
     with open(os.path.join(FIX, "orders.json")) as f:
-        return json.load(f)["orders"]
+        orders = json.load(f)["orders"]
+    extra = os.path.join(FIX, "orders_test2.json")
+    if os.path.exists(extra):
+        with open(extra) as f:
+            orders += json.load(f)["orders"]
+    return orders
 
 
 # ------------------------------------------------------------------ logging
@@ -606,13 +626,13 @@ What helps a recognizer on a bad line:
 - If you get notes about earlier tries, fix exactly what got lost or flipped and keep what worked."""
 
 
-def rewrite(original, locked, feedback):
+def rewrite(original, locked, feedback, temperature=0.3):
     user = "Customer's message:\n%s\n\nLocked order (must come through exactly, nothing added):\n%s" % (
         original, json.dumps(locked))
     if feedback:
         user += "\n\nNotes from earlier tries:\n- " + "\n- ".join(feedback)
     return chat(REWRITE_MODEL, [{"role": "system", "content": REWRITE_RULES}, {"role": "user", "content": user}],
-                schema=REWRITE_SCHEMA, temperature=0.3, max_tokens=6000, reasoning={"effort": "low"})
+                schema=REWRITE_SCHEMA, temperature=temperature, max_tokens=6000, reasoning={"effort": "low"})
 
 
 def listen(wav, locked):
@@ -676,22 +696,40 @@ def run_agent(order, clean_wav, run_id, log_path, pool, on_event=None):
     fut_orig = pool.submit(probe, clean_wav, oid, locked, ref_D, key + "_orig", pool)
     feedback, attempts, first_result_s, orig_res = [], [], None, None
     for k in range(1, MAX_REWRITES + 1):
-        rw = rewrite(order["spoken_text"], locked, feedback if k > 1 else [])
-        script = re.sub(r"\s+", " ", rw["script"]).strip()
-        g_fut = pool.submit(lambda s=script: compare(locked, extract(s)))
-        t_fut = pool.submit(tts, script, voice)
-        guard = g_fut.result()
-        if not guard["exact"]:
-            emit("rewrite_rejected", attempt=k, script=script, guard=diff_text(guard["diffs"]), changes=rw["changes"])
-            attempts.append(dict(attempt=k, script=script, guard_ok=False, guard=diff_text(guard["diffs"])))
-            feedback.append("Try %d was thrown away before sending. Read as plain text, the script %s. It has to say "
-                            "the locked order exactly." % (k, "; ".join(diff_text(guard["diffs"]))))
+        # try 1 drafts N candidates in parallel and sends the first that passes the text guard,
+        # so one rejected draft doesn't cost a whole extra round trip before the first verified result
+        n_cand = FIRST_CANDIDATES if k == 1 else 1
+        fb = feedback if k > 1 else []
+        rws = list(pool.map(lambda i: rewrite(order["spoken_text"], locked, fb, temperature=0.3 + 0.4 * i),
+                            range(n_cand)))
+        scripts = [re.sub(r"\s+", " ", r["script"]).strip() for r in rws]
+        g_futs = [pool.submit(lambda s=s: compare(locked, extract(s))) for s in scripts]
+        t_fut = pool.submit(tts, scripts[0], voice)
+        chosen_i, rejected = None, []
+        for i, gf in enumerate(g_futs):
+            g = gf.result()
+            if g["exact"]:
+                chosen_i = i
+                break
+            rejected.append((i, g))
+        for i, g in rejected:
+            label = "%d%s" % (k, "abc"[i] if n_cand > 1 else "")
+            emit("rewrite_rejected", attempt=k, candidate=i, script=scripts[i], guard=diff_text(g["diffs"]),
+                 changes=rws[i]["changes"])
+            attempts.append(dict(attempt=k, candidate=i, script=scripts[i], guard_ok=False, guard=diff_text(g["diffs"])))
+            feedback.append("Draft %s was thrown away before sending. Read as plain text, the script %s. It has to "
+                            "say the locked order exactly." % (label, "; ".join(diff_text(g["diffs"]))))
+        if chosen_i is None:
             try:
                 t_fut.result()
             except Exception:
                 pass
             continue
-        mp3, cached = t_fut.result()
+        rw, script = rws[chosen_i], scripts[chosen_i]
+        if chosen_i == 0:
+            mp3, cached = t_fut.result()
+        else:
+            mp3, cached = tts(script, voice)
         wav = os.path.join(DATA, "audio", "%s_a%d.wav" % (key, k))
         with tempfile.TemporaryDirectory(dir=os.path.join(DATA, "tmp")) as td:
             decode_norm(mp3, wav, td)
