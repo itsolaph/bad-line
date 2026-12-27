@@ -1,6 +1,4 @@
-.cache/
-.build.log
+data/
+connectors.json
 __pycache__/
 *.pyc
-.env
-*.tmp
