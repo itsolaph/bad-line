@@ -1,0 +1,153 @@
+{
+  "provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+  "model": "elevenlabs/eleven-multilingual-v2",
+  "calls": [
+    {
+      "tag": "c01",
+      "voice": "george",
+      "chars": 73,
+      "cached": true
+    },
+    {
+      "tag": "c02",
+      "voice": "sarah",
+      "chars": 76,
+      "cached": true
+    },
+    {
+      "tag": "c03",
+      "voice": "brian",
+      "chars": 89,
+      "cached": true
+    },
+    {
+      "tag": "c04",
+      "voice": "lily",
+      "chars": 95,
+      "cached": true
+    },
+    {
+      "tag": "c05",
+      "voice": "george",
+      "chars": 109,
+      "cached": true
+    },
+    {
+      "tag": "c06",
+      "voice": "sarah",
+      "chars": 78,
+      "cached": true
+    },
+    {
+      "tag": "t01",
+      "voice": "brian",
+      "chars": 88,
+      "cached": true
+    },
+    {
+      "tag": "t02",
+      "voice": "lily",
+      "chars": 92,
+      "cached": true
+    },
+    {
+      "tag": "t03",
+      "voice": "george",
+      "chars": 87,
+      "cached": true
+    },
+    {
+      "tag": "t04",
+      "voice": "sarah",
+      "chars": 121,
+      "cached": true
+    },
+    {
+      "tag": "t05",
+      "voice": "brian",
+      "chars": 101,
+      "cached": true
+    },
+    {
+      "tag": "t06",
+      "voice": "lily",
+      "chars": 89,
+      "cached": true
+    },
+    {
+      "tag": "t07",
+      "voice": "george",
+      "chars": 107,
+      "cached": true
+    },
+    {
+      "tag": "t08",
+      "voice": "sarah",
+      "chars": 98,
+      "cached": true
+    },
+    {
+      "tag": "t09",
+      "voice": "brian",
+      "chars": 69,
+      "cached": true
+    },
+    {
+      "tag": "t10",
+      "voice": "lily",
+      "chars": 108,
+      "cached": true
+    },
+    {
+      "tag": "babble00",
+      "voice": "adam",
+      "chars": 78,
+      "cached": true
+    },
+    {
+      "tag": "babble01",
+      "voice": "alice",
+      "chars": 88,
+      "cached": true
+    },
+    {
+      "tag": "babble02",
+      "voice": "chris",
+      "chars": 85,
+      "cached": true
+    },
+    {
+      "tag": "babble03",
+      "voice": "jessica",
+      "chars": 85,
+      "cached": true
+    },
+    {
+      "tag": "babble04",
+      "voice": "will",
+      "chars": 84,
+      "cached": true
+    },
+    {
+      "tag": "babble05",
+      "voice": "laura",
+      "chars": 73,
+      "cached": true
+    },
+    {
+      "tag": "babble06",
+      "voice": "roger",
+      "chars": 86,
+      "cached": true
+    },
+    {
+      "tag": "babble07",
+      "voice": "matilda",
+      "chars": 81,
+      "cached": true
+    }
+  ],
+  "chars_billed_this_run": 0,
+  "chars_total_all_texts": 2140,
+  "note": "all texts synthesized once (first run billed 2140 chars); reruns use .cache/tts"
+}

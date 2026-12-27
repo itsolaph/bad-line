@@ -1,0 +1,1620 @@
+{
+  "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+  "tts_model": "elevenlabs/eleven-multilingual-v2",
+  "sample_rate": 16000,
+  "pcm": "s16le mono",
+  "clean_target_active_dbfs": -20.0,
+  "cafe_relative_levels_db": {
+    "babble_db": 0.0,
+    "clatter_db": -9.0,
+    "pink_db": -15.0
+  },
+  "pink_rms_dbfs_at_amplitude_1": -13.97,
+  "files": [
+    {
+      "file": "clean/c01.wav",
+      "order_id": "c01",
+      "split": "calib",
+      "condition": "clean",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.43,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.52,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.705,
+      "peak_dbfs": -1.41,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/c01_cafe.wav",
+      "order_id": "c01",
+      "split": "calib",
+      "condition": "cafe",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.43,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.84,
+      "active_rms_dbfs": -19.84,
+      "active_fraction": 1.0,
+      "peak_dbfs": -1.42,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 4158198198,
+      "babble_offset_s": 1.697,
+      "clatter_offset_s": 21.846,
+      "pink_seed": 2010714551,
+      "noise_gain_db": -4.328,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/c01_bad_line.wav",
+      "order_id": "c01",
+      "split": "calib",
+      "condition": "bad_line",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.44,
+      "sample_rate": 16000,
+      "rms_dbfs": -25.38,
+      "active_rms_dbfs": -25.09,
+      "active_fraction": 0.934,
+      "peak_dbfs": -6.38,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 4169491628,
+      "babble_offset_s": 29.194,
+      "noise_gain_db": -0.728,
+      "pre_codec_gain_db": -1.8,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          0.905,
+          0.985
+        ],
+        [
+          3.714,
+          3.89
+        ],
+        [
+          4.393,
+          4.553
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/c02.wav",
+      "order_id": "c02",
+      "split": "calib",
+      "condition": "clean",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.561,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.47,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.712,
+      "peak_dbfs": -6.8,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/c02_cafe.wav",
+      "order_id": "c02",
+      "split": "calib",
+      "condition": "cafe",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.561,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.89,
+      "active_rms_dbfs": -19.89,
+      "active_fraction": 1.0,
+      "peak_dbfs": -4.71,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 3804864107,
+      "babble_offset_s": 1.71,
+      "clatter_offset_s": 15.191,
+      "pink_seed": 1657380460,
+      "noise_gain_db": -4.465,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/c02_bad_line.wav",
+      "order_id": "c02",
+      "split": "calib",
+      "condition": "bad_line",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.58,
+      "sample_rate": 16000,
+      "rms_dbfs": -24.53,
+      "active_rms_dbfs": -24.24,
+      "active_fraction": 0.935,
+      "peak_dbfs": -7.23,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 1852997394,
+      "babble_offset_s": 18.35,
+      "noise_gain_db": -0.288,
+      "pre_codec_gain_db": -0.7,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          1.149,
+          1.333
+        ],
+        [
+          1.643,
+          1.779
+        ],
+        [
+          2.47,
+          2.59
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/c03.wav",
+      "order_id": "c03",
+      "split": "calib",
+      "condition": "clean",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.274,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.34,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.734,
+      "peak_dbfs": -3.16,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/c03_cafe.wav",
+      "order_id": "c03",
+      "split": "calib",
+      "condition": "cafe",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.274,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.79,
+      "active_rms_dbfs": -19.79,
+      "active_fraction": 1.0,
+      "peak_dbfs": -1.71,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 3612085909,
+      "babble_offset_s": 18.345,
+      "clatter_offset_s": 25.216,
+      "pink_seed": 1464602262,
+      "noise_gain_db": -5.53,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/c03_bad_line.wav",
+      "order_id": "c03",
+      "split": "calib",
+      "condition": "bad_line",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.3,
+      "sample_rate": 16000,
+      "rms_dbfs": -26.07,
+      "active_rms_dbfs": -25.68,
+      "active_fraction": 0.913,
+      "peak_dbfs": -8.66,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 1161487282,
+      "babble_offset_s": 8.5,
+      "noise_gain_db": -0.13,
+      "pre_codec_gain_db": -1.5,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          1.986,
+          2.187
+        ],
+        [
+          2.638,
+          2.791
+        ],
+        [
+          3.504,
+          3.644
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/c04.wav",
+      "order_id": "c04",
+      "split": "calib",
+      "condition": "clean",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.214,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.2,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.758,
+      "peak_dbfs": -3.46,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/c04_cafe.wav",
+      "order_id": "c04",
+      "split": "calib",
+      "condition": "cafe",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.214,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.7,
+      "active_rms_dbfs": -19.7,
+      "active_fraction": 1.0,
+      "peak_dbfs": -2.65,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 3752201657,
+      "babble_offset_s": 17.056,
+      "clatter_offset_s": 27.475,
+      "pink_seed": 1604718010,
+      "noise_gain_db": -5.206,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/c04_bad_line.wav",
+      "order_id": "c04",
+      "split": "calib",
+      "condition": "bad_line",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.24,
+      "sample_rate": 16000,
+      "rms_dbfs": -25.5,
+      "active_rms_dbfs": -25.27,
+      "active_fraction": 0.949,
+      "peak_dbfs": -5.27,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 358733972,
+      "babble_offset_s": 4.17,
+      "noise_gain_db": 0.031,
+      "pre_codec_gain_db": -1.4,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          1.019,
+          1.165
+        ],
+        [
+          2.349,
+          2.479
+        ],
+        [
+          3.979,
+          4.064
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/c05.wav",
+      "order_id": "c05",
+      "split": "calib",
+      "condition": "clean",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 7.364,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.66,
+      "active_rms_dbfs": -20.05,
+      "active_fraction": 0.69,
+      "peak_dbfs": -1.0,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/c05_cafe.wav",
+      "order_id": "c05",
+      "split": "calib",
+      "condition": "cafe",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 7.364,
+      "sample_rate": 16000,
+      "rms_dbfs": -20.63,
+      "active_rms_dbfs": -20.63,
+      "active_fraction": 1.0,
+      "peak_dbfs": -1.03,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 1193935756,
+      "babble_offset_s": 8.21,
+      "clatter_offset_s": 6.103,
+      "pink_seed": 1193935756,
+      "noise_gain_db": -5.162,
+      "master_gain_db": -0.6,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/c05_bad_line.wav",
+      "order_id": "c05",
+      "split": "calib",
+      "condition": "bad_line",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 7.38,
+      "sample_rate": 16000,
+      "rms_dbfs": -26.78,
+      "active_rms_dbfs": -26.51,
+      "active_fraction": 0.94,
+      "peak_dbfs": -6.68,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 3255205804,
+      "babble_offset_s": 17.312,
+      "noise_gain_db": -0.147,
+      "pre_codec_gain_db": -2.5,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          0.784,
+          0.974
+        ],
+        [
+          1.434,
+          1.614
+        ],
+        [
+          2.173,
+          2.31
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/c06.wav",
+      "order_id": "c06",
+      "split": "calib",
+      "condition": "clean",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.378,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.34,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.735,
+      "peak_dbfs": -6.2,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/c06_cafe.wav",
+      "order_id": "c06",
+      "split": "calib",
+      "condition": "cafe",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.378,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.77,
+      "active_rms_dbfs": -19.77,
+      "active_fraction": 1.0,
+      "peak_dbfs": -4.61,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 1466787235,
+      "babble_offset_s": 5.047,
+      "clatter_offset_s": 24.825,
+      "pink_seed": 1466787235,
+      "noise_gain_db": -5.269,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/c06_bad_line.wav",
+      "order_id": "c06",
+      "split": "calib",
+      "condition": "bad_line",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.4,
+      "sample_rate": 16000,
+      "rms_dbfs": -24.16,
+      "active_rms_dbfs": -23.86,
+      "active_fraction": 0.933,
+      "peak_dbfs": -4.1,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 2522906411,
+      "babble_offset_s": 6.168,
+      "noise_gain_db": -0.154,
+      "pre_codec_gain_db": 0.0,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          0.882,
+          1.005
+        ],
+        [
+          1.675,
+          1.812
+        ],
+        [
+          3.937,
+          4.089
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t01.wav",
+      "order_id": "t01",
+      "split": "test",
+      "condition": "clean",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.901,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.25,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.749,
+      "peak_dbfs": -2.11,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t01_cafe.wav",
+      "order_id": "t01",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.901,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.71,
+      "active_rms_dbfs": -19.71,
+      "active_fraction": 1.0,
+      "peak_dbfs": -2.46,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 1777819980,
+      "babble_offset_s": 13.283,
+      "clatter_offset_s": 26.762,
+      "pink_seed": 1777819980,
+      "noise_gain_db": -4.937,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t01_bad_line.wav",
+      "order_id": "t01",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.92,
+      "sample_rate": 16000,
+      "rms_dbfs": -25.85,
+      "active_rms_dbfs": -25.59,
+      "active_fraction": 0.943,
+      "peak_dbfs": -6.89,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 1608145965,
+      "babble_offset_s": 2.288,
+      "noise_gain_db": 0.162,
+      "pre_codec_gain_db": -1.2,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          1.544,
+          1.657
+        ],
+        [
+          2.162,
+          2.358
+        ],
+        [
+          4.297,
+          4.402
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t02.wav",
+      "order_id": "t02",
+      "split": "test",
+      "condition": "clean",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.509,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.19,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.76,
+      "peak_dbfs": -2.83,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t02_cafe.wav",
+      "order_id": "t02",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.509,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.71,
+      "active_rms_dbfs": -19.71,
+      "active_fraction": 1.0,
+      "peak_dbfs": -2.97,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 4180530901,
+      "babble_offset_s": 10.247,
+      "clatter_offset_s": 0.903,
+      "pink_seed": 2033047254,
+      "noise_gain_db": -5.215,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t02_bad_line.wav",
+      "order_id": "t02",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.52,
+      "sample_rate": 16000,
+      "rms_dbfs": -26.1,
+      "active_rms_dbfs": -25.87,
+      "active_fraction": 0.949,
+      "peak_dbfs": -7.48,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 2171708010,
+      "babble_offset_s": 30.278,
+      "noise_gain_db": -0.637,
+      "pre_codec_gain_db": -2.9,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          0.39,
+          0.507
+        ],
+        [
+          1.488,
+          1.579
+        ],
+        [
+          2.7,
+          2.825
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t03.wav",
+      "order_id": "t03",
+      "split": "test",
+      "condition": "clean",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.11,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.77,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.666,
+      "peak_dbfs": -2.91,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t03_cafe.wav",
+      "order_id": "t03",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.11,
+      "sample_rate": 16000,
+      "rms_dbfs": -20.11,
+      "active_rms_dbfs": -20.11,
+      "active_fraction": 1.0,
+      "peak_dbfs": -2.21,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 2323709480,
+      "babble_offset_s": 28.303,
+      "clatter_offset_s": 24.061,
+      "pink_seed": 176225833,
+      "noise_gain_db": -5.739,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t03_bad_line.wav",
+      "order_id": "t03",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.12,
+      "sample_rate": 16000,
+      "rms_dbfs": -25.47,
+      "active_rms_dbfs": -25.19,
+      "active_fraction": 0.938,
+      "peak_dbfs": -7.22,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 3627390239,
+      "babble_offset_s": 4.903,
+      "noise_gain_db": -0.174,
+      "pre_codec_gain_db": -1.2,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          0.814,
+          0.914
+        ],
+        [
+          2.994,
+          3.211
+        ],
+        [
+          4.123,
+          4.242
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t04.wav",
+      "order_id": "t04",
+      "split": "test",
+      "condition": "clean",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 8.356,
+      "sample_rate": 16000,
+      "rms_dbfs": -20.95,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.803,
+      "peak_dbfs": -6.58,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t04_cafe.wav",
+      "order_id": "t04",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 8.356,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.52,
+      "active_rms_dbfs": -19.52,
+      "active_fraction": 1.0,
+      "peak_dbfs": -5.37,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 4257131258,
+      "babble_offset_s": 13.86,
+      "clatter_offset_s": 27.467,
+      "pink_seed": 2109647611,
+      "noise_gain_db": -4.98,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t04_bad_line.wav",
+      "order_id": "t04",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 8.38,
+      "sample_rate": 16000,
+      "rms_dbfs": -24.27,
+      "active_rms_dbfs": -24.09,
+      "active_fraction": 0.959,
+      "peak_dbfs": -4.98,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 1837395773,
+      "babble_offset_s": 18.618,
+      "noise_gain_db": -0.117,
+      "pre_codec_gain_db": -0.6,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          0.739,
+          0.82
+        ],
+        [
+          4.505,
+          4.625
+        ],
+        [
+          6.01,
+          6.166
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t05.wav",
+      "order_id": "t05",
+      "split": "test",
+      "condition": "clean",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.867,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.46,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.714,
+      "peak_dbfs": -1.01,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t05_cafe.wav",
+      "order_id": "t05",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.867,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.84,
+      "active_rms_dbfs": -19.84,
+      "active_fraction": 1.0,
+      "peak_dbfs": -1.33,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 972817406,
+      "babble_offset_s": 10.902,
+      "clatter_offset_s": 20.231,
+      "pink_seed": 972817406,
+      "noise_gain_db": -4.873,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t05_bad_line.wav",
+      "order_id": "t05",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.88,
+      "sample_rate": 16000,
+      "rms_dbfs": -26.87,
+      "active_rms_dbfs": -26.65,
+      "active_fraction": 0.951,
+      "peak_dbfs": -8.16,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 2281003808,
+      "babble_offset_s": 11.807,
+      "noise_gain_db": 0.143,
+      "pre_codec_gain_db": -2.6,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          1.418,
+          1.509
+        ],
+        [
+          3.008,
+          3.112
+        ],
+        [
+          3.779,
+          3.927
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t06.wav",
+      "order_id": "t06",
+      "split": "test",
+      "condition": "clean",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.214,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.54,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.7,
+      "peak_dbfs": -5.22,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t06_cafe.wav",
+      "order_id": "t06",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.214,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.98,
+      "active_rms_dbfs": -19.98,
+      "active_fraction": 1.0,
+      "peak_dbfs": -3.98,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 2017098800,
+      "babble_offset_s": 0.274,
+      "clatter_offset_s": 5.991,
+      "pink_seed": 2017098800,
+      "noise_gain_db": -4.609,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t06_bad_line.wav",
+      "order_id": "t06",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.24,
+      "sample_rate": 16000,
+      "rms_dbfs": -25.28,
+      "active_rms_dbfs": -24.91,
+      "active_fraction": 0.92,
+      "peak_dbfs": -7.25,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 1582415065,
+      "babble_offset_s": 33.174,
+      "noise_gain_db": -0.358,
+      "pre_codec_gain_db": -1.4,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          0.528,
+          0.724
+        ],
+        [
+          1.594,
+          1.758
+        ],
+        [
+          2.812,
+          3.007
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t07.wav",
+      "order_id": "t07",
+      "split": "test",
+      "condition": "clean",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 7.703,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.46,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.714,
+      "peak_dbfs": -1.92,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t07_cafe.wav",
+      "order_id": "t07",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 7.703,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.91,
+      "active_rms_dbfs": -19.91,
+      "active_fraction": 1.0,
+      "peak_dbfs": -2.05,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 363625857,
+      "babble_offset_s": 12.706,
+      "clatter_offset_s": 7.686,
+      "pink_seed": 363625857,
+      "noise_gain_db": -5.133,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t07_bad_line.wav",
+      "order_id": "t07",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "george",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 7.72,
+      "sample_rate": 16000,
+      "rms_dbfs": -27.03,
+      "active_rms_dbfs": -26.78,
+      "active_fraction": 0.943,
+      "peak_dbfs": -8.32,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 2247364171,
+      "babble_offset_s": 28.315,
+      "noise_gain_db": -0.52,
+      "pre_codec_gain_db": -3.0,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          3.138,
+          3.238
+        ],
+        [
+          3.764,
+          3.95
+        ],
+        [
+          6.351,
+          6.544
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t08.wav",
+      "order_id": "t08",
+      "split": "test",
+      "condition": "clean",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.58,
+      "sample_rate": 16000,
+      "rms_dbfs": -20.96,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.802,
+      "peak_dbfs": -5.85,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t08_cafe.wav",
+      "order_id": "t08",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.58,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.56,
+      "active_rms_dbfs": -19.56,
+      "active_fraction": 1.0,
+      "peak_dbfs": -5.89,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 913481446,
+      "babble_offset_s": 19.465,
+      "clatter_offset_s": 23.117,
+      "pink_seed": 913481446,
+      "noise_gain_db": -5.58,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t08_bad_line.wav",
+      "order_id": "t08",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "sarah",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.6,
+      "sample_rate": 16000,
+      "rms_dbfs": -24.24,
+      "active_rms_dbfs": -23.9,
+      "active_fraction": 0.924,
+      "peak_dbfs": -6.3,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 27156019,
+      "babble_offset_s": 14.571,
+      "noise_gain_db": 0.064,
+      "pre_codec_gain_db": -0.7,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          1.138,
+          1.358
+        ],
+        [
+          3.945,
+          4.118
+        ],
+        [
+          5.78,
+          5.925
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t09.wav",
+      "order_id": "t09",
+      "split": "test",
+      "condition": "clean",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.796,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.54,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.702,
+      "peak_dbfs": -2.76,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t09_cafe.wav",
+      "order_id": "t09",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.796,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.93,
+      "active_rms_dbfs": -19.93,
+      "active_fraction": 1.0,
+      "peak_dbfs": -2.55,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 3358451860,
+      "babble_offset_s": 31.828,
+      "clatter_offset_s": 13.717,
+      "pink_seed": 1210968213,
+      "noise_gain_db": -5.161,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t09_bad_line.wav",
+      "order_id": "t09",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "brian",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 5.82,
+      "sample_rate": 16000,
+      "rms_dbfs": -27.11,
+      "active_rms_dbfs": -26.72,
+      "active_fraction": 0.914,
+      "peak_dbfs": -7.65,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 2838635579,
+      "babble_offset_s": 31.094,
+      "noise_gain_db": -0.351,
+      "pre_codec_gain_db": -2.7,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          1.046,
+          1.25
+        ],
+        [
+          3.119,
+          3.232
+        ],
+        [
+          3.879,
+          4.089
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "clean/t10.wav",
+      "order_id": "t10",
+      "split": "test",
+      "condition": "clean",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.867,
+      "sample_rate": 16000,
+      "rms_dbfs": -21.3,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 0.741,
+      "peak_dbfs": -3.66,
+      "clipped_samples": 0,
+      "snr_db": null,
+      "sanity": "ok"
+    },
+    {
+      "file": "cafe/t10_cafe.wav",
+      "order_id": "t10",
+      "split": "test",
+      "condition": "cafe",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.867,
+      "sample_rate": 16000,
+      "rms_dbfs": -19.7,
+      "active_rms_dbfs": -19.7,
+      "active_fraction": 1.0,
+      "peak_dbfs": -3.48,
+      "clipped_samples": 0,
+      "snr_db": 5.0,
+      "snr_definition": "active speech RMS vs total noise RMS, before master gain",
+      "seed": 1572732324,
+      "babble_offset_s": 28.669,
+      "clatter_offset_s": 15.674,
+      "pink_seed": 1572732324,
+      "noise_gain_db": -5.621,
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "bad_line/t10_bad_line.wav",
+      "order_id": "t10",
+      "split": "test",
+      "condition": "bad_line",
+      "voice": "lily",
+      "tts_provider": "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)",
+      "tts_model": "elevenlabs/eleven-multilingual-v2",
+      "duration_s": 6.88,
+      "sample_rate": 16000,
+      "rms_dbfs": -26.32,
+      "active_rms_dbfs": -26.1,
+      "active_fraction": 0.951,
+      "peak_dbfs": -6.63,
+      "clipped_samples": 0,
+      "snr_db": 0.0,
+      "snr_definition": "active speech RMS vs babble RMS, full-band, before band-pass/codec",
+      "seed": 3337771201,
+      "babble_offset_s": 8.112,
+      "noise_gain_db": 0.321,
+      "pre_codec_gain_db": -2.3,
+      "band_hz": [
+        300,
+        3400
+      ],
+      "codec": "AMR-NB 4.75 kbps @ 8 kHz (libopencore_amrnb), stored as 16 kHz PCM",
+      "dropouts_s": [
+        [
+          1.41,
+          1.528
+        ],
+        [
+          5.231,
+          5.395
+        ],
+        [
+          5.909,
+          6.023
+        ]
+      ],
+      "master_gain_db": 0.0,
+      "sanity": "ok"
+    },
+    {
+      "file": "noise/babble_bed.wav",
+      "order_id": null,
+      "split": null,
+      "condition": "noise_bed:babble_bed",
+      "snr_db": null,
+      "duration_s": 40.071,
+      "sample_rate": 16000,
+      "rms_dbfs": -20.0,
+      "active_rms_dbfs": -20.0,
+      "active_fraction": 1.0,
+      "peak_dbfs": -1.96,
+      "clipped_samples": 0,
+      "seed": 1225,
+      "streams": 6,
+      "stream_offsets_s": [
+        4.512,
+        3.887,
+        11.055,
+        6.711,
+        3.973,
+        0.046
+      ],
+      "stream_gains_db": [
+        -0.76,
+        -1.91,
+        -2.39,
+        -1.86,
+        -3.8,
+        -2.48
+      ]
+    },
+    {
+      "file": "noise/clatter_bed.wav",
+      "order_id": null,
+      "split": null,
+      "condition": "noise_bed:clatter_bed",
+      "snr_db": null,
+      "duration_s": 40.0,
+      "sample_rate": 16000,
+      "rms_dbfs": -29.08,
+      "active_rms_dbfs": -18.99,
+      "active_fraction": 0.098,
+      "peak_dbfs": -1.0,
+      "clipped_samples": 0,
+      "seed": 2026,
+      "events": [
+        {
+          "t": 4.881,
+          "f": 3006.0,
+          "decay": 31.8,
+          "amp": 0.451
+        },
+        {
+          "t": 4.234,
+          "f": 2335.9,
+          "decay": 34.2,
+          "amp": 0.345
+        },
+        {
+          "t": 30.987,
+          "f": 3114.7,
+          "decay": 37.7,
+          "amp": 0.419
+        },
+        {
+          "t": 29.715,
+          "f": 3207.7,
+          "decay": 24.5,
+          "amp": 0.365
+        },
+        {
+          "t": 4.552,
+          "f": 3760.2,
+          "decay": 30.1,
+          "amp": 0.435
+        },
+        {
+          "t": 27.127,
+          "f": 3430.5,
+          "decay": 23.7,
+          "amp": 0.238
+        },
+        {
+          "t": 38.711,
+          "f": 4030.4,
+          "decay": 39.7,
+          "amp": 0.5
+        },
+        {
+          "t": 20.384,
+          "f": 1983.2,
+          "decay": 27.2,
+          "amp": 0.345
+        },
+        {
+          "t": 11.68,
+          "f": 2897.9,
+          "decay": 41.7,
+          "amp": 0.396
+        },
+        {
+          "t": 22.893,
+          "f": 1859.4,
+          "decay": 37.2,
+          "amp": 0.277
+        },
+        {
+          "t": 16.793,
+          "f": 2757.1,
+          "decay": 33.8,
+          "amp": 0.324
+        },
+        {
+          "t": 4.776,
+          "f": 3015.3,
+          "decay": 38.3,
+          "amp": 0.36
+        },
+        {
+          "t": 19.498,
+          "f": 4000.2,
+          "decay": 25.0,
+          "amp": 0.297
+        },
+        {
+          "t": 36.601,
+          "f": 2950.1,
+          "decay": 32.0,
+          "amp": 0.159
+        },
+        {
+          "t": 9.024,
+          "f": 2109.6,
+          "decay": 19.3,
+          "amp": 0.397
+        },
+        {
+          "t": 35.052,
+          "f": 2046.2,
+          "decay": 34.8,
+          "amp": 0.315
+        },
+        {
+          "t": 19.147,
+          "f": 2349.4,
+          "decay": 41.9,
+          "amp": 0.369
+        },
+        {
+          "t": 18.152,
+          "f": 2926.6,
+          "decay": 43.1,
+          "amp": 0.496
+        },
+        {
+          "t": 21.643,
+          "f": 3143.5,
+          "decay": 36.1,
+          "amp": 0.258
+        },
+        {
+          "t": 31.632,
+          "f": 3004.6,
+          "decay": 30.9,
+          "amp": 0.46
+        },
+        {
+          "t": 17.22,
+          "f": 2506.5,
+          "decay": 25.3,
+          "amp": 0.162
+        },
+        {
+          "t": 25.967,
+          "f": 3233.5,
+          "decay": 30.4,
+          "amp": 0.333
+        },
+        {
+          "t": 19.438,
+          "f": 4011.6,
+          "decay": 25.0,
+          "amp": 0.32
+        },
+        {
+          "t": 20.293,
+          "f": 3782.8,
+          "decay": 39.8,
+          "amp": 0.345
+        },
+        {
+          "t": 35.856,
+          "f": 3795.4,
+          "decay": 26.5,
+          "amp": 0.471
+        },
+        {
+          "t": 4.066,
+          "f": 3454.4,
+          "decay": 39.2,
+          "amp": 0.33
+        },
+        {
+          "t": 18.0,
+          "f": 4116.6,
+          "decay": 44.1,
+          "amp": 0.445
+        },
+        {
+          "t": 19.03,
+          "f": 1954.3,
+          "decay": 25.2,
+          "amp": 0.324
+        },
+        {
+          "t": 3.999,
+          "f": 3594.1,
+          "decay": 29.1,
+          "amp": 0.307
+        },
+        {
+          "t": 0.751,
+          "f": 1800.5,
+          "decay": 33.7,
+          "amp": 0.476
+        }
+      ]
+    }
+  ]
+}

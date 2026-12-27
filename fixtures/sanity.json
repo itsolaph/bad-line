@@ -1,0 +1,63 @@
+{
+  "counts": {
+    "clean": 16,
+    "cafe": 16,
+    "bad_line": 16,
+    "noise_bed:babble_bed": 1,
+    "noise_bed:clatter_bed": 1
+  },
+  "tts_chars_total": 2140,
+  "tts_chars_billed_this_run": 0,
+  "sanity_failures": [],
+  "duration_range": {
+    "clean": [
+      5.274,
+      8.356
+    ],
+    "cafe": [
+      5.274,
+      8.356
+    ],
+    "bad_line": [
+      5.3,
+      8.38
+    ],
+    "noise_bed:babble_bed": [
+      40.071,
+      40.071
+    ],
+    "noise_bed:clatter_bed": [
+      40.0,
+      40.0
+    ]
+  },
+  "rms_range": {
+    "clean": [
+      -21.77,
+      -20.95
+    ],
+    "cafe": [
+      -20.63,
+      -19.52
+    ],
+    "bad_line": [
+      -27.11,
+      -24.16
+    ],
+    "noise_bed:babble_bed": [
+      -20.0,
+      -20.0
+    ],
+    "noise_bed:clatter_bed": [
+      -29.08,
+      -29.08
+    ]
+  },
+  "peak_max": {
+    "clean": -1.0,
+    "cafe": -1.03,
+    "bad_line": -4.1,
+    "noise_bed:babble_bed": -1.96,
+    "noise_bed:clatter_bed": -1.0
+  }
+}

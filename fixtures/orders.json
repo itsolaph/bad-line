@@ -1,0 +1,472 @@
+{
+  "schema": "locked.items[] each has quantity, item, size, milk, modifiers[], negations[]; null = not specified by the caller",
+  "orders": [
+    {
+      "id": "c01",
+      "split": "calib",
+      "voice": "george",
+      "spoken_text": "Hi, can I get two large oat milk lattes, extra hot, with no sugar please?",
+      "locked": {
+        "items": [
+          {
+            "quantity": 2,
+            "item": "latte",
+            "size": "large",
+            "milk": "oat",
+            "modifiers": [
+              "extra hot"
+            ],
+            "negations": [
+              "no sugar"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "negation:no",
+        "number:two/to"
+      ]
+    },
+    {
+      "id": "c02",
+      "split": "calib",
+      "voice": "sarah",
+      "spoken_text": "Hey, yeah, just one small drip coffee. Not decaf, black, no room at the top.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 1,
+            "item": "drip coffee",
+            "size": "small",
+            "milk": "none",
+            "modifiers": [
+              "black"
+            ],
+            "negations": [
+              "not decaf",
+              "no room"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "negation:not",
+        "negation:no",
+        "flip:decaf"
+      ]
+    },
+    {
+      "id": "c03",
+      "split": "calib",
+      "voice": "brian",
+      "spoken_text": "Hi, I'd like fifteen butter croissants for pickup at nine, and please don't warm them up.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 15,
+            "item": "butter croissant",
+            "size": null,
+            "milk": null,
+            "modifiers": [
+              "pickup at nine"
+            ],
+            "negations": [
+              "don't warm them up"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "number:fifteen/fifty",
+        "negation:contraction"
+      ]
+    },
+    {
+      "id": "c04",
+      "split": "calib",
+      "voice": "lily",
+      "spoken_text": "Can I have a medium chai latte with almond milk, and a blueberry muffin without butter, thanks.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 1,
+            "item": "chai latte",
+            "size": "medium",
+            "milk": "almond",
+            "modifiers": [],
+            "negations": []
+          },
+          {
+            "quantity": 1,
+            "item": "blueberry muffin",
+            "size": null,
+            "milk": null,
+            "modifiers": [],
+            "negations": [
+              "without butter"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "multi_item:2",
+        "negation:without"
+      ]
+    },
+    {
+      "id": "c05",
+      "split": "calib",
+      "voice": "george",
+      "spoken_text": "Okay, one regular mocha with whole milk, two pumps of mint, no whipped cream. And that's for here, not to go.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 1,
+            "item": "mocha",
+            "size": "regular",
+            "milk": "whole",
+            "modifiers": [
+              "two pumps of mint",
+              "for here"
+            ],
+            "negations": [
+              "no whipped cream",
+              "not to go"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "number:two/to",
+        "homophone:for/four",
+        "negation:not"
+      ]
+    },
+    {
+      "id": "c06",
+      "split": "calib",
+      "voice": "sarah",
+      "spoken_text": "Hi there, three large iced green teas, unsweetened, and with no lemon, please.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 3,
+            "item": "iced green tea",
+            "size": "large",
+            "milk": null,
+            "modifiers": [
+              "unsweetened"
+            ],
+            "negations": [
+              "no lemon"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "negation:un-prefix",
+        "negation:no"
+      ]
+    },
+    {
+      "id": "t01",
+      "split": "test",
+      "voice": "brian",
+      "spoken_text": "Hi, I need fifty mini cinnamon rolls for Saturday morning, with no icing on any of them.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 50,
+            "item": "mini cinnamon roll",
+            "size": null,
+            "milk": null,
+            "modifiers": [
+              "for Saturday morning"
+            ],
+            "negations": [
+              "no icing"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "number:fifty/fifteen",
+        "negation:no"
+      ]
+    },
+    {
+      "id": "t02",
+      "split": "test",
+      "voice": "lily",
+      "spoken_text": "Can I get two flat whites, one with soy and one with whole milk, and no sweetener in either.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 1,
+            "item": "flat white",
+            "size": null,
+            "milk": "soy",
+            "modifiers": [],
+            "negations": [
+              "no sweetener"
+            ]
+          },
+          {
+            "quantity": 1,
+            "item": "flat white",
+            "size": null,
+            "milk": "whole",
+            "modifiers": [],
+            "negations": [
+              "no sweetener"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "multi_item:2",
+        "split_quantity",
+        "negation:no"
+      ]
+    },
+    {
+      "id": "t03",
+      "split": "test",
+      "voice": "george",
+      "spoken_text": "One large cold brew with a splash of oat milk. Not sweetened, and I don't want any ice.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 1,
+            "item": "cold brew",
+            "size": "large",
+            "milk": "oat",
+            "modifiers": [
+              "splash of milk"
+            ],
+            "negations": [
+              "not sweetened",
+              "no ice"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "negation:not",
+        "negation:contraction"
+      ]
+    },
+    {
+      "id": "t04",
+      "split": "test",
+      "voice": "sarah",
+      "spoken_text": "Okay so, a small hot chocolate with no marshmallows, two cheese scones, heated up, and a medium americano, but not decaf.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 1,
+            "item": "hot chocolate",
+            "size": "small",
+            "milk": null,
+            "modifiers": [],
+            "negations": [
+              "no marshmallows"
+            ]
+          },
+          {
+            "quantity": 2,
+            "item": "cheese scone",
+            "size": null,
+            "milk": null,
+            "modifiers": [
+              "heated up"
+            ],
+            "negations": []
+          },
+          {
+            "quantity": 1,
+            "item": "americano",
+            "size": "medium",
+            "milk": null,
+            "modifiers": [],
+            "negations": [
+              "not decaf"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "multi_item:3",
+        "negation:no",
+        "negation:not",
+        "flip:decaf"
+      ]
+    },
+    {
+      "id": "t05",
+      "split": "test",
+      "voice": "brian",
+      "spoken_text": "It's for pickup. Four medium cappuccinos with skim milk, but please, no cinnamon and no cocoa on top.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 4,
+            "item": "cappuccino",
+            "size": "medium",
+            "milk": "skim",
+            "modifiers": [
+              "for pickup"
+            ],
+            "negations": [
+              "no cinnamon",
+              "no cocoa"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "homophone:four/for",
+        "negation:no"
+      ]
+    },
+    {
+      "id": "t06",
+      "split": "test",
+      "voice": "lily",
+      "spoken_text": "Can I get two lattes to go? Medium, vanilla, oat milk, and an extra shot in both of them.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 2,
+            "item": "latte",
+            "size": "medium",
+            "milk": "oat",
+            "modifiers": [
+              "vanilla",
+              "extra shot",
+              "to go"
+            ],
+            "negations": []
+          }
+        ]
+      },
+      "tricky": [
+        "number:two/to",
+        "control:no_negation"
+      ]
+    },
+    {
+      "id": "t07",
+      "split": "test",
+      "voice": "george",
+      "spoken_text": "A large matcha latte with coconut milk, please. I can't have dairy, so no whipped cream, and not too sweet.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 1,
+            "item": "matcha latte",
+            "size": "large",
+            "milk": "coconut",
+            "modifiers": [],
+            "negations": [
+              "no dairy",
+              "no whipped cream",
+              "not too sweet"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "negation:can't/can",
+        "negation:no",
+        "negation:not"
+      ]
+    },
+    {
+      "id": "t08",
+      "split": "test",
+      "voice": "sarah",
+      "spoken_text": "Hey, could I grab sixteen glazed donuts, and a dozen plain bagels, unsliced, without cream cheese.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 16,
+            "item": "glazed donut",
+            "size": null,
+            "milk": null,
+            "modifiers": [],
+            "negations": []
+          },
+          {
+            "quantity": 12,
+            "item": "plain bagel",
+            "size": null,
+            "milk": null,
+            "modifiers": [],
+            "negations": [
+              "unsliced",
+              "without cream cheese"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "number:sixteen/sixty",
+        "multi_item:2",
+        "negation:un-prefix",
+        "negation:without"
+      ]
+    },
+    {
+      "id": "t09",
+      "split": "test",
+      "voice": "brian",
+      "spoken_text": "Just one double espresso, decaf, with no sugar. Nothing else, thanks.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 1,
+            "item": "espresso",
+            "size": "double",
+            "milk": null,
+            "modifiers": [
+              "decaf"
+            ],
+            "negations": [
+              "no sugar"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "flip:decaf_positive",
+        "negation:no"
+      ]
+    },
+    {
+      "id": "t10",
+      "split": "test",
+      "voice": "lily",
+      "spoken_text": "Hi, I'm ordering for the team. Thirteen small English breakfast teas with milk, and no sugar in any of them.",
+      "locked": {
+        "items": [
+          {
+            "quantity": 13,
+            "item": "English breakfast tea",
+            "size": "small",
+            "milk": "regular",
+            "modifiers": [],
+            "negations": [
+              "no sugar"
+            ]
+          }
+        ]
+      },
+      "tricky": [
+        "number:thirteen/thirty",
+        "homophone:for/four",
+        "negation:no"
+      ]
+    }
+  ]
+}

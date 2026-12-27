@@ -1,0 +1,6 @@
+.cache/
+.build.log
+__pycache__/
+*.pyc
+.env
+*.tmp
