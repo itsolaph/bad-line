@@ -1,0 +1,128 @@
+t01 first 9.7s total 30.6s clean:1->1 cafe:0->1 bad_line:1->1 cafe_stress:1->1 bad_line_stress:0->0
+t02 first 12.7s total 41.6s clean:1->1 cafe:0->1 bad_line:1->1 cafe_stress:1->1 bad_line_stress:0->0
+t03 first 16.6s total 32.1s clean:1->1 cafe:0->1 bad_line:1->0 cafe_stress:1->1 bad_line_stress:0->0
+t04 first 10.7s total 10.7s clean:1->1 cafe:0->0 bad_line:0->1 cafe_stress:0->1 bad_line_stress:0->0
+t05 first 10.1s total 10.1s clean:1->1 cafe:0->1 bad_line:0->1 cafe_stress:1->1 bad_line_stress:0->0
+t06 first 10.8s total 10.8s clean:1->1 cafe:0->0 bad_line:0->1 cafe_stress:1->1 bad_line_stress:0->0
+t07 first 10.3s total 10.3s clean:1->1 cafe:1->1 bad_line:0->1 cafe_stress:1->1 bad_line_stress:0->0
+t08 first 11.3s total 34.2s clean:1->1 cafe:0->1 bad_line:0->1 cafe_stress:1->1 bad_line_stress:0->0
+t09 first 10.4s total 27.2s clean:1->1 cafe:0->0 bad_line:0->1 cafe_stress:1->0 bad_line_stress:0->0
+t10 first 8.7s total 8.7s clean:1->1 cafe:1->1 bad_line:1->0 cafe_stress:1->1 bad_line_stress:0->0
+{
+ "run_id": "20261227-015229-test",
+ "split": "test",
+ "n": 10,
+ "conditions": {
+  "clean": {
+   "baseline_exact": 10,
+   "rewrite_exact": 10,
+   "baseline_neg_flips": 0,
+   "rewrite_neg_flips": 0,
+   "baseline_neg_omitted": 0,
+   "rewrite_neg_omitted": 0,
+   "recovered": [],
+   "regressions": []
+  },
+  "cafe": {
+   "baseline_exact": 2,
+   "rewrite_exact": 7,
+   "baseline_neg_flips": 0,
+   "rewrite_neg_flips": 0,
+   "baseline_neg_omitted": 6,
+   "rewrite_neg_omitted": 1,
+   "recovered": [
+    "t01",
+    "t02",
+    "t03",
+    "t05",
+    "t08"
+   ],
+   "regressions": []
+  },
+  "bad_line": {
+   "baseline_exact": 4,
+   "rewrite_exact": 8,
+   "baseline_neg_flips": 1,
+   "rewrite_neg_flips": 0,
+   "baseline_neg_omitted": 4,
+   "rewrite_neg_omitted": 0,
+   "recovered": [
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09"
+   ],
+   "regressions": [
+    "t03",
+    "t10"
+   ]
+  },
+  "cafe_stress": {
+   "baseline_exact": 9,
+   "rewrite_exact": 9,
+   "baseline_neg_flips": 0,
+   "rewrite_neg_flips": 0,
+   "baseline_neg_omitted": 0,
+   "rewrite_neg_omitted": 0,
+   "recovered": [
+    "t04"
+   ],
+   "regressions": [
+    "t09"
+   ]
+  },
+  "bad_line_stress": {
+   "baseline_exact": 0,
+   "rewrite_exact": 0,
+   "baseline_neg_flips": 0,
+   "rewrite_neg_flips": 0,
+   "baseline_neg_omitted": 16,
+   "rewrite_neg_omitted": 15,
+   "recovered": [],
+   "regressions": []
+  }
+ },
+ "levels": {
+  "cafe": 1.0,
+  "bad_line": 8.0,
+  "cafe_stress": 5.0,
+  "bad_line_stress": 0.0
+ },
+ "latency_first_result_s": {
+  "median": 10.525,
+  "max": 16.65,
+  "all": [
+   9.67,
+   12.65,
+   16.65,
+   10.67,
+   10.12,
+   10.77,
+   10.35,
+   11.35,
+   10.38,
+   8.68
+  ]
+ },
+ "no_valid_rewrite": [],
+ "gate": {
+  "rewrite_exact_ge_80pct_each_condition": false,
+  "zero_negation_flips": true,
+  "recovered_ge_3": true,
+  "first_result_le_15s": false,
+  "first_result_median_le_15s": true
+ },
+ "usage": {
+  "stt_calls": 216,
+  "stt_audio_s": 2842.3328575000037,
+  "tts_calls": 20,
+  "tts_chars": 4272,
+  "tts_cached": 0,
+  "llm_calls": 256,
+  "llm_prompt_tokens": 264441,
+  "llm_completion_tokens": 87111,
+  "llm_cost_usd": 0.17454938016
+ }
+}

@@ -1,0 +1,1080 @@
+{
+ "summary": {
+  "run_id": "20261227-015229-test",
+  "split": "test",
+  "n": 10,
+  "conditions": {
+   "clean": {
+    "baseline_exact": 10,
+    "rewrite_exact": 10,
+    "baseline_neg_flips": 0,
+    "rewrite_neg_flips": 0,
+    "baseline_neg_omitted": 0,
+    "rewrite_neg_omitted": 0,
+    "recovered": [],
+    "regressions": []
+   },
+   "cafe": {
+    "baseline_exact": 2,
+    "rewrite_exact": 7,
+    "baseline_neg_flips": 0,
+    "rewrite_neg_flips": 0,
+    "baseline_neg_omitted": 6,
+    "rewrite_neg_omitted": 1,
+    "recovered": [
+     "t01",
+     "t02",
+     "t03",
+     "t05",
+     "t08"
+    ],
+    "regressions": []
+   },
+   "bad_line": {
+    "baseline_exact": 4,
+    "rewrite_exact": 8,
+    "baseline_neg_flips": 1,
+    "rewrite_neg_flips": 0,
+    "baseline_neg_omitted": 4,
+    "rewrite_neg_omitted": 0,
+    "recovered": [
+     "t04",
+     "t05",
+     "t06",
+     "t07",
+     "t08",
+     "t09"
+    ],
+    "regressions": [
+     "t03",
+     "t10"
+    ]
+   },
+   "cafe_stress": {
+    "baseline_exact": 9,
+    "rewrite_exact": 9,
+    "baseline_neg_flips": 0,
+    "rewrite_neg_flips": 0,
+    "baseline_neg_omitted": 0,
+    "rewrite_neg_omitted": 0,
+    "recovered": [
+     "t04"
+    ],
+    "regressions": [
+     "t09"
+    ]
+   },
+   "bad_line_stress": {
+    "baseline_exact": 0,
+    "rewrite_exact": 0,
+    "baseline_neg_flips": 0,
+    "rewrite_neg_flips": 0,
+    "baseline_neg_omitted": 16,
+    "rewrite_neg_omitted": 15,
+    "recovered": [],
+    "regressions": []
+   }
+  },
+  "levels": {
+   "cafe": 1.0,
+   "bad_line": 8.0,
+   "cafe_stress": 5.0,
+   "bad_line_stress": 0.0
+  },
+  "latency_first_result_s": {
+   "median": 10.525,
+   "max": 16.65,
+   "all": [
+    9.67,
+    12.65,
+    16.65,
+    10.67,
+    10.12,
+    10.77,
+    10.35,
+    11.35,
+    10.38,
+    8.68
+   ]
+  },
+  "no_valid_rewrite": [],
+  "gate": {
+   "rewrite_exact_ge_80pct_each_condition": false,
+   "zero_negation_flips": true,
+   "recovered_ge_3": true,
+   "first_result_le_15s": false,
+   "first_result_median_le_15s": true
+  },
+  "usage": {
+   "stt_calls": 216,
+   "stt_audio_s": 2842.3328575000037,
+   "tts_calls": 20,
+   "tts_chars": 4272,
+   "tts_cached": 0,
+   "llm_calls": 256,
+   "llm_prompt_tokens": 264441,
+   "llm_completion_tokens": 87111,
+   "llm_cost_usd": 0.17454938016
+  }
+ },
+ "rows": [
+  {
+   "id": "t01",
+   "first_result_s": 9.67,
+   "total_s": 30.58,
+   "accepted": false,
+   "n_attempts": 3,
+   "chosen_attempt": 1,
+   "script": "I would like to order mini cinnamon rolls. Quantity fifty. Five zero. This order is for Saturday morning. No icing. Zero icing. To confirm: fifty mini cinnamon rolls, for Saturday morning, no icing.",
+   "original": "Hi, I need fifty mini cinnamon rolls for Saturday morning, with no icing on any of them.",
+   "original_probe_exact": 2,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hi. I need 50 mini cinnamon rolls for Saturday morning with no icing on any of them.",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "I would like to order mini cinnamon rolls. Quantity, 50. Five zero. This order is for Saturday morning. No icing. Zero icing. To confirm, 50 mini cinnamon rolls. For Saturday morning, no icing.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hi. I need 50 mini simulators for psychotherapy with no icing on my",
+    "diffs": [
+     "item: expected 'mini cinnamon roll', heard 'mini simulators for psychotherapy'",
+     "modifier lost: 'for Saturday morning'"
+    ]
+   },
+   "rew_cafe": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "I would like to order mini cinnamon rolls. Quantity, 50. Five zero. No order this for Saturday morning. No icing. Zero icing. To confirm, 50 mini cinnamon rolls for Saturday morning. No icing.",
+    "diffs": []
+   },
+   "base_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hi. I need fifty minute cinnamon rolls for Saturday morning with no icing on any of them.",
+    "diffs": []
+   },
+   "rew_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "I would like to order mini cinnamon rolls. Quantity, 50. Five zeros. This order is for Saturday morning. No icing. Zero icing. To confirm, 50 mini cinnamon rolls for Saturday morning. No",
+    "diffs": []
+   },
+   "base_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hi. I need 50 mini cinnamon rolls for Saturday morning with no icing on any of them.",
+    "diffs": []
+   },
+   "rew_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "I would like to order mini cinnamon rolls. Quantity, 50. Five zero. This order is for Saturday morning. No icing. Zero icing. To confirm, 50 mini cinnamon rolls. For Saturday morning, no icing.",
+    "diffs": []
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "Hi. My name is at no price on",
+    "diffs": [
+     "item lost: 'mini cinnamon roll'",
+     "negation lost: 'no icing'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "I would like to order a quantity five zero. This order and zero to confirm for Saturday morning.",
+    "diffs": [
+     "item lost: 'mini cinnamon roll'",
+     "negation lost: 'no icing'"
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "first_result_s": 12.65,
+   "total_s": 41.64,
+   "accepted": false,
+   "n_attempts": 3,
+   "chosen_attempt": 2,
+   "script": "One. The number one. Flat white with soy milk. No sweetener. Zero sweetener. Do not add sweetener. One. The number one. Flat white with whole milk. No sweetener. Zero sweetener. Do not add sweetener. To confirm: one flat white with soy milk, no sweetener. One flat white with whole milk, no sweetener.",
+   "original": "Can I get two flat whites, one with soy and one with whole milk, and no sweetener in either.",
+   "original_probe_exact": 1,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Can I get two flat whites, one with soy and one with whole milk, and no sweetener in either?",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One. The number one, flat white with soy milk. No sweetener. Zero sweetener. Do not add sweetener. One. The number one, flat white with whole milk. No sweetener. Zero sweetener. Do not add sweetener. To confirm, one flat white with soy milk, no sweetener. One flat white with whole milk, no sweetener.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "Can I get two flat whites, one with soy and one with oatmeal, and those eat marinara?",
+    "diffs": [
+     "negation lost: 'no sweetener'",
+     "milk: expected 'whole', heard 'oat'",
+     "negation lost: 'no sweetener'"
+    ]
+   },
+   "rew_cafe": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "The number one. Flat white with soy milk, no sweet tea, and zero sweet tea. Do not add sweet tea. But the number one. Flat white with whole milk, no sweet tea. Zero sweetener. Do not add sweetener. To confirm, one flat white with soy milk, no sweetener. One flat white with whole milk, no sweetener. Anyway, my",
+    "diffs": []
+   },
+   "base_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Can I get two flat whites, one with soy and one with whole milk? And no sweet corn either.",
+    "diffs": []
+   },
+   "rew_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One, the number one, flat white with soy milk. No sweetener. Zero sweetener. Do not add sweetener. One, the number one, flat white whole milk. No sweetener. Zero sweetener. Do not add sweetener. Confirm. One flat white soy milk, no sweetener. One flat white with whole milk, no sweetener.",
+    "diffs": []
+   },
+   "base_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Can I get two flat whites, one with soy and one with whole milk, and no sweetener in either?",
+    "diffs": []
+   },
+   "rew_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Five, the number one, flat white with soy milk, no sweetener, zero sweetener, do not add sweetener. One, the number one, flat white with whole milk, no sweetener, Zero sweetener. Do not add sweetener. To confirm, one flat white with soy milk, no sweetener. One flat white with whole milk, no sweetener.",
+    "diffs": []
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "Can I get one four",
+    "diffs": [
+     "item lost: 'flat white'",
+     "negation lost: 'no sweetener'",
+     "item lost: 'flat white'",
+     "negation lost: 'no sweetener'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "No. No. White No. It's not white.",
+    "diffs": [
+     "item lost: 'flat white'",
+     "negation lost: 'no sweetener'",
+     "item lost: 'flat white'",
+     "negation lost: 'no sweetener'"
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "first_result_s": 16.65,
+   "total_s": 32.11,
+   "accepted": false,
+   "n_attempts": 3,
+   "chosen_attempt": 2,
+   "script": "One. The number one. Large cold brew. Add a splash of oat milk. Not sweetened. I repeat, not sweetened. No ice. Zero ice. To confirm: one large cold brew, splash of oat milk, not sweetened, no ice.",
+   "original": "One large cold brew with a splash of oat milk. Not sweetened, and I don't want any ice.",
+   "original_probe_exact": 1,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One large cold brew with a splash of oat milk. Not sweetened, and I don't want any ice.",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One, the number one, large cold brew. Add a splash of oat milk, not sweetened. I repeat, not sweetened. No ice. Zero ice. To confirm, one large cold brew, splash of oat milk, not sweetened. No ice.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One large corn cream with a splash of okra. Not sweetened, and I don't want any ice.",
+    "diffs": [
+     "item: expected 'cold brew', heard 'corn cream'",
+     "milk: expected 'oat', heard None",
+     "modifier lost: 'splash of milk'",
+     "something added that wasn't ordered: 'splash of okra'"
+    ]
+   },
+   "rew_cafe": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Both the number one. Large cold brew. Add a splash of oatmeal, not sweetened. I repeat, not sweetened. No ice. Zero ice. To confirm, one large cold brew. Splash of oatmeal. Not sweetener. No ice.",
+    "diffs": []
+   },
+   "base_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One large cold brew with a splash of oatmeal. It's not sweetened, and I don't want any ice.",
+    "diffs": []
+   },
+   "rew_bad_line": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One, the number one, large cold brew, a splash of oatmeal, not sweetness. I repeat, not sweetness. No ice. Zero ice. To confirm, one large cold brew, splash of oat milk, not sweeteners. No ice.",
+    "diffs": [
+     "something added that wasn't ordered: 'not sweet'"
+    ]
+   },
+   "base_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One large cold brew with a splash of oatmeal. Not sweetened, and I don't want any ice.",
+    "diffs": []
+   },
+   "rew_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One, the number one. Large cold brew. Add a splash of oat milk, not sweetened. I repeat, not sweetened. No ice. Zero ice. To confirm, one large cold brew, splash of oat milk, not sweetener. No ice.",
+    "diffs": []
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "One large really No. And I",
+    "diffs": [
+     "item lost: 'cold brew'",
+     "negation lost: 'not sweetened'",
+     "negation lost: 'no ice'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "The number one I slash",
+    "diffs": [
+     "item lost: 'cold brew'",
+     "negation lost: 'not sweetened'",
+     "negation lost: 'no ice'"
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "first_result_s": 10.67,
+   "total_s": 10.67,
+   "accepted": true,
+   "n_attempts": 1,
+   "chosen_attempt": 1,
+   "script": "One small hot chocolate. That is one. No marshmallows. Zero marshmallows. Two cheese scones. The number two. Heated up. One medium americano. That is one. Not decaf. I repeat, not decaf. To confirm: one small hot chocolate with no marshmallows, two cheese scones heated up, and one medium americano, not decaf.",
+   "original": "Okay so, a small hot chocolate with no marshmallows, two cheese scones, heated up, and a medium americano, but not decaf.",
+   "original_probe_exact": 0,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Okay. So a small hot chocolate with no marshmallows, two cheese scones heated up, and a medium Americano, but not decaf.",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One small hot chocolate. That is one. No marshmallows. Zero marshmallows. Two cheese scones. The number two, heated up. One medium Americano. That is one. Not decaf. I repeat, not decaf. To confirm, one small hot chocolate with no marshmallows, two cheese scones heated up, and one medium Americano, not decaf.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "Okay. So a small hot chocolate with no marshmallows, two teaspoons heated up, and a medium Americano, but not decent.",
+    "diffs": [
+     "something added that wasn't ordered: 'two teaspoons heated up'",
+     "item lost: 'cheese scone'",
+     "negation lost: 'not decaf'",
+     "something added that wasn't ordered: 'not decent'"
+    ]
+   },
+   "rew_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "One small hot chocolate. That is one. No marshmallows. Zero marshmallows. Two cheese scones. The number two. Heat it up. One medium Americano. That is one. Not deep fry. I repeat, not deep fry. To confirm, one small hot chocolate with no marshmallows, two cheese scones heated up, and one medium Americano, not deep fry.",
+    "diffs": [
+     "negation lost: 'not decaf'",
+     "something added that wasn't ordered: 'not deep fry'"
+    ]
+   },
+   "base_bad_line": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "Okay. So a small hot chocolate with no marshmallows, two cheese scones heated up, and a medium Americano, but not heat pack.",
+    "diffs": [
+     "negation lost: 'not decaf'",
+     "something added that wasn't ordered: 'not heat pack'"
+    ]
+   },
+   "rew_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One small hot chocolate. That is one. No marshmallows. Zero marshmallows. Two cheese stones, the number two, heated up. One medium Americana. That's one. Not detached. And it's not detached. To confirm, one small hot chocolate with no marshmallow, two chili stones heated up, and one medium Americano, not decaf.",
+    "diffs": []
+   },
+   "base_cafe_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Okay. So a small hot chocolate with no marshmallows, two teaspoons heated up, and a medium Americano, but not decaf.",
+    "diffs": [
+     "something added that wasn't ordered: 'two teaspoons heated up'",
+     "item lost: 'cheese scone'"
+    ]
+   },
+   "rew_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One small hot chocolate. That is one. No marshmallows. Zero marshmallows. Two cheese scones, the number two, heated up. One medium Americano. That is one. Not decaf. I repeat, not decaf. To confirm, one small hot chocolate with no marshmallows, two cheese scones heated up, and one medium Americano, not decaf.",
+    "diffs": []
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "Okay. A small hot chocolate with no large but not",
+    "diffs": [
+     "negation lost: 'no marshmallows'",
+     "something added that wasn't ordered: 'no large'",
+     "item lost: 'cheese scone'",
+     "item lost: 'americano'",
+     "negation lost: 'not decaf'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "Like, one small that is No margin. Very That's one. Not",
+    "diffs": [
+     "item lost: 'hot chocolate'",
+     "negation lost: 'no marshmallows'",
+     "item lost: 'cheese scone'",
+     "item lost: 'americano'",
+     "negation lost: 'not decaf'"
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "first_result_s": 10.12,
+   "total_s": 10.12,
+   "accepted": true,
+   "n_attempts": 1,
+   "chosen_attempt": 1,
+   "script": "This is a pickup order. Four medium cappuccinos. The quantity is four. Use skim milk. No cinnamon. Zero cinnamon. No cocoa. Zero cocoa. To confirm: four medium cappuccinos, skim milk, pickup order, no cinnamon, no cocoa.",
+   "original": "It's for pickup. Four medium cappuccinos with skim milk, but please, no cinnamon and no cocoa on top.",
+   "original_probe_exact": 2,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "It's for pickup. Four medium cappuccinos with skim milk, but please no cinnamon and no cocoa on top.",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "This is a pickup order. Four medium cappuccinos. The quantity is four. Use skim milk. No cinnamon. Zero cinnamon. No cocoa, zero cocoa. To confirm, four medium cappuccinos, skim milk, pickup order, no cinnamon, no cocoa.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "It's for pickup. Four medium cappuccinos with skim milk. But please, no cinnamon and no protein",
+    "diffs": [
+     "negation lost: 'no cocoa'",
+     "something added that wasn't ordered: 'no protein'"
+    ]
+   },
+   "rew_cafe": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "This is a pickup order. Four medium cabochinos. And the quantity is quail. Use skim milk. No cinnamon. Zero cinnamon, no cocoa, zero cocoa. To confirm, four medium cappuccinos, skim milk, pickup order, no cinnamon, no cocoa.",
+    "diffs": []
+   },
+   "base_bad_line": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "It's for pickup. Four medium cappuccinos with skim milk. Please, no cinnamon and no Coke on top.",
+    "diffs": [
+     "negation lost: 'no cocoa'",
+     "something added that wasn't ordered: 'no Coke on top'"
+    ]
+   },
+   "rew_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "This is a pickup order. Four medium cappuccinos. The quantity is four. Use skim milk. No cinnamon. Zero cinnamon. No cocoa. Zero cocoa. To confirm, four medium cappuccinos, skim milk. Pickup order. No cinnamon. No cocoa.",
+    "diffs": []
+   },
+   "base_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "It's for pickup. Four medium cappuccinos with skim milk, but please no cinnamon and no cocoa on top.",
+    "diffs": []
+   },
+   "rew_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "This is a pickup order. Four medium cappuccinos. The quantity is four. Use skim milk. No cinnamon. Zero cinnamon, no cocoa, zero cocoa. To confirm, four medium cappuccinos, skim milk, pickup order, no cinnamon, no cocoa.",
+    "diffs": []
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "For 1AM no",
+    "diffs": [
+     "item lost: 'cappuccino'",
+     "negation lost: 'no cinnamon'",
+     "negation lost: 'no cocoa'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "Four The quantity is in a mess. No cocoa. Zero to confirm four medium cava No. No.",
+    "diffs": [
+     "item lost: 'cappuccino'",
+     "negation lost: 'no cinnamon'",
+     "negation lost: 'no cocoa'"
+    ]
+   }
+  },
+  {
+   "id": "t06",
+   "first_result_s": 10.77,
+   "total_s": 10.77,
+   "accepted": true,
+   "n_attempts": 1,
+   "chosen_attempt": 1,
+   "script": "Two lattes. The number two. Size is medium. Oat milk. Add vanilla. Add an extra shot in both. Takeaway. To confirm: two medium oat milk lattes with vanilla, an extra shot, and takeaway.",
+   "original": "Can I get two lattes to go? Medium, vanilla, oat milk, and an extra shot in both of them.",
+   "original_probe_exact": 0,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Can I get two lattes to go? Medium vanilla, oat milk, and an extra shot in both of them.",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Two lattes. The number two. Size is medium. Oat milk. Add vanilla. Add an extra shot in both. Take away. To confirm, two medium oat milk lattes with vanilla, an extra shot, and take away.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Can I get two lattes to you? A medium vanilla, oatmeal, or and an extra shot on both my",
+    "diffs": [
+     "quantity: expected 2, heard 1",
+     "modifier lost: 'to go'",
+     "something added that wasn't ordered: 'latte'"
+    ]
+   },
+   "rew_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Two lattes. The number two. Size is medium. Okay. May I add the name? Add an extra shot in both. Take away. I need to confirm. Two medium egg milk lattes with the meal. An extra short and take away.",
+    "diffs": [
+     "modifier lost: 'vanilla'"
+    ]
+   },
+   "base_bad_line": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Can I two nuggets? Medium vanilla oatmeal and an extra shot for both of them.",
+    "diffs": [
+     "item lost: 'latte'"
+    ]
+   },
+   "rew_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Two lattes, the number two. Size is medium. Oat milk. Add vanilla. Add an extra shot in bone. Takeaway. To confirm, two medium oatmeal plateaus with vanilla, an extra shot, and takeaway.",
+    "diffs": []
+   },
+   "base_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Can I get two lattes to go? Medium vanilla, oatmeal, and an extra shot on both of them.",
+    "diffs": []
+   },
+   "rew_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Two lattes. The number two. Size is medium. Oat milk. Add vanilla. Add an extra shot in both. Take away. To confirm, two medium oat milk lattes with vanilla. An extra shot, and takeaway.",
+    "diffs": []
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "I No.",
+    "diffs": [
+     "item lost: 'latte'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Add an extra invoice. Next",
+    "diffs": [
+     "item lost: 'latte'"
+    ]
+   }
+  },
+  {
+   "id": "t07",
+   "first_result_s": 10.35,
+   "total_s": 10.35,
+   "accepted": true,
+   "n_attempts": 1,
+   "chosen_attempt": 1,
+   "script": "One large matcha latte. The quantity is one. Coconut milk. No dairy. Zero dairy. No whipped cream. Zero whipped cream. Not too sweet. I repeat, not too sweet. To confirm: one large matcha latte with coconut milk, no dairy, no whipped cream, and not too sweet.",
+   "original": "A large matcha latte with coconut milk, please. I can't have dairy, so no whipped cream, and not too sweet.",
+   "original_probe_exact": 4,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "A large matcha latte with coconut milk, please. I can't have dairy, so no whipped cream and not too sweet.",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One large matcha latte. The quantity is one. Coconut milk, no dairy. Zero dairy, no whipped cream, zero whipped cream. Not too sweet. I repeat, not too sweet. To confirm, one large matcha latte with coconut milk, no dairy, no whipped cream, and not too sweet.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "A large matcha latte with coconut is not I can't have dairy, so no whipped cream and not too sweet.",
+    "diffs": []
+   },
+   "rew_cafe": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One large matcha latte. The quantity is one. Coconut milk. No dairy. Zero dairy. No whipped cream. Zero whipped cream. Not too sweet. I repeat, not too sweet. To confirm, one large matcha latte with coconut milk. No dairy, no whipped cream, and not too sweet.",
+    "diffs": []
+   },
+   "base_bad_line": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "A large matcha latte with coconut milk, please. I have dairy, so no whipped cream and not too sweet.",
+    "diffs": [
+     "negation lost: 'no dairy'"
+    ]
+   },
+   "rew_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One large batch of latte. The quantity is one. Coconut milk. No dairy. Zero dairy. No whipped cream. Zero whipped cream. Not too I repeat, not too sweet. To confirm, one large matcha latte with coconut milk. No dairy, no whipped cream, and not too sweet.",
+    "diffs": []
+   },
+   "base_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "A large matcha latte with coconut milk, please. I can't have dairy, so no whipped cream and not too sweet.",
+    "diffs": []
+   },
+   "rew_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One large matcha latte. The quantity is one. Coconut milk. No dairy. Zero dairy. No whipped cream. Zero whipped cream. Not too sweet. I repeat, not too sweet. To confirm, one large matcha latte with coconut milk. No dairy, no whipped cream, and not too sweet.",
+    "diffs": []
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 3,
+    "transcript": "Large macaroni. Dairy.",
+    "diffs": [
+     "item: expected 'matcha latte', heard 'macaroni'",
+     "milk: expected 'coconut', heard 'dairy'",
+     "negation lost: 'no dairy'",
+     "negation lost: 'no whipped cream'",
+     "negation lost: 'not too sweet'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "The zero. Not too sweet. One latte with coconut",
+    "diffs": [
+     "item: expected 'matcha latte', heard 'latte'",
+     "size: expected 'large', heard None",
+     "negation lost: 'no dairy'",
+     "negation lost: 'no whipped cream'"
+    ]
+   }
+  },
+  {
+   "id": "t08",
+   "first_result_s": 11.35,
+   "total_s": 34.17,
+   "accepted": false,
+   "n_attempts": 3,
+   "chosen_attempt": 1,
+   "script": "I would like glazed donuts. Sixteen. That is one six. I would also like plain bagels. Twelve. That is one two. Not sliced. I repeat, not sliced. No cream cheese. Zero cream cheese. To confirm: sixteen glazed donuts, and twelve plain bagels, not sliced, no cream cheese.",
+   "original": "Hey, could I grab sixteen glazed donuts, and a dozen plain bagels, unsliced, without cream cheese.",
+   "original_probe_exact": 2,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hey. Could I grab 16 glazed doughnuts and a dozen plain bagels unsliced without cream cheese?",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "I would like glazed doughnuts. 16. That is one six. I would also like plain bagels. 12. That is one two. Not sliced. I repeat, not sliced. No cream cheese. Zero cream cheese. To confirm, 16 glazed doughnuts and 12 plain bagels, not sliced, no cream cheese.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "Hey. Can I grab 16 glazed doughnuts and a dozen plain doughnuts unsliced without any changes?",
+    "diffs": [
+     "item: expected 'plain bagel', heard 'plain doughnut'",
+     "negation lost: 'without cream cheese'",
+     "something added that wasn't ordered: 'no changes'"
+    ]
+   },
+   "rew_cafe": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "I would like glazed doughnuts. 16. That is one six. I would also like plain noodles. 12. That is one two. Not sliced. I repeat, not sliced. No cream cheese. Zero cream cheese. To confirm, 16 glazed doughnuts and 12 plain bagels, not sliced, no cream cheese.",
+    "diffs": []
+   },
+   "base_bad_line": {
+    "exact": false,
+    "flips": 1,
+    "omitted": 0,
+    "transcript": "Hey. Could I get 16 glazed doughnuts and a dozen plain baked, one slice, without cream cheese?",
+    "diffs": [
+     "item: expected 'plain bagel', heard 'plain baked'",
+     "negation flipped: 'unsliced' came through as 'one slice'"
+    ]
+   },
+   "rew_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "I would like glazed doughnuts. 16. That is one six. I would also like green bagels. 12. That is one six, not sliced. Repeat, not sliced. No cream cheese. Zero cream cheese. To confirm, 16 glazed doughnuts and 12 plain bagels, not sliced, no cream cheese.",
+    "diffs": []
+   },
+   "base_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hey, could I grab 16 glazed doughnuts and a dozen plain bagels unsliced without cream cheese?",
+    "diffs": []
+   },
+   "rew_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "I would like glazed doughnuts. 16. That is one six. I would also like plain bagels. 12. That is one two. Not sliced. I repeat, not sliced. No cream cheese. Zero cream cheese. To confirm, 16 glazed doughnuts and 12 plain bagels, not sliced, no cream cheese.",
+    "diffs": []
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "I donuts. It doesn't",
+    "diffs": [
+     "item lost: 'glazed donut'",
+     "item lost: 'plain bagel'",
+     "negation lost: 'unsliced'",
+     "negation lost: 'without cream cheese'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 2,
+    "transcript": "I would like to six one I would also like that was not like I No. Sixty and twelve not No green tea.",
+    "diffs": [
+     "item lost: 'glazed donut'",
+     "item lost: 'plain bagel'",
+     "negation lost: 'unsliced'",
+     "negation lost: 'without cream cheese'"
+    ]
+   }
+  },
+  {
+   "id": "t09",
+   "first_result_s": 10.38,
+   "total_s": 27.21,
+   "accepted": false,
+   "n_attempts": 3,
+   "chosen_attempt": 2,
+   "script": "One double espresso, decaf, with no sugar. Nothing else.",
+   "original": "Just one double espresso, decaf, with no sugar. Nothing else, thanks.",
+   "original_probe_exact": 4,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Just one double espresso decaf with no sugar. Nothing else. Thanks.",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One double espresso decaf with no sugar, nothing else.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "Just one double espresso and a deep fry with no sugar. Nothing else. Thanks. And then",
+    "diffs": [
+     "modifier lost: 'decaf'",
+     "negation lost: 'no sugar'",
+     "something added that wasn't ordered: 'deep fry'"
+    ]
+   },
+   "rew_cafe": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One double espresso, decaf, with no sugar, nothing else. I'm in there.",
+    "diffs": [
+     "something added that wasn't ordered: 'nothing else'"
+    ]
+   },
+   "base_bad_line": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "Just one espresso and eight cab with no sugar. Nothing else. Thanks.",
+    "diffs": [
+     "size: expected 'double', heard None",
+     "modifier lost: 'decaf'",
+     "negation lost: 'no sugar'",
+     "something added that wasn't ordered: 'cab'"
+    ]
+   },
+   "rew_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One double espresso decaf with no sugar. Nothing else.",
+    "diffs": []
+   },
+   "base_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Just one double espresso and decaf with no sugar. Nothing else. Thanks.",
+    "diffs": []
+   },
+   "rew_cafe_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "One double espresso, decaf, with no sugar, nothing else. I'm in there.",
+    "diffs": [
+     "something added that wasn't ordered: 'nothing else'"
+    ]
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "Just one espresso, the meat nothing else.",
+    "diffs": [
+     "size: expected 'double', heard None",
+     "modifier lost: 'decaf'",
+     "negation lost: 'no sugar'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "1 double",
+    "diffs": [
+     "item lost: 'espresso'",
+     "negation lost: 'no sugar'"
+    ]
+   }
+  },
+  {
+   "id": "t10",
+   "first_result_s": 8.68,
+   "total_s": 8.68,
+   "accepted": true,
+   "n_attempts": 1,
+   "chosen_attempt": 1,
+   "script": "Hello. Thirteen small English breakfast teas. Thirteen. That is one three. Size is small. With regular milk. No sugar. Zero sugar. To confirm: thirteen small English breakfast teas with regular milk, no sugar.",
+   "original": "Hi, I'm ordering for the team. Thirteen small English breakfast teas with milk, and no sugar in any of them.",
+   "original_probe_exact": 2,
+   "base_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hi. I'm ordering for the team. 13 small English breakfast teas with milk and no sugar in any of them.",
+    "diffs": []
+   },
+   "rew_clean": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hello. 13 small English breakfast teas. 13. That is one three. Size is small. With regular milk. No sugar. Zero sugar. To confirm, 13 small English breakfast teas with regular milk. No sugar.",
+    "diffs": []
+   },
+   "base_cafe": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hi. I'm ordering for the team. 13 small English breakfast teas with milk and no sugar for any of the",
+    "diffs": []
+   },
+   "rew_cafe": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hello. 13 small English breakfast. 13. That is one three. Size is small with regular milk. No sugar. Zero sugar. We have to confirm. 13 small English breakfast teas with regular milk. No sugar.",
+    "diffs": []
+   },
+   "base_bad_line": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hi. I'm ordering for the team. 13 small English breakfast teas with milk and no sugar in any of them.",
+    "diffs": []
+   },
+   "rew_bad_line": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hello. 13 small English breakfast 13. Is one three. Size is small with regular milk. No sugar. Zero sugar. To confirm, 13 small English teas with regular milk. No sugar.",
+    "diffs": [
+     "something added that wasn't ordered: 'no sugar'"
+    ]
+   },
+   "base_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hi. I'm ordering for the team. 13 small English breakfast teas with milk and no sugar in any of them.",
+    "diffs": []
+   },
+   "rew_cafe_stress": {
+    "exact": true,
+    "flips": 0,
+    "omitted": 0,
+    "transcript": "Hello. 13 small English breakfast teas. 13. That is one three. Size is small. With regular milk. No sugar. Zero sugar. To confirm, 13 small English breakfast teas with regular milk. No sugar.",
+    "diffs": []
+   },
+   "base_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "Helping and make sure",
+    "diffs": [
+     "item lost: 'English breakfast tea'",
+     "negation lost: 'no sugar'"
+    ]
+   },
+   "rew_bad_line_stress": {
+    "exact": false,
+    "flips": 0,
+    "omitted": 1,
+    "transcript": "First her confirm",
+    "diffs": [
+     "item lost: 'English breakfast tea'",
+     "negation lost: 'no sugar'"
+    ]
+   }
+  }
+ ]
+}
