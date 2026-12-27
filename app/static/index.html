@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bad Line</title>
+<style>
+  :root { --paper:#f3efe6; --ink:#17150f; --mute:#6d675b; --rule:#d8d0bf; --bad:#b8321c; --ok:#1d6b3a; --hi:#ffe9a8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding:28px 32px 18px; border-bottom:2px solid var(--ink); display:flex; gap:24px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:44px; letter-spacing:-1.5px; line-height:1; font-weight:800; }
+  header p { margin:0; max-width:640px; color:var(--mute); }
+  main { display:grid; grid-template-columns:minmax(320px, 420px) 1fr; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } }
+  section { padding:22px 32px; }
+  .left { border-right:1px solid var(--rule); }
+  @media (max-width:900px) { .left { border-right:0; border-bottom:1px solid var(--rule); } }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.5px; margin:0 0 10px; color:var(--mute); font-weight:700; }
+  label { display:block; font-size:13px; color:var(--mute); margin:14px 0 4px; }
+  textarea, select, input { width:100%; font:inherit; background:#fffdf8; color:var(--ink); border:1px solid var(--ink); border-radius:0; padding:8px 10px; }
+  textarea.json { font:12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height:220px; }
+  button { font:inherit; font-weight:700; border:2px solid var(--ink); background:var(--ink); color:var(--paper); padding:8px 16px; cursor:pointer; border-radius:0; }
+  button.ghost { background:transparent; color:var(--ink); }
+  button:disabled { opacity:.45; cursor:wait; }
+  .row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .note { font-size:12.5px; color:var(--mute); margin-top:10px; }
+  .ev { border-top:1px solid var(--rule); padding:14px 0; }
+  .ev:first-child { border-top:0; }
+  .ev h3 { margin:0 0 6px; font-size:15px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .t { font:12px ui-monospace, Menlo, Consolas, monospace; color:var(--mute); }
+  .script { font-size:16px; background:#fffdf8; border-left:4px solid var(--ink); padding:8px 12px; margin:6px 0 10px; }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--rule); }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--mute); font-weight:700; }
+  .tr { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12.5px; }
+  .ok { color:var(--ok); font-weight:800; }
+  .bad { color:var(--bad); font-weight:800; }
+  .flip { background:var(--bad); color:#fff; padding:0 5px; font-weight:700; }
+  ul.d { margin:4px 0 0; padding-left:18px; color:var(--bad); font-size:12.5px; }
+  audio { height:30px; width:220px; max-width:100%; }
+  .verdict { font-size:22px; font-weight:800; letter-spacing:-.4px; }
+  .wide { grid-column:1 / -1; border-top:2px solid var(--ink); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  @media (max-width:900px) { .cols { grid-template-columns:1fr; } }
+  .empty { color:var(--mute); font-style:italic; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bad Line</h1>
+  <p>Type a cafe order. An agent on a Fly Sprite says it over a simulated bad phone line, checks what a speech recognizer actually got, and rewrites the message until every locked field comes through. This measures machine transcription only, not how well a person would hear it.</p>
+</header>
+<main>
+  <section class="left">
+    <h2>Order</h2>
+    <label for="ex">Start from an example</label>
+    <select id="ex"><option value="">(type your own)</option></select>
+    <label for="text">What the customer wants to say</label>
+    <textarea id="text" rows="4" maxlength="280" placeholder="Hi, can I get two large oat milk lattes, extra hot, with no sugar please?"></textarea>
+    <label for="voice">Voice</label>
+    <select id="voice"><option>george</option><option>sarah</option><option>brian</option><option>lily</option></select>
+    <div class="row"><button class="ghost" id="parse">Lock fields</button></div>
+    <label for="locked">Locked fields (edit if the parse got something wrong)</label>
+    <textarea id="locked" class="json" spellcheck="false"></textarea>
+    <div class="row"><button id="run">Run over the bad line</button></div>
+    <p class="note">Two noise conditions: a busy cafe (babble, cup clatter, pink noise at 1 dB SNR) and a bad phone line (babble at 8 dB, 300–3400 Hz, AMR-NB 4.75 kbps, short dropouts). The agent tunes against its own probe noise; the final check uses fresh seeds it never saw.</p>
+  </section>
+  <section>
+    <h2>Live attempt log</h2>
+    <div id="log"><p class="empty">Nothing running yet.</p></div>
+  </section>
+  <section class="wide">
+    <div class="cols">
+      <div><h2>Past orders</h2><div id="hist"></div></div>
+      <div><h2>Per-voice record (final checks)</h2><div id="stats"></div></div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COND = {cafe:"busy cafe", bad_line:"bad phone line"};
+let examples = [];
+
+function diffLine(d) {
+  const e = esc(d.expected), g = esc(d.got);
+  switch (d.kind) {
+    case "mismatch": return `${esc(d.field)}: wanted <b>${e}</b>, got <b>${g || "nothing"}</b>`;
+    case "negation_flip": return `<span class="flip">FLIP</span> “${e}” came through as “${g}”`;
+    case "negation_omitted": return `negation lost: “${e}”`;
+    case "modifier_missing": return `modifier lost: “${e}”`;
+    case "value_changed": return `“${e}” became “${g}”`;
+    case "item_missing": return `item lost: ${e}`;
+    default: return `added, never ordered: “${g}”`;
+  }
+}
+const diffs = ds => ds && ds.length ? `<ul class="d">${ds.map(d => `<li>${diffLine(d)}</li>`).join("")}</ul>` : "";
+const mark = ok => ok ? `<span class="ok">exact</span>` : `<span class="bad">wrong</span>`;
+const player = a => a ? `<audio controls preload="none" src="/data/${esc(a)}"></audio>` : "";
+
+function probeTable(ps) {
+  return `<table><tr><th>noise</th><th>result</th><th>what the recognizer heard</th><th>audio</th></tr>` +
+    ps.map(p => `<tr><td>${COND[p.condition] || p.condition}<div class="t">probe ${p.probe + 1}</div></td><td>${mark(p.exact)}</td>
+      <td class="tr">${esc(p.transcript) || "<i>(nothing)</i>"}${diffs(p.diffs)}</td><td>${player(p.audio)}</td></tr>`).join("") + `</table>`;
+}
+
+function render(ev) {
+  const t = ev.t != null ? `<span class="t">+${ev.t.toFixed(1)}s</span>` : "";
+  switch (ev.stage) {
+    case "tts_original": return `<div class="ev"><h3>Speaking the original ${t}</h3><div class="t">voice: ${esc(ev.voice)}</div></div>`;
+    case "original_audio": return `<div class="ev"><h3>Original, clean ${t}</h3>${player(ev.audio)}</div>`;
+    case "start": return "";
+    case "original_probe": return `<div class="ev"><h3>Original wording under probe noise ${t} <span class="t">${ev.probes_exact}/${ev.probes.length} exact</span></h3>${probeTable(ev.probes)}</div>`;
+    case "rewrite_rejected": return `<div class="ev"><h3>Try ${ev.attempt}${ev.candidate != null ? " draft " + "ABC"[ev.candidate] : ""}: thrown away before sending ${t}</h3><div class="script">${esc(ev.script)}</div><ul class="d">${ev.guard.map(g => `<li>${esc(g)}</li>`).join("")}</ul></div>`;
+    case "attempt": return `<div class="ev"><h3>Try ${ev.attempt} ${t} <span class="t">${ev.probes_exact}/${ev.probes_total} probes exact · ${ev.duration_s.toFixed(1)}s of speech</span></h3>
+      <div class="script">${esc(ev.script)}</div>${player(ev.audio)}${probeTable(ev.probes)}</div>`;
+    case "done": return `<div class="ev"><h3>${ev.accepted ? "Accepted" : "Retry cap hit, keeping the best try"} ${t}</h3><div class="t">chose try ${ev.chosen ?? "none"} · first verified result at ${ev.first_result_s ?? "?"}s</div></div>`;
+    case "final_check": {
+      const c = ev.check, rows = Object.keys(COND).map(k => {
+        const o = c.original[k], r = c.rewrite[k];
+        return `<tr><td>${COND[k]}</td><td>${o ? mark(o.exact) : ""}<div class="tr">${esc(o?.transcript)}</div>${diffs(o?.diffs)}${player(o?.audio)}</td>
+          <td>${r ? mark(r.exact) : "<i>no rewrite</i>"}<div class="tr">${esc(r?.transcript)}</div>${diffs(r?.diffs)}${player(r?.audio)}</td></tr>`;
+      }).join("");
+      const won = Object.keys(COND).filter(k => c.rewrite[k]?.exact).length, base = Object.keys(COND).filter(k => c.original[k]?.exact).length;
+      return `<div class="ev"><h3>Final check on fresh noise ${t}</h3><div class="verdict">original ${base}/2 · rewrite ${won}/2</div>
+        <table><tr><th>noise</th><th>original</th><th>rewrite</th></tr>${rows}</table></div>`;
+    }
+    case "error": return `<div class="ev"><h3 class="bad">Error</h3><div class="tr">${esc(ev.error)}</div></div>`;
+  }
+  return "";
+}
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+
+async function loadSide() {
+  const [h, s] = await Promise.all([api("/api/history"), api("/api/stats")]);
+  $("#hist").innerHTML = h.length ? `<table><tr><th>order</th><th>voice</th><th>original</th><th>rewrite</th></tr>` + h.map(x => {
+    const n = w => Object.values(x.check[w] || {}).filter(v => v.exact).length;
+    return `<tr><td>${esc(x.text)}<div class="t">${new Date(x.ts * 1000).toISOString().slice(0,16).replace("T"," ")} UTC · ${x.attempts} tries</div></td><td>${esc(x.voice)}</td><td>${n("original")}/2</td><td>${n("rewrite")}/2</td></tr>`;
+  }).join("") + `</table>` : `<p class="empty">No orders yet.</p>`;
+  const v = Object.entries(s.voices);
+  $("#stats").innerHTML = v.length ? `<table><tr><th>voice</th><th>runs</th><th>original exact</th><th>rewrite exact</th><th>flips (orig → rew)</th><th>original loses most</th></tr>` + v.map(([k, x]) => {
+    const top = Object.entries(x.original_failed_fields).sort((a, b) => b[1] - a[1]).slice(0, 2).map(e => `${e[0]} ×${e[1]}`).join(", ");
+    return `<tr><td>${esc(k)}</td><td>${x.runs}</td><td>${x.original_exact}/${x.checks}</td><td>${x.rewrite_exact}/${x.checks}</td><td>${x.original_flips} → ${x.rewrite_flips}</td><td>${esc(top) || "–"}</td></tr>`;
+  }).join("") + `</table>` : `<p class="empty">Builds up as orders run.</p>`;
+}
+
+async function init() {
+  examples = await api("/api/examples");
+  $("#ex").innerHTML += examples.map((e, i) => `<option value="${i}">${esc(e.id)} · ${esc(e.text.slice(0, 48))}…</option>`).join("");
+  $("#ex").onchange = () => {
+    const e = examples[$("#ex").value]; if (!e) return;
+    $("#text").value = e.text; $("#voice").value = e.voice; $("#locked").value = JSON.stringify(e.locked, null, 2);
+  };
+  $("#parse").onclick = async () => {
+    $("#parse").disabled = true;
+    try { const j = await api("/api/parse", {text: $("#text").value}); $("#locked").value = JSON.stringify(j.locked, null, 2); }
+    catch (e) { alert(e.message); } finally { $("#parse").disabled = false; }
+  };
+  $("#run").onclick = async () => {
+    let locked; try { locked = JSON.parse($("#locked").value); } catch { return alert("Locked fields aren't valid JSON. Hit 'Lock fields' first."); }
+    $("#run").disabled = true; $("#log").innerHTML = "";
+    try {
+      const {job} = await api("/api/run", {text: $("#text").value, voice: $("#voice").value, locked});
+      let next = 0, done = false;
+      while (!done) {
+        await new Promise(r => setTimeout(r, 700));
+        const j = await api(`/api/job/${job}?since=${next}`);
+        next = j.next; done = j.done;
+        for (const ev of j.events) $("#log").insertAdjacentHTML("beforeend", render(ev));
+      }
+      loadSide();
+    } catch (e) { $("#log").insertAdjacentHTML("beforeend", `<div class="ev"><h3 class="bad">${esc(e.message)}</h3></div>`); }
+    finally { $("#run").disabled = false; }
+  };
+  loadSide();
+}
+init();
+</script>
+</body>
+</html>

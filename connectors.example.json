@@ -1,0 +1,2 @@
+{"deepgram": "https://api.sprites.dev/v1/gateway/custom_api/<your-deepgram-connector-id>",
+ "openrouter": "https://api.sprites.dev/v1/gateway/openrouter/<your-openrouter-connector-id>"}

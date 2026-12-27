@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Build Bad Line audio fixtures: orders.json, clean TTS speech, cafe + bad_line noisy variants,
 manifest.json, sanity.json. Deterministic given the cached TTS audio (seeds derived from ids).
-Run: python3 scripts/build_fixtures.py   (from repo root). Needs OPENROUTER_API_KEY in .env
+Run: python3 scripts/build_fixtures.py   (from repo root). Needs OPENROUTER_API_KEY in the environment
 only when TTS cache is missing."""
-import array, hashlib, json, math, os, random, re, subprocess, sys, time, urllib.request, urllib.error, wave
+import array, hashlib, json, math, os, random, re, shutil, subprocess, sys, time, urllib.request, urllib.error, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIX = os.path.join(ROOT, "fixtures")
 CACHE = os.path.join(ROOT, ".cache", "tts")
 TMP = os.path.join(ROOT, ".cache", "tmp")
-FF = "ffmpeg"
+FF = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
 SR = 16000
 TTS_PROVIDER = "OpenRouter /api/v1/audio/speech (provider: ElevenLabs)"
 TTS_MODEL = "elevenlabs/eleven-multilingual-v2"
@@ -183,10 +183,10 @@ def stats(path):
 
 
 def env_key(name):
-    for l in open(".env"):
-        if l.startswith(name + "="):
-            return l.split("=", 1)[1].strip().strip('"').strip("'")
-    raise SystemExit("missing " + name)
+    v = os.environ.get(name)
+    if not v:
+        raise SystemExit("missing env var " + name)
+    return v
 
 
 TTS_LOG = {"provider": TTS_PROVIDER, "model": TTS_MODEL, "calls": [], "chars_billed_this_run": 0}

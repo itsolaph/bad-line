@@ -2,7 +2,7 @@
 
 Test audio for Bad Line: spoken cafe orders, each in a clean version and two noisy ones. We use them to check how well **machine transcription (STT)** keeps the locked order fields, negations above all. None of these files says anything about how well a human would understand the audio.
 
-Everything here comes from `scripts/build_fixtures.py`. Run it from the repo root with `python3 scripts/build_fixtures.py`. It needs ffmpeg at `ffmpeg` with `libopencore_amrnb`, plus python3 (stdlib only).
+Everything here comes from `scripts/build_fixtures.py`. Run it from the repo root with `python3 scripts/build_fixtures.py`. It needs an ffmpeg with `libopencore_amrnb` on PATH (or `FFMPEG=/path/to/ffmpeg`), plus python3 (stdlib only).
 
 ## Contents
 
