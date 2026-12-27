@@ -1,8 +1,11 @@
 # Bad Line
 
-You type a coffee order. An agent running on a [Fly Sprite](https://sprites.dev) speaks it over a simulated bad connection, checks what a speech recognizer actually heard, and rewrites the message until every locked field of the order (quantity, item, size, milk, extras, and above all the "no"s and "not"s) comes through. It only keeps a rewrite if it recovers what failed without changing anything you locked.
+You type a coffee order. An agent running on a [Fly Sprite](https://sprites.dev) speaks it over a simulated bad connection, checks what a speech recognizer actually heard, and rewrites the message, up to three tries, until every locked field of the order (quantity, item, size, milk, extras, and above all the "no"s and "not"s) comes through. If none of the tries gets everything through, it keeps the best one and tells you. It only keeps a rewrite if it recovers what failed without changing anything you locked.
 
 All of this is about **machine transcription**. Nothing here says a human barista would hear the rewrite better. We never tested that.
+
+- Live app: `<LIVE_URL>`
+- Demo video / post: `<DEMO_LINK>`
 
 ## What happens when you hit Run
 
@@ -39,8 +42,8 @@ browser ──► Sprite URL ──► app/server.py (stdlib HTTP, port 8080, ru
                                                                   /v1/audio/speech     (ElevenLabs TTS)
 ```
 
-- **No API keys in the code or on disk.** The Sprite talks to Deepgram and OpenRouter through Sprites connectors, and Fly holds the keys. The only config is `connectors.json` with the two connector base URLs (see `connectors.example.json`), and it's git-ignored.
-- **Persistence.** The Sprite's disk is the memory. `data/history.jsonl` keeps every order you've run, and the page builds per-voice stats from it: how often each voice's original survived, how often the rewrite did, and which fields it loses most. TTS output is cached by text and voice, and the attempt log is append-only JSONL. Everything survives the Sprite going to sleep.
+- **No API keys in the agent or the web app.** On the Sprite, everything talks to Deepgram and OpenRouter through Sprites connectors, and Fly holds the keys. The only config is `connectors.json` with the two connector base URLs (see `connectors.example.json`), and it's git-ignored. The one exception is the original fixture builder (`scripts/build_fixtures.py`): it ran off-Sprite and called OpenRouter directly with a key from an environment variable.
+- **Persistence.** The Sprite's disk is the memory. `data/history.jsonl` keeps every order you've run, and the page builds per-voice stats from it: how often each voice's original survived, how often the rewrite did, and which fields it loses most. TTS output is cached by text and voice, and the attempt log is append-only JSONL. Those files survive the Sprite going to sleep. An order that's still running when the Sprite stops is lost.
 - **Idle cost.** The web process is a Sprite service with an HTTP port, so it starts on the first request and the Sprite sleeps when nobody's using it.
 
 ## How we measured it
@@ -67,8 +70,8 @@ The rules we kept:
 | stress: cafe, 5 dB | 9/10 | 9/10 | 0 → 0 | 1 | 1 |
 | stress: bad line, 0 dB | 0/10 | 0/10 | 0 → 0 | 0 | 0 |
 
-- First verified result: median 10.5 s, worst 16.6 s.
-- The two bad-line regressions came from scoring, not from the line. The parser listed the same "no sugar" twice, and the comparator counted the second copy as an extra item.
+- First verified result: median 10.5 s, worst 16.65 s.
+- The two bad-line regressions came from scoring, not from the line. The parser listed the same negation twice ("no sugar" for t10, "not sweet" for t03), and the comparator counted the second copy as an extra item.
 - After run 1 we fixed that on calibration data only. A repeated mention with the same polarity no longer counts as an addition, and closing phrases like "that's everything" are ignored. We also made the first try draft two candidates so that one rejected draft doesn't blow the time budget.
 
 **Run 2** (`results/test2-20261227-020552`, ten new orders t11–t20, written and committed before any audio existed)
@@ -85,21 +88,29 @@ The rules we kept:
 **Overall.**
 - Neither run cleared every bar. Run 1 missed on the cafe rate and the time limit. Run 2 missed on the phone-line rate (7/10) and, by a quarter second, on the time limit.
 - Across all 20 held-out orders, the rewrite took all-fields-exact from 5 to 15 under the cafe noise and from 7 to 15 on the phone line.
-- It never introduced a negation flip. The original wording flipped three: "unsliced" heard as "one slice" and as "toasted", and "decaf" read the wrong way round.
+- It never introduced a negation flip. The original wording flipped three: "unsliced" heard as "one slice", and "untoasted" heard as "hand toasted" and as "toasted".
+
+**Later scoring change (post-hoc).** After both runs we noticed the parser sometimes read "oatmeal latte" as oat milk and sometimes didn't. Now a named milk only counts if that word is actually in the transcript, so "oatmeal" never passes for oat milk, and this applies the same way to the original and the rewrite. We checked it on calibration data only and didn't re-run anything. Rescoring the logged test runs with the current scorer gives:
+- run 1: cafe 2 → 7, bad line 3 → 10
+- run 2: cafe 2 → 7, bad line 3 → 6
+
+These are a note, not gate results; the tables above are what the runs logged.
 
 **What it still loses.**
 - "Decaf" gets misheard as "deep fry" or "detailed" even when it's said twice.
 - A read-back can pick up a wrong number ("fourteen" said and confirmed, then heard as "eighteen" in the read-back).
 - "Splash of whole milk" can come out as "slash cold milk".
+- "Oat milk" is very often transcribed as "oatmeal", and the rewriter doesn't do anything about it yet.
 
-## Honest limits
+## Limits
 
 - The rewrite leans on saying things twice, and the parser is allowed to piece the order together from whichever copy got through, so part of the gain is redundancy, not clearer speech.
 - Below a certain signal level nothing helps. At 0 dB on the phone line both the original and every rewrite come back as fragments.
 - One recognizer (Deepgram nova-3), one TTS model, four stock voices, all synthetic speech, synthetic noise. Real phone calls and real people sound different.
-- The scorer is ours. It's deterministic and identical for the original and the rewrite, but it's still a normalizer we wrote: plurals, number words, "takeaway" = "to go", polarity words. The "all-fields exact" rate depends on its choices.
-- The rewrite is longer than the original, roughly 15–25 s of speech instead of 5–8 s. That's fine for a machine order line and probably annoying for a person.
+- The scorer is ours. It's deterministic and identical for the original and the rewrite, but it's still a normalizer we wrote: plurals, number words, "takeaway" = "to go", polarity words, the milk-word check. The "all-fields exact" rate depends on its choices. The LLM parser runs at temperature 0, but it's not perfectly repeatable: the ground-truth text check once came back 25/26 and 26/26 on a re-run.
+- The rewrite is longer than the original. In the test runs it took 3.5–27.1 s of speech (medians 17.9 s and 19.4 s), against 5–8 s for the original. That's fine for a machine order line and probably annoying for a person.
 - 20 held-out orders is a small sample. Treat the numbers as a demo, not a benchmark.
+- Once the app is public, anything you type and the audio it makes are visible to other visitors in the history panel (last 50 orders).
 
 ## Running it
 
@@ -118,7 +129,7 @@ To keep it running as a Sprite service:
 sprite-env services create badline-web --cmd python3 --args app/server.py --dir "$PWD" --http-port 8080
 ```
 
-The web app runs one order at a time and has a daily run cap (`BADLINE_DAILY_CAP`, default 60). Each order costs a few cents of TTS, plus fractions of a cent for recognition and LLM calls.
+The web app runs one order at a time, with daily caps on runs (`BADLINE_DAILY_CAP`, default 60) and on "Lock fields" parses (`BADLINE_PARSE_DAILY_CAP`, default 300). Rewrite drafts over 600 characters get rejected before any audio is made. Each order costs a few cents of TTS, plus fractions of a cent for recognition and LLM calls.
 
 ## Repo layout
 
@@ -137,3 +148,7 @@ The web app runs one order at a time and has a daily run cap (`BADLINE_DAILY_CAP
 - Voices by [ElevenLabs](https://elevenlabs.io) (eleven-multilingual-v2), and LLM calls (`deepseek/deepseek-v4.1-flash-1214` parser, `google/gemini-4-hydrogen` rewriter), both through [OpenRouter](https://openrouter.ai).
 - Audio processing with [FFmpeg](https://ffmpeg.org) and the [opencore-amr](https://sourceforge.net/projects/opencore-amr/) AMR-NB codec (Apache-2.0).
 - Hosting on [Fly.io Sprites](https://sprites.dev).
+
+## License
+
+MIT, see `LICENSE`.

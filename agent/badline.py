@@ -30,6 +30,7 @@ REWRITE_MODEL = os.environ.get("BADLINE_REWRITE_MODEL", "google/gemini-4-hydroge
 MAX_REWRITES = int(os.environ.get("BADLINE_MAX_REWRITES", "3"))
 PROBE_SEEDS = int(os.environ.get("BADLINE_PROBE_SEEDS", "2"))
 FIRST_CANDIDATES = int(os.environ.get("BADLINE_FIRST_CANDIDATES", "2"))
+MAX_SCRIPT_CHARS = int(os.environ.get("BADLINE_MAX_SCRIPT_CHARS", "600"))
 
 
 def _load_connectors():
@@ -399,18 +400,38 @@ def concept(phrase, neg=False):
     return frozenset(content), neg
 
 
+MILK_WORDS = ("oat", "almond", "soy", "coconut", "whole", "skim", "cashew", "macadamia", "rice", "lactose")
+
+
 def norm_milk(m):
     if m is None:
         return "none"
-    t = " ".join(_norm_str(m))
-    for k in ("oat", "almond", "soy", "coconut", "whole", "skim", "cashew", "macadamia", "rice", "lactose", "half"):
-        if k in t:
-            return {"half": "half and half", "soy": "soy"}.get(k, k)
+    tl = _norm_str(m)
+    t = " ".join(tl)
+    if t.startswith("unheard"):
+        return "unheard"
+    for k in MILK_WORDS:
+        if k in tl or k + "s" in tl or k + "milk" in tl:
+            return k
+    if "half" in tl:
+        return "half and half"
     if t in ("", "none", "no", "no milk", "black", "null"):
         return "none"
     if t in ("milk", "regular", "regular milk", "dairy", "normal", "normal milk", "cow", "cows milk", "2", "2%"):
         return "regular"
     return t
+
+
+def ground(extracted, transcript):
+    """Deterministic check that a named milk type is actually in the words, so 'oatmeal latte' is never quietly
+    read as oat milk. Applied the same way to every transcript (original, rewrite, probes, held-out)."""
+    words = set(_norm_str(transcript))
+    out = json.loads(json.dumps(extracted or {"items": []}))
+    for it in out.get("items") or []:
+        nm = norm_milk(it.get("milk"))
+        if nm in MILK_WORDS and not ({nm, nm + "s", nm + "milk"} & words):
+            it["milk"] = "unheard (%s)" % it.get("milk")
+    return out
 
 
 def norm_size(s):
@@ -632,7 +653,7 @@ def rewrite(original, locked, feedback, temperature=0.3):
     if feedback:
         user += "\n\nNotes from earlier tries:\n- " + "\n- ".join(feedback)
     return chat(REWRITE_MODEL, [{"role": "system", "content": REWRITE_RULES}, {"role": "user", "content": user}],
-                schema=REWRITE_SCHEMA, temperature=temperature, max_tokens=6000, reasoning={"effort": "low"})
+                schema=REWRITE_SCHEMA, temperature=temperature, max_tokens=3000, reasoning={"effort": "low"})
 
 
 def listen(wav, locked):
@@ -640,7 +661,7 @@ def listen(wav, locked):
     t = time.time()
     tr, conf = stt(wav)
     t_stt = time.time() - t
-    ex = extract(tr)
+    ex = ground(extract(tr), tr)
     c = compare(locked, ex)
     return dict(transcript=tr, confidence=conf, extracted=ex, exact=c["exact"], diffs=c["diffs"],
                 neg_flips=c["neg_flips"], neg_omitted=c["neg_omitted"], n_diffs=c["n_diffs"],
@@ -703,7 +724,19 @@ def run_agent(order, clean_wav, run_id, log_path, pool, on_event=None):
         rws = list(pool.map(lambda i: rewrite(order["spoken_text"], locked, fb, temperature=0.3 + 0.4 * i),
                             range(n_cand)))
         scripts = [re.sub(r"\s+", " ", r["script"]).strip() for r in rws]
-        g_futs = [pool.submit(lambda s=s: compare(locked, extract(s))) for s in scripts]
+        # anything this long would run 30 s+ of speech; refuse it before paying for TTS
+        long_i = [i for i, s in enumerate(scripts) if len(s) > MAX_SCRIPT_CHARS]
+        for i in long_i:
+            emit("rewrite_rejected", attempt=k, candidate=i, script=scripts[i][:MAX_SCRIPT_CHARS] + "...",
+                 guard=["too long: %d characters (limit %d)" % (len(scripts[i]), MAX_SCRIPT_CHARS)])
+            attempts.append(dict(attempt=k, candidate=i, script=scripts[i], guard_ok=False, guard=["too long"]))
+            feedback.append("Draft %d%s was %d characters; stay well under %d." % (
+                k, "abc"[i] if n_cand > 1 else "", len(scripts[i]), MAX_SCRIPT_CHARS))
+        keep = [i for i in range(len(scripts)) if i not in long_i]
+        if not keep:
+            continue
+        rws, scripts = [rws[i] for i in keep], [scripts[i] for i in keep]
+        g_futs = [pool.submit(lambda s=s: compare(locked, ground(extract(s), s))) for s in scripts]
         t_fut = pool.submit(tts, scripts[0], voice)
         chosen_i, rejected = None, []
         for i, gf in enumerate(g_futs):
@@ -713,10 +746,11 @@ def run_agent(order, clean_wav, run_id, log_path, pool, on_event=None):
                 break
             rejected.append((i, g))
         for i, g in rejected:
-            label = "%d%s" % (k, "abc"[i] if n_cand > 1 else "")
-            emit("rewrite_rejected", attempt=k, candidate=i, script=scripts[i], guard=diff_text(g["diffs"]),
+            ci = keep[i]
+            label = "%d%s" % (k, "abc"[ci] if n_cand > 1 else "")
+            emit("rewrite_rejected", attempt=k, candidate=ci, script=scripts[i], guard=diff_text(g["diffs"]),
                  changes=rws[i]["changes"])
-            attempts.append(dict(attempt=k, candidate=i, script=scripts[i], guard_ok=False, guard=diff_text(g["diffs"])))
+            attempts.append(dict(attempt=k, candidate=ci, script=scripts[i], guard_ok=False, guard=diff_text(g["diffs"])))
             feedback.append("Draft %s was thrown away before sending. Read as plain text, the script %s. It has to "
                             "say the locked order exactly." % (label, "; ".join(diff_text(g["diffs"]))))
         if chosen_i is None:

@@ -8,7 +8,7 @@ Everything here comes from `scripts/build_fixtures.py`. Run it from the repo roo
 
 | Path | What |
 |---|---|
-| `orders.json` | 16 fictional orders: 6 `calib` + 10 `test`. Each has `spoken_text`, `locked.items[]` (`quantity`, `item`, `size`, `milk`, `modifiers[]`, `negations[]`; `null` means the caller didn't say) and `tricky` tags |
+| `orders.json` | 16 fictional orders: 6 `calib` + 10 `test` (10 more `test2` orders live in `orders_test2.json`, see below). Each has `spoken_text`, `locked.items[]` (`quantity`, `item`, `size`, `milk`, `modifiers[]`, `negations[]`; `null` means the caller didn't say) and `tricky` tags |
 | `clean/<id>.wav` | Clean TTS speech, 16 kHz mono s16 |
 | `cafe/<id>_cafe.wav` | Cafe babble + clatter + pink noise at 5 dB SNR |
 | `bad_line/<id>_bad_line.wav` | 0 dB babble, phone band, AMR-NB codec, dropouts |
@@ -52,3 +52,25 @@ Every file must be at least 1 s long, have RMS above -50 dBFS, have active-frame
 - Orders with 2 or 3 items, and a split quantity ("one with soy and one with whole milk")
 - One control order with no negation at all (`t06`)
 
+
+## v2 levels and the second held-out set
+
+After the first calibration run, the held-out noise levels were moved (rule in `results/PREREG.md`). At 0 dB on the phone line the recognizer only returned fragments for every order, and 5 dB cafe noise was too easy to say anything.
+
+| Path | What |
+|---|---|
+| `v2/cafe/<id>_cafe.wav` | Same cafe chain and seeds, at **1 dB** SNR |
+| `v2/bad_line/<id>_bad_line.wav` | Same phone-line chain and seeds, babble at **8 dB** SNR |
+| `v2/manifest.json` | Seeds, offsets and dropouts for every v2 file |
+| `cafe/`, `bad_line/` (the files above) | The original 5 dB / 0 dB versions, kept as a stress row |
+
+`scripts/build_v2.py` builds the v2 files with `agent/badline.py`'s `degrade()`. With the v1 levels plugged in, that function reproduces the v1 files to within 1 LSB.
+
+**Second held-out set, t11–t20.** These were written after test run 1 and committed in `orders_test2.json` (split `test2`) before any audio existed; see `results/PREREG_v2.md`. They cover the same tricky categories with new wording and items, and use the same voice rotation. `scripts/build_test2.py` made their audio:
+- clean TTS with the same model and voices, through the Sprites OpenRouter connector rather than a direct key
+- the v2 levels into `v2/`
+- the v1 levels into `cafe/` and `bad_line/`
+
+Every file is listed in `test2_manifest.json`.
+
+In total: 26 orders (6 calib, 10 test, 10 test2).

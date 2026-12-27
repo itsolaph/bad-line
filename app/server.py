@@ -1,8 +1,8 @@
-"""Bad Line web service: paste an order, watch the agent rewrite it until it survives a bad line.
+"""Bad Line web service: paste an order, watch the agent rewrite it for a bad line (up to 3 tries).
 
 Stdlib only. Run on the Sprite:  python3 app/server.py   (listens on :8080, the Sprite URL's default port)
 """
-import concurrent.futures as cf, http.server, json, os, re, sys, tempfile, threading, time, uuid
+import concurrent.futures as cf, http.server, json, os, re, sys, tempfile, threading, time, traceback, uuid
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "agent"))
 import badline as B
 
@@ -11,18 +11,29 @@ STATIC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 HISTORY = os.path.join(B.DATA, "history.jsonl")
 WEB_LOG = os.path.join(B.DATA, "web_attempts.jsonl")
 QUOTA = os.path.join(B.DATA, "quota.json")
-DAILY_CAP = int(os.environ.get("BADLINE_DAILY_CAP", "60"))
+DAILY_CAP = int(os.environ.get("BADLINE_DAILY_CAP", "60"))              # full runs per UTC day
+PARSE_DAILY_CAP = int(os.environ.get("BADLINE_PARSE_DAILY_CAP", "300"))  # "Lock fields" calls per UTC day
 MAX_CHARS = 280
+MAX_FIELD_CHARS = 60
+MAX_LIST = 8
+HISTORY_SHOWN = 50
+MAX_JOBS = 50
+JOB_TTL_S = 3600
 VOICES = ["george", "sarah", "brian", "lily"]
 
 POOL = cf.ThreadPoolExecutor(16)
 JOBS = {}
 JOBS_LOCK = threading.Lock()
-RUN_SLOT = threading.Semaphore(1)       # one order at a time keeps spend and load predictable
+RUN_SLOT = threading.Lock()       # one order at a time keeps spend and load predictable
 _qlock = threading.Lock()
 
 
-def take_quota():
+def log_err(where):
+    sys.stderr.write("[%s] %s\n%s\n" % (time.strftime("%H:%M:%S"), where, traceback.format_exc()))
+    sys.stderr.flush()
+
+
+def take_quota(kind, cap):
     day = time.strftime("%Y-%m-%d", time.gmtime())
     with _qlock:
         q = {}
@@ -32,10 +43,10 @@ def take_quota():
             except Exception:
                 q = {}
         if q.get("day") != day:
-            q = {"day": day, "runs": 0}
-        if q["runs"] >= DAILY_CAP:
+            q = {"day": day}
+        if q.get(kind, 0) >= cap:
             return False
-        q["runs"] += 1
+        q[kind] = q.get(kind, 0) + 1
         json.dump(q, open(QUOTA, "w"))
         return True
 
@@ -43,7 +54,12 @@ def take_quota():
 def read_history(limit=None):
     if not os.path.exists(HISTORY):
         return []
-    rows = [json.loads(l) for l in open(HISTORY) if l.strip()]
+    rows = []
+    for l in open(HISTORY):
+        try:
+            rows.append(json.loads(l))
+        except Exception:
+            pass
     return rows[-limit:] if limit else rows
 
 
@@ -73,65 +89,85 @@ def _brief(r):
                 diffs=r["diffs"], fields_failed=sorted({d["field"] for d in r["diffs"]}), audio=r.get("audio"))
 
 
+def prune_jobs():
+    now = time.time()
+    with JOBS_LOCK:
+        for jid in [j for j, v in JOBS.items() if v["done"] and now - v["created"] > JOB_TTL_S]:
+            del JOBS[jid]
+        done = sorted((v["created"], j) for j, v in JOBS.items() if v["done"])
+        while len(JOBS) > MAX_JOBS and done:
+            del JOBS[done.pop(0)[1]]
+
+
 def run_job(jid, text, voice, locked):
+    """Runs with RUN_SLOT already held by the request handler; releases it when finished."""
     job = JOBS[jid]
 
     def emit(ev):
-        ev = dict(ev)
         with JOBS_LOCK:
-            job["events"].append(ev)
+            job["events"].append(dict(ev))
 
     try:
-        with RUN_SLOT:
-            t0 = time.time()
-            emit(dict(stage="tts_original", t=0.0, text=text, voice=voice))
-            mp3, _ = B.tts(text, voice)
-            wav = os.path.join(B.DATA, "audio", "web_%s_orig.wav" % jid)
-            with tempfile.TemporaryDirectory(dir=os.path.join(B.DATA, "tmp")) as td:
-                B.decode_norm(mp3, wav, td)
-            emit(dict(stage="original_audio", t=round(time.time() - t0, 2), audio=os.path.relpath(wav, B.DATA)))
-            order = {"id": jid, "spoken_text": text, "locked": locked, "voice": voice}
-            res = B.run_agent(order, wav, "web", WEB_LOG, POOL, on_event=emit)
-            # final check: fresh seeds the agent never probed with, same for original and rewrite
-            check = {"original": {}, "rewrite": {}}
-            jobs = [("original", wav)] + ([("rewrite", os.path.join(B.DATA, res["chosen"]["audio"]))] if res["chosen"] else [])
+        t0 = time.time()
+        emit(dict(stage="tts_original", t=0.0, text=text, voice=voice))
+        mp3, _ = B.tts(text, voice)
+        wav = os.path.join(B.DATA, "audio", "web_%s_orig.wav" % jid)
+        with tempfile.TemporaryDirectory(dir=os.path.join(B.DATA, "tmp")) as td:
+            B.decode_norm(mp3, wav, td)
+        emit(dict(stage="original_audio", t=round(time.time() - t0, 2), audio=os.path.relpath(wav, B.DATA)))
+        order = {"id": jid, "spoken_text": text, "locked": locked, "voice": voice}
+        res = B.run_agent(order, wav, "web", WEB_LOG, POOL, on_event=emit)
+        # final check: fresh seeds the agent never probed with, same for original and rewrite
+        check = {"original": {}, "rewrite": {}}
+        srcs = [("original", wav)] + ([("rewrite", os.path.join(B.DATA, res["chosen"]["audio"]))] if res["chosen"] else [])
 
-            def one(args):
-                who, src, c = args
-                out = os.path.join(B.DATA, "audio", "web_%s_check_%s_%s.wav" % (jid, who, c))
-                B.degrade(src, c, B.seed_of(jid, c, "check"), out, ref_duration=res["ref_duration_s"])
-                r = B.listen(out, locked)
-                r["audio"] = os.path.relpath(out, B.DATA)
-                return who, c, r
-            for who, c, r in POOL.map(one, [(w, s, c) for w, s in jobs for c in B.CONDITIONS]):
-                check[who][c] = _brief(r)
-            emit(dict(stage="final_check", t=round(time.time() - t0, 2), check=check,
-                      script=res["chosen"] and res["chosen"]["script"], accepted=res["accepted"]))
-            h = dict(id=jid, ts=round(time.time(), 1), text=text, voice=voice, locked=locked,
-                     script=res["chosen"] and res["chosen"]["script"], accepted=res["accepted"],
-                     attempts=len(res["attempts"]), first_result_s=res["first_result_s"],
-                     total_s=round(time.time() - t0, 2), check=check)
-            with open(HISTORY, "a") as f:
-                f.write(json.dumps(h) + "\n")
-    except Exception as e:
-        emit(dict(stage="error", error=str(e)[:300]))
+        def one(args):
+            who, src, c = args
+            out = os.path.join(B.DATA, "audio", "web_%s_check_%s_%s.wav" % (jid, who, c))
+            B.degrade(src, c, B.seed_of(jid, c, "check"), out, ref_duration=res["ref_duration_s"])
+            r = B.listen(out, locked)
+            r["audio"] = os.path.relpath(out, B.DATA)
+            return who, c, r
+        for who, c, r in POOL.map(one, [(w, s, c) for w, s in srcs for c in B.CONDITIONS]):
+            check[who][c] = _brief(r)
+        emit(dict(stage="final_check", t=round(time.time() - t0, 2), check=check,
+                  script=res["chosen"] and res["chosen"]["script"], accepted=res["accepted"]))
+        h = dict(id=jid, ts=round(time.time(), 1), text=text, voice=voice, locked=locked,
+                 script=res["chosen"] and res["chosen"]["script"], accepted=res["accepted"],
+                 attempts=len(res["attempts"]), first_result_s=res["first_result_s"],
+                 total_s=round(time.time() - t0, 2), check=check)
+        with open(HISTORY, "a") as f:
+            f.write(json.dumps(h) + "\n")
+    except Exception:
+        log_err("job %s" % jid)
+        emit(dict(stage="error", error="Something went wrong on the server while running this order. Try again in a bit."))
     finally:
         with JOBS_LOCK:
             job["done"] = True
+        RUN_SLOT.release()
+
+
+def _short_str(x, allow_none=True):
+    if x is None:
+        return allow_none
+    return isinstance(x, str) and 0 < len(x.strip()) <= MAX_FIELD_CHARS
 
 
 def valid_locked(lk):
     if not isinstance(lk, dict) or not isinstance(lk.get("items"), list) or not lk["items"] or len(lk["items"]) > 6:
         return False
     for it in lk["items"]:
-        if not isinstance(it, dict) or not isinstance(it.get("item"), str) or not it["item"].strip():
+        if not isinstance(it, dict) or not _short_str(it.get("item"), allow_none=False):
             return False
-        if not isinstance(it.get("quantity"), int) or not 0 < it["quantity"] < 1000:
+        q = it.get("quantity")
+        if not isinstance(q, int) or isinstance(q, bool) or not 0 < q < 1000:
+            return False
+        if not _short_str(it.get("size")) or not _short_str(it.get("milk")):
             return False
         for k in ("modifiers", "negations"):
-            if not isinstance(it.get(k, []), list):
+            v = it.setdefault(k, [])
+            if not isinstance(v, list) or len(v) > MAX_LIST or not all(_short_str(s, allow_none=False) for s in v):
                 return False
-            it.setdefault(k, [])
         it.setdefault("size", None)
         it.setdefault("milk", None)
     return True
@@ -170,16 +206,18 @@ class H(http.server.BaseHTTPRequestHandler):
             return self._send(200, [dict(id=o["id"], voice=o["voice"], text=o["spoken_text"], locked=o["locked"])
                                     for o in B.load_orders()])
         if p == "/api/history":
-            rows = read_history(30)[::-1]
-            return self._send(200, rows)
+            return self._send(200, read_history(HISTORY_SHOWN)[::-1])
         if p == "/api/stats":
-            return self._send(200, dict(voices=voice_stats(), usage=B.usage_snapshot()))
+            return self._send(200, dict(voices=voice_stats()))
         m = re.fullmatch(r"/api/job/([a-f0-9]{12})", p)
         if m:
             job = JOBS.get(m.group(1))
             if not job:
                 return self._send(404, {"error": "unknown job"})
-            since = int(q.get("since", "0") or 0)
+            try:
+                since = max(0, int(q.get("since", "0") or 0))
+            except ValueError:
+                since = 0
             with JOBS_LOCK:
                 evs = job["events"][since:]
                 done = job["done"]
@@ -201,26 +239,36 @@ class H(http.server.BaseHTTPRequestHandler):
         if p == "/api/parse":
             if not text or len(text) > MAX_CHARS:
                 return self._send(400, {"error": "order text must be 1-%d characters" % MAX_CHARS})
+            if not take_quota("parses", PARSE_DAILY_CAP):
+                return self._send(429, {"error": "daily cap for locking fields reached, try again tomorrow"})
             try:
                 return self._send(200, {"locked": B.extract(text)})
-            except Exception as e:
-                return self._send(502, {"error": str(e)[:200]})
+            except Exception:
+                log_err("parse")
+                return self._send(502, {"error": "couldn't parse that order right now, try again"})
         if p == "/api/run":
             voice = body.get("voice") if body.get("voice") in VOICES else VOICES[0]
             locked = body.get("locked")
             if not text or len(text) > MAX_CHARS or not valid_locked(locked):
-                return self._send(400, {"error": "need order text (max %d chars) and a locked order with at least one item"
-                                                 % MAX_CHARS})
+                return self._send(400, {"error": "need order text (max %d chars) and a locked order: 1-6 items, short "
+                                                 "text fields (max %d chars), at most %d extras each"
+                                                 % (MAX_CHARS, MAX_FIELD_CHARS, MAX_LIST)})
             if not RUN_SLOT.acquire(blocking=False):
                 return self._send(429, {"error": "another order is running, try again in a few seconds"})
-            RUN_SLOT.release()
-            if not take_quota():
-                return self._send(429, {"error": "daily run cap reached"})
-            jid = uuid.uuid4().hex[:12]
-            with JOBS_LOCK:
-                JOBS[jid] = {"events": [], "done": False}
-            threading.Thread(target=run_job, args=(jid, text, voice, locked), daemon=True).start()
-            return self._send(200, {"job": jid})
+            started = False
+            try:
+                if not take_quota("runs", DAILY_CAP):
+                    return self._send(429, {"error": "daily run cap reached, try again tomorrow"})
+                prune_jobs()
+                jid = uuid.uuid4().hex[:12]
+                with JOBS_LOCK:
+                    JOBS[jid] = {"events": [], "done": False, "created": time.time()}
+                threading.Thread(target=run_job, args=(jid, text, voice, locked), daemon=True).start()
+                started = True
+                return self._send(200, {"job": jid})
+            finally:
+                if not started:
+                    RUN_SLOT.release()
         return self._send(404, {"error": "not found"})
 
 

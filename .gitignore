@@ -2,3 +2,5 @@ data/
 connectors.json
 __pycache__/
 *.pyc
+.cache/
+.build.log
