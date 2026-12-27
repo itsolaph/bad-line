@@ -27,13 +27,16 @@ B.log_event(log, run_id=run_id, stage="config", extract_model=B.EXTRACT_MODEL, r
             orders=[o["id"] for o in orders])
 
 pool = cf.ThreadPoolExecutor(16)
+ALL_CONDS = ("clean",) + B.CONDITIONS + ("cafe_stress", "bad_line_stress")
 rows = []
 for o in orders:
     oid = o["id"]
     clean = os.path.join(B.FIX, "clean", oid + ".wav")
-    # baseline: the committed fixture files (clean + both held-out conditions)
-    base_files = {"clean": clean, "cafe": os.path.join(B.FIX, "cafe", oid + "_cafe.wav"),
-                  "bad_line": os.path.join(B.FIX, "bad_line", oid + "_bad_line.wav")}
+    # baseline: the committed fixture files. cafe/bad_line = v2 pre-registered levels; *_stress = v1 levels
+    base_files = {"clean": clean, "cafe": os.path.join(B.FIX, "v2", "cafe", oid + "_cafe.wav"),
+                  "bad_line": os.path.join(B.FIX, "v2", "bad_line", oid + "_bad_line.wav"),
+                  "cafe_stress": os.path.join(B.FIX, "cafe", oid + "_cafe.wav"),
+                  "bad_line_stress": os.path.join(B.FIX, "bad_line", oid + "_bad_line.wav")}
     base_f = {c: pool.submit(B.listen, p, o["locked"]) for c, p in base_files.items()}
     agent = B.run_agent(o, clean, run_id, log, pool)
     base = {c: f.result() for c, f in base_f.items()}
@@ -46,12 +49,14 @@ for o in orders:
         def ho(c):
             if c == "clean":
                 return B.listen(wav, o["locked"])
+            cond = c.replace("_stress", "")
+            snr = B.STRESS_SNR[cond] if c.endswith("_stress") else None
             out = os.path.join(B.DATA, "audio", "%s_%s_heldout_%s.wav" % (run_id, oid, c))
-            meta = B.degrade(wav, c, B.heldout_seed(oid, c), out, ref_duration=agent["ref_duration_s"])
+            meta = B.degrade(wav, cond, B.heldout_seed(oid, cond), out, ref_duration=agent["ref_duration_s"], snr=snr)
             r = B.listen(out, o["locked"])
             r.update(audio=os.path.relpath(out, B.DATA), noise=meta)
             return r
-        futs = {c: pool.submit(ho, c) for c in ("clean",) + B.CONDITIONS}
+        futs = {c: pool.submit(ho, c) for c in ALL_CONDS}
         rew = {c: f.result() for c, f in futs.items()}
         for c, r in rew.items():
             B.log_event(log, run_id=run_id, order_id=oid, stage="heldout", who="rewrite", condition=c,
@@ -60,7 +65,7 @@ for o in orders:
                n_attempts=len(agent["attempts"]), chosen_attempt=agent["chosen"] and agent["chosen"]["attempt"],
                script=agent["chosen"] and agent["chosen"]["script"], original=o["spoken_text"],
                original_probe_exact=sum(r["exact"] for r in agent["original_probe"]))
-    for c in ("clean",) + B.CONDITIONS:
+    for c in ALL_CONDS:
         b = base[c]
         row["base_" + c] = dict(exact=b["exact"], flips=b["neg_flips"], omitted=b["neg_omitted"],
                                 transcript=b["transcript"], diffs=B.diff_text(b["diffs"]))
@@ -73,11 +78,13 @@ for o in orders:
     rows.append(row)
     print(oid, "first %.1fs total %.1fs" % (row["first_result_s"] or -1, row["total_s"]),
           " ".join("%s:%s->%s" % (c, int(row["base_" + c]["exact"]), int(bool(row["rew_" + c] and row["rew_" + c]["exact"])))
-                   for c in ("clean",) + B.CONDITIONS), flush=True)
+                   for c in ALL_CONDS), flush=True)
 
 # ------------------------------------------------------------------ summary
-summ = dict(run_id=run_id, split=args.split, n=len(rows), conditions={})
-for c in ("clean",) + B.CONDITIONS:
+summ = dict(run_id=run_id, split=args.split, n=len(rows), conditions={},
+            levels=dict(cafe=B.CAFE_SNR, bad_line=B.BADLINE_SNR, cafe_stress=B.STRESS_SNR["cafe"],
+                        bad_line_stress=B.STRESS_SNR["bad_line"]))
+for c in ALL_CONDS:
     be = [r["base_" + c]["exact"] for r in rows]
     re_ = [bool(r["rew_" + c] and r["rew_" + c]["exact"]) for r in rows]
     summ["conditions"][c] = dict(

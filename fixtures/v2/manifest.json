@@ -1,0 +1,679 @@
+{
+ "note": "v2 held-out levels, pre-registered in results/PREREG.md; chain and seeds identical to v1",
+ "cafe_snr_db": 1.0,
+ "bad_line_snr_db": 8.0,
+ "files": [
+  {
+   "condition": "cafe",
+   "seed": 4158198198,
+   "duration_s": 5.43,
+   "snr_db": 1.0,
+   "babble_offset_s": 1.697,
+   "clatter_offset_s": 21.846,
+   "pink_seed": 2010714551,
+   "file": "v2/cafe/c01_cafe.wav",
+   "order_id": "c01",
+   "split": "calib",
+   "peak_dbfs": -1.04,
+   "rms_dbfs": -18.27,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 4169491628,
+   "duration_s": 5.43,
+   "snr_db": 8.0,
+   "babble_offset_s": 29.194,
+   "dropouts_s": [
+    [
+     0.905,
+     0.985
+    ],
+    [
+     3.714,
+     3.89
+    ],
+    [
+     4.393,
+     4.553
+    ]
+   ],
+   "file": "v2/bad_line/c01_bad_line.wav",
+   "order_id": "c01",
+   "split": "calib",
+   "peak_dbfs": -7.41,
+   "rms_dbfs": -27.74,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3804864107,
+   "duration_s": 5.561,
+   "snr_db": 1.0,
+   "babble_offset_s": 1.71,
+   "clatter_offset_s": 15.191,
+   "pink_seed": 1657380460,
+   "file": "v2/cafe/c02_cafe.wav",
+   "order_id": "c02",
+   "split": "calib",
+   "peak_dbfs": -3.39,
+   "rms_dbfs": -18.24,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 1852997394,
+   "duration_s": 5.561,
+   "snr_db": 8.0,
+   "babble_offset_s": 18.35,
+   "dropouts_s": [
+    [
+     1.149,
+     1.333
+    ],
+    [
+     1.643,
+     1.779
+    ],
+    [
+     2.47,
+     2.59
+    ]
+   ],
+   "file": "v2/bad_line/c02_bad_line.wav",
+   "order_id": "c02",
+   "split": "calib",
+   "peak_dbfs": -8.02,
+   "rms_dbfs": -25.57,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3612085909,
+   "duration_s": 5.274,
+   "snr_db": 1.0,
+   "babble_offset_s": 18.345,
+   "clatter_offset_s": 25.216,
+   "pink_seed": 1464602262,
+   "file": "v2/cafe/c03_cafe.wav",
+   "order_id": "c03",
+   "split": "calib",
+   "peak_dbfs": -0.96,
+   "rms_dbfs": -18.16,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 1161487282,
+   "duration_s": 5.274,
+   "snr_db": 8.0,
+   "babble_offset_s": 8.5,
+   "dropouts_s": [
+    [
+     1.986,
+     2.187
+    ],
+    [
+     2.638,
+     2.791
+    ],
+    [
+     3.504,
+     3.644
+    ]
+   ],
+   "file": "v2/bad_line/c03_bad_line.wav",
+   "order_id": "c03",
+   "split": "calib",
+   "peak_dbfs": -8.48,
+   "rms_dbfs": -27.83,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3752201657,
+   "duration_s": 6.214,
+   "snr_db": 1.0,
+   "babble_offset_s": 17.056,
+   "clatter_offset_s": 27.475,
+   "pink_seed": 1604718010,
+   "file": "v2/cafe/c04_cafe.wav",
+   "order_id": "c04",
+   "split": "calib",
+   "peak_dbfs": -2.16,
+   "rms_dbfs": -18.1,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 358733972,
+   "duration_s": 6.214,
+   "snr_db": 8.0,
+   "babble_offset_s": 4.17,
+   "dropouts_s": [
+    [
+     1.019,
+     1.165
+    ],
+    [
+     2.349,
+     2.479
+    ],
+    [
+     3.979,
+     4.064
+    ]
+   ],
+   "file": "v2/bad_line/c04_bad_line.wav",
+   "order_id": "c04",
+   "split": "calib",
+   "peak_dbfs": -5.47,
+   "rms_dbfs": -25.98,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 1193935756,
+   "duration_s": 7.364,
+   "snr_db": 1.0,
+   "babble_offset_s": 8.21,
+   "clatter_offset_s": 6.103,
+   "pink_seed": 1193935756,
+   "file": "v2/cafe/c05_cafe.wav",
+   "order_id": "c05",
+   "split": "calib",
+   "peak_dbfs": -0.33,
+   "rms_dbfs": -19.35,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 3255205804,
+   "duration_s": 7.364,
+   "snr_db": 8.0,
+   "babble_offset_s": 17.312,
+   "dropouts_s": [
+    [
+     0.784,
+     0.974
+    ],
+    [
+     1.434,
+     1.614
+    ],
+    [
+     2.173,
+     2.31
+    ]
+   ],
+   "file": "v2/bad_line/c05_bad_line.wav",
+   "order_id": "c05",
+   "split": "calib",
+   "peak_dbfs": -7.23,
+   "rms_dbfs": -29.21,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 1466787235,
+   "duration_s": 5.378,
+   "snr_db": 1.0,
+   "babble_offset_s": 5.047,
+   "clatter_offset_s": 24.825,
+   "pink_seed": 1466787235,
+   "file": "v2/cafe/c06_cafe.wav",
+   "order_id": "c06",
+   "split": "calib",
+   "peak_dbfs": -3.47,
+   "rms_dbfs": -18.14,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2522906411,
+   "duration_s": 5.378,
+   "snr_db": 8.0,
+   "babble_offset_s": 6.168,
+   "dropouts_s": [
+    [
+     0.882,
+     1.005
+    ],
+    [
+     1.675,
+     1.812
+    ],
+    [
+     3.937,
+     4.089
+    ]
+   ],
+   "file": "v2/bad_line/c06_bad_line.wav",
+   "order_id": "c06",
+   "split": "calib",
+   "peak_dbfs": -5.27,
+   "rms_dbfs": -26.45,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 1777819980,
+   "duration_s": 5.901,
+   "snr_db": 1.0,
+   "babble_offset_s": 13.283,
+   "clatter_offset_s": 26.762,
+   "pink_seed": 1777819980,
+   "file": "v2/cafe/t01_cafe.wav",
+   "order_id": "t01",
+   "split": "test",
+   "peak_dbfs": -1.66,
+   "rms_dbfs": -18.1,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 1608145965,
+   "duration_s": 5.901,
+   "snr_db": 8.0,
+   "babble_offset_s": 2.288,
+   "dropouts_s": [
+    [
+     1.544,
+     1.657
+    ],
+    [
+     2.162,
+     2.358
+    ],
+    [
+     4.297,
+     4.402
+    ]
+   ],
+   "file": "v2/bad_line/t01_bad_line.wav",
+   "order_id": "t01",
+   "split": "test",
+   "peak_dbfs": -7.99,
+   "rms_dbfs": -28.53,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 4180530901,
+   "duration_s": 5.509,
+   "snr_db": 1.0,
+   "babble_offset_s": 10.247,
+   "clatter_offset_s": 0.903,
+   "pink_seed": 2033047254,
+   "file": "v2/cafe/t02_cafe.wav",
+   "order_id": "t02",
+   "split": "test",
+   "peak_dbfs": -2.46,
+   "rms_dbfs": -18.12,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2171708010,
+   "duration_s": 5.509,
+   "snr_db": 8.0,
+   "babble_offset_s": 30.278,
+   "dropouts_s": [
+    [
+     0.39,
+     0.507
+    ],
+    [
+     1.488,
+     1.579
+    ],
+    [
+     2.7,
+     2.825
+    ]
+   ],
+   "file": "v2/bad_line/t02_bad_line.wav",
+   "order_id": "t02",
+   "split": "test",
+   "peak_dbfs": -6.98,
+   "rms_dbfs": -25.41,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 2323709480,
+   "duration_s": 6.11,
+   "snr_db": 1.0,
+   "babble_offset_s": 28.303,
+   "clatter_offset_s": 24.061,
+   "pink_seed": 176225833,
+   "file": "v2/cafe/t03_cafe.wav",
+   "order_id": "t03",
+   "split": "test",
+   "peak_dbfs": -1.77,
+   "rms_dbfs": -18.39,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 3627390239,
+   "duration_s": 6.11,
+   "snr_db": 8.0,
+   "babble_offset_s": 4.903,
+   "dropouts_s": [
+    [
+     0.814,
+     0.914
+    ],
+    [
+     2.994,
+     3.211
+    ],
+    [
+     4.123,
+     4.242
+    ]
+   ],
+   "file": "v2/bad_line/t03_bad_line.wav",
+   "order_id": "t03",
+   "split": "test",
+   "peak_dbfs": -8.1,
+   "rms_dbfs": -26.79,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 4257131258,
+   "duration_s": 8.356,
+   "snr_db": 1.0,
+   "babble_offset_s": 13.86,
+   "clatter_offset_s": 27.467,
+   "pink_seed": 2109647611,
+   "file": "v2/cafe/t04_cafe.wav",
+   "order_id": "t04",
+   "split": "test",
+   "peak_dbfs": -3.07,
+   "rms_dbfs": -17.98,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 1837395773,
+   "duration_s": 8.356,
+   "snr_db": 8.0,
+   "babble_offset_s": 18.618,
+   "dropouts_s": [
+    [
+     0.739,
+     0.82
+    ],
+    [
+     4.505,
+     4.625
+    ],
+    [
+     6.01,
+     6.166
+    ]
+   ],
+   "file": "v2/bad_line/t04_bad_line.wav",
+   "order_id": "t04",
+   "split": "test",
+   "peak_dbfs": -6.73,
+   "rms_dbfs": -25.31,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 972817406,
+   "duration_s": 6.867,
+   "snr_db": 1.0,
+   "babble_offset_s": 10.902,
+   "clatter_offset_s": 20.231,
+   "pink_seed": 972817406,
+   "file": "v2/cafe/t05_cafe.wav",
+   "order_id": "t05",
+   "split": "test",
+   "peak_dbfs": -1.32,
+   "rms_dbfs": -18.18,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2281003808,
+   "duration_s": 6.867,
+   "snr_db": 8.0,
+   "babble_offset_s": 11.807,
+   "dropouts_s": [
+    [
+     1.418,
+     1.509
+    ],
+    [
+     3.008,
+     3.112
+    ],
+    [
+     3.779,
+     3.927
+    ]
+   ],
+   "file": "v2/bad_line/t05_bad_line.wav",
+   "order_id": "t05",
+   "split": "test",
+   "peak_dbfs": -9.77,
+   "rms_dbfs": -29.5,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 2017098800,
+   "duration_s": 6.214,
+   "snr_db": 1.0,
+   "babble_offset_s": 0.274,
+   "clatter_offset_s": 5.991,
+   "pink_seed": 2017098800,
+   "file": "v2/cafe/t06_cafe.wav",
+   "order_id": "t06",
+   "split": "test",
+   "peak_dbfs": -2.89,
+   "rms_dbfs": -18.31,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 1582415065,
+   "duration_s": 6.214,
+   "snr_db": 8.0,
+   "babble_offset_s": 33.174,
+   "dropouts_s": [
+    [
+     0.528,
+     0.724
+    ],
+    [
+     1.594,
+     1.758
+    ],
+    [
+     2.812,
+     3.007
+    ]
+   ],
+   "file": "v2/bad_line/t06_bad_line.wav",
+   "order_id": "t06",
+   "split": "test",
+   "peak_dbfs": -5.91,
+   "rms_dbfs": -26.34,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 363625857,
+   "duration_s": 7.703,
+   "snr_db": 1.0,
+   "babble_offset_s": 12.706,
+   "clatter_offset_s": 7.686,
+   "pink_seed": 363625857,
+   "file": "v2/cafe/t07_cafe.wav",
+   "order_id": "t07",
+   "split": "test",
+   "peak_dbfs": -1.98,
+   "rms_dbfs": -18.25,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2247364171,
+   "duration_s": 7.703,
+   "snr_db": 8.0,
+   "babble_offset_s": 28.315,
+   "dropouts_s": [
+    [
+     3.138,
+     3.238
+    ],
+    [
+     3.764,
+     3.95
+    ],
+    [
+     6.351,
+     6.544
+    ]
+   ],
+   "file": "v2/bad_line/t07_bad_line.wav",
+   "order_id": "t07",
+   "split": "test",
+   "peak_dbfs": -7.9,
+   "rms_dbfs": -28.27,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 913481446,
+   "duration_s": 6.58,
+   "snr_db": 1.0,
+   "babble_offset_s": 19.465,
+   "clatter_offset_s": 23.117,
+   "pink_seed": 913481446,
+   "file": "v2/cafe/t08_cafe.wav",
+   "order_id": "t08",
+   "split": "test",
+   "peak_dbfs": -4.02,
+   "rms_dbfs": -18.02,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 27156019,
+   "duration_s": 6.58,
+   "snr_db": 8.0,
+   "babble_offset_s": 14.571,
+   "dropouts_s": [
+    [
+     1.138,
+     1.358
+    ],
+    [
+     3.945,
+     4.118
+    ],
+    [
+     5.78,
+     5.925
+    ]
+   ],
+   "file": "v2/bad_line/t08_bad_line.wav",
+   "order_id": "t08",
+   "split": "test",
+   "peak_dbfs": -8.05,
+   "rms_dbfs": -25.61,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3358451860,
+   "duration_s": 5.796,
+   "snr_db": 1.0,
+   "babble_offset_s": 31.828,
+   "clatter_offset_s": 13.717,
+   "pink_seed": 1210968213,
+   "file": "v2/cafe/t09_cafe.wav",
+   "order_id": "t09",
+   "split": "test",
+   "peak_dbfs": -2.04,
+   "rms_dbfs": -18.26,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2838635579,
+   "duration_s": 5.796,
+   "snr_db": 8.0,
+   "babble_offset_s": 31.094,
+   "dropouts_s": [
+    [
+     1.046,
+     1.25
+    ],
+    [
+     3.119,
+     3.232
+    ],
+    [
+     3.879,
+     4.089
+    ]
+   ],
+   "file": "v2/bad_line/t09_bad_line.wav",
+   "order_id": "t09",
+   "split": "test",
+   "peak_dbfs": -8.52,
+   "rms_dbfs": -29.09,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 1572732324,
+   "duration_s": 6.867,
+   "snr_db": 1.0,
+   "babble_offset_s": 28.669,
+   "clatter_offset_s": 15.674,
+   "pink_seed": 1572732324,
+   "file": "v2/cafe/t10_cafe.wav",
+   "order_id": "t10",
+   "split": "test",
+   "peak_dbfs": -1.27,
+   "rms_dbfs": -18.07,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 3337771201,
+   "duration_s": 6.867,
+   "snr_db": 8.0,
+   "babble_offset_s": 8.112,
+   "dropouts_s": [
+    [
+     1.41,
+     1.528
+    ],
+    [
+     5.231,
+     5.395
+    ],
+    [
+     5.909,
+     6.023
+    ]
+   ],
+   "file": "v2/bad_line/t10_bad_line.wav",
+   "order_id": "t10",
+   "split": "test",
+   "peak_dbfs": -5.11,
+   "rms_dbfs": -25.98,
+   "clipped_samples": 0
+  }
+ ]
+}

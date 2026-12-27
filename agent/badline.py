@@ -12,8 +12,9 @@ DATA = os.environ.get("BADLINE_DATA") or os.path.join(ROOT, "data")
 FF = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
 SR = 16000
 TARGET_ACTIVE_DBFS = -20.0
-CAFE_SNR = 5.0
-BADLINE_SNR = 0.0
+CAFE_SNR = 1.0                      # pre-registered in results/PREREG.md (was 5 dB in fixtures v1)
+BADLINE_SNR = 8.0                   # pre-registered in results/PREREG.md (was 0 dB in fixtures v1)
+STRESS_SNR = {"cafe": 5.0, "bad_line": 0.0}   # the original v1 fixture levels, kept as a stress row
 BED_SECONDS = 40.0
 CAFE_REL = dict(babble_db=0.0, clatter_db=-9.0, pink_db=-15.0)
 PINK_RMS_DB_AT_1 = -13.97          # measured once by scripts/build_fixtures.py (manifest.json)
