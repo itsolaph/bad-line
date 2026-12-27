@@ -1,0 +1,925 @@
+{
+ "note": "t11-t20 audio; see results/PREREG_v2.md",
+ "files": [
+  {
+   "file": "clean/t11.wav",
+   "order_id": "t11",
+   "condition": "clean",
+   "voice": "brian",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 7.05,
+   "rms_dbfs": -21.45,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -4.08,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 2742371778,
+   "duration_s": 7.05,
+   "snr_db": 1.0,
+   "babble_offset_s": 12.445,
+   "clatter_offset_s": 17.899,
+   "pink_seed": 594888131,
+   "file": "v2/cafe/t11_cafe.wav",
+   "order_id": "t11",
+   "level": "v2",
+   "peak_dbfs": -2.68,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 2742371778,
+   "duration_s": 7.05,
+   "snr_db": 5.0,
+   "babble_offset_s": 12.445,
+   "clatter_offset_s": 17.899,
+   "pink_seed": 594888131,
+   "file": "cafe/t11_cafe.wav",
+   "order_id": "t11",
+   "level": "v1_stress",
+   "peak_dbfs": -3.18,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 1606252762,
+   "duration_s": 7.05,
+   "snr_db": 8.0,
+   "babble_offset_s": 0.785,
+   "dropouts_s": [
+    [
+     0.309,
+     0.474
+    ],
+    [
+     4.416,
+     4.562
+    ],
+    [
+     5.864,
+     5.958
+    ]
+   ],
+   "file": "v2/bad_line/t11_bad_line.wav",
+   "order_id": "t11",
+   "level": "v2",
+   "peak_dbfs": -6.66,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 1606252762,
+   "duration_s": 7.05,
+   "snr_db": 0.0,
+   "babble_offset_s": 0.785,
+   "dropouts_s": [
+    [
+     0.309,
+     0.474
+    ],
+    [
+     4.416,
+     4.562
+    ],
+    [
+     5.864,
+     5.958
+    ]
+   ],
+   "file": "bad_line/t11_bad_line.wav",
+   "order_id": "t11",
+   "level": "v1_stress",
+   "peak_dbfs": -7.61,
+   "clipped_samples": 0
+  },
+  {
+   "file": "clean/t12.wav",
+   "order_id": "t12",
+   "condition": "clean",
+   "voice": "lily",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 7.599,
+   "rms_dbfs": -22.08,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -3.59,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 1290872086,
+   "duration_s": 7.599,
+   "snr_db": 1.0,
+   "babble_offset_s": 23.809,
+   "clatter_offset_s": 7.78,
+   "pink_seed": 1290872086,
+   "file": "v2/cafe/t12_cafe.wav",
+   "order_id": "t12",
+   "level": "v2",
+   "peak_dbfs": -2.32,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 1290872086,
+   "duration_s": 7.599,
+   "snr_db": 5.0,
+   "babble_offset_s": 23.809,
+   "clatter_offset_s": 7.78,
+   "pink_seed": 1290872086,
+   "file": "cafe/t12_cafe.wav",
+   "order_id": "t12",
+   "level": "v1_stress",
+   "peak_dbfs": -3.07,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2568692265,
+   "duration_s": 7.599,
+   "snr_db": 8.0,
+   "babble_offset_s": 15.6,
+   "dropouts_s": [
+    [
+     2.413,
+     2.508
+    ],
+    [
+     2.897,
+     3.014
+    ],
+    [
+     5.214,
+     5.434
+    ]
+   ],
+   "file": "v2/bad_line/t12_bad_line.wav",
+   "order_id": "t12",
+   "level": "v2",
+   "peak_dbfs": -4.66,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2568692265,
+   "duration_s": 7.599,
+   "snr_db": 0.0,
+   "babble_offset_s": 15.6,
+   "dropouts_s": [
+    [
+     2.413,
+     2.508
+    ],
+    [
+     2.897,
+     3.014
+    ],
+    [
+     5.214,
+     5.434
+    ]
+   ],
+   "file": "bad_line/t12_bad_line.wav",
+   "order_id": "t12",
+   "level": "v1_stress",
+   "peak_dbfs": -6.54,
+   "clipped_samples": 0
+  },
+  {
+   "file": "clean/t13.wav",
+   "order_id": "t13",
+   "condition": "clean",
+   "voice": "george",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 6.11,
+   "rms_dbfs": -21.3,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -2.78,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 54685186,
+   "duration_s": 6.11,
+   "snr_db": 1.0,
+   "babble_offset_s": 23.738,
+   "clatter_offset_s": 1.962,
+   "pink_seed": 54685186,
+   "file": "v2/cafe/t13_cafe.wav",
+   "order_id": "t13",
+   "level": "v2",
+   "peak_dbfs": -3.14,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 54685186,
+   "duration_s": 6.11,
+   "snr_db": 5.0,
+   "babble_offset_s": 23.738,
+   "clatter_offset_s": 1.962,
+   "pink_seed": 54685186,
+   "file": "cafe/t13_cafe.wav",
+   "order_id": "t13",
+   "level": "v1_stress",
+   "peak_dbfs": -3.49,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2469632055,
+   "duration_s": 6.11,
+   "snr_db": 8.0,
+   "babble_offset_s": 21.718,
+   "dropouts_s": [
+    [
+     0.549,
+     0.637
+    ],
+    [
+     1.35,
+     1.465
+    ],
+    [
+     5.365,
+     5.446
+    ]
+   ],
+   "file": "v2/bad_line/t13_bad_line.wav",
+   "order_id": "t13",
+   "level": "v2",
+   "peak_dbfs": -6.58,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2469632055,
+   "duration_s": 6.11,
+   "snr_db": 0.0,
+   "babble_offset_s": 21.718,
+   "dropouts_s": [
+    [
+     0.549,
+     0.637
+    ],
+    [
+     1.35,
+     1.465
+    ],
+    [
+     5.365,
+     5.446
+    ]
+   ],
+   "file": "bad_line/t13_bad_line.wav",
+   "order_id": "t13",
+   "level": "v1_stress",
+   "peak_dbfs": -8.27,
+   "clipped_samples": 0
+  },
+  {
+   "file": "clean/t14.wav",
+   "order_id": "t14",
+   "condition": "clean",
+   "voice": "sarah",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 7.99,
+   "rms_dbfs": -21.33,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -6.94,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 629447332,
+   "duration_s": 7.99,
+   "snr_db": 1.0,
+   "babble_offset_s": 4.526,
+   "clatter_offset_s": 25.13,
+   "pink_seed": 629447332,
+   "file": "v2/cafe/t14_cafe.wav",
+   "order_id": "t14",
+   "level": "v2",
+   "peak_dbfs": -3.22,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 629447332,
+   "duration_s": 7.99,
+   "snr_db": 5.0,
+   "babble_offset_s": 4.526,
+   "clatter_offset_s": 25.13,
+   "pink_seed": 629447332,
+   "file": "cafe/t14_cafe.wav",
+   "order_id": "t14",
+   "level": "v1_stress",
+   "peak_dbfs": -5.08,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 119648053,
+   "duration_s": 7.99,
+   "snr_db": 8.0,
+   "babble_offset_s": 4.913,
+   "dropouts_s": [
+    [
+     3.677,
+     3.762
+    ],
+    [
+     5.104,
+     5.285
+    ],
+    [
+     6.901,
+     7.097
+    ]
+   ],
+   "file": "v2/bad_line/t14_bad_line.wav",
+   "order_id": "t14",
+   "level": "v2",
+   "peak_dbfs": -5.91,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 119648053,
+   "duration_s": 7.99,
+   "snr_db": 0.0,
+   "babble_offset_s": 4.913,
+   "dropouts_s": [
+    [
+     3.677,
+     3.762
+    ],
+    [
+     5.104,
+     5.285
+    ],
+    [
+     6.901,
+     7.097
+    ]
+   ],
+   "file": "bad_line/t14_bad_line.wav",
+   "order_id": "t14",
+   "level": "v1_stress",
+   "peak_dbfs": -5.57,
+   "clipped_samples": 0
+  },
+  {
+   "file": "clean/t15.wav",
+   "order_id": "t15",
+   "condition": "clean",
+   "voice": "brian",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 6.632,
+   "rms_dbfs": -21.49,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -2.41,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 2996647298,
+   "duration_s": 6.632,
+   "snr_db": 1.0,
+   "babble_offset_s": 0.82,
+   "clatter_offset_s": 13.608,
+   "pink_seed": 849163651,
+   "file": "v2/cafe/t15_cafe.wav",
+   "order_id": "t15",
+   "level": "v2",
+   "peak_dbfs": -1.93,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 2996647298,
+   "duration_s": 6.632,
+   "snr_db": 5.0,
+   "babble_offset_s": 0.82,
+   "clatter_offset_s": 13.608,
+   "pink_seed": 849163651,
+   "file": "cafe/t15_cafe.wav",
+   "order_id": "t15",
+   "level": "v1_stress",
+   "peak_dbfs": -2.21,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 31468239,
+   "duration_s": 6.632,
+   "snr_db": 8.0,
+   "babble_offset_s": 15.179,
+   "dropouts_s": [
+    [
+     0.931,
+     1.109
+    ],
+    [
+     2.486,
+     2.573
+    ],
+    [
+     3.936,
+     4.152
+    ]
+   ],
+   "file": "v2/bad_line/t15_bad_line.wav",
+   "order_id": "t15",
+   "level": "v2",
+   "peak_dbfs": -8.29,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 31468239,
+   "duration_s": 6.632,
+   "snr_db": 0.0,
+   "babble_offset_s": 15.179,
+   "dropouts_s": [
+    [
+     0.931,
+     1.109
+    ],
+    [
+     2.486,
+     2.573
+    ],
+    [
+     3.936,
+     4.152
+    ]
+   ],
+   "file": "bad_line/t15_bad_line.wav",
+   "order_id": "t15",
+   "level": "v1_stress",
+   "peak_dbfs": -5.32,
+   "clipped_samples": 0
+  },
+  {
+   "file": "clean/t16.wav",
+   "order_id": "t16",
+   "condition": "clean",
+   "voice": "lily",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 6.528,
+   "rms_dbfs": -21.46,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -2.15,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3051562895,
+   "duration_s": 6.528,
+   "snr_db": 1.0,
+   "babble_offset_s": 20.054,
+   "clatter_offset_s": 20.561,
+   "pink_seed": 904079248,
+   "file": "v2/cafe/t16_cafe.wav",
+   "order_id": "t16",
+   "level": "v2",
+   "peak_dbfs": -1.01,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3051562895,
+   "duration_s": 6.528,
+   "snr_db": 5.0,
+   "babble_offset_s": 20.054,
+   "clatter_offset_s": 20.561,
+   "pink_seed": 904079248,
+   "file": "cafe/t16_cafe.wav",
+   "order_id": "t16",
+   "level": "v1_stress",
+   "peak_dbfs": -1.35,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 1357075115,
+   "duration_s": 6.528,
+   "snr_db": 8.0,
+   "babble_offset_s": 24.064,
+   "dropouts_s": [
+    [
+     2.126,
+     2.316
+    ],
+    [
+     2.719,
+     2.89
+    ],
+    [
+     5.483,
+     5.571
+    ]
+   ],
+   "file": "v2/bad_line/t16_bad_line.wav",
+   "order_id": "t16",
+   "level": "v2",
+   "peak_dbfs": -6.81,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 1357075115,
+   "duration_s": 6.528,
+   "snr_db": 0.0,
+   "babble_offset_s": 24.064,
+   "dropouts_s": [
+    [
+     2.126,
+     2.316
+    ],
+    [
+     2.719,
+     2.89
+    ],
+    [
+     5.483,
+     5.571
+    ]
+   ],
+   "file": "bad_line/t16_bad_line.wav",
+   "order_id": "t16",
+   "level": "v1_stress",
+   "peak_dbfs": -5.21,
+   "clipped_samples": 0
+  },
+  {
+   "file": "clean/t17.wav",
+   "order_id": "t17",
+   "condition": "clean",
+   "voice": "george",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 6.737,
+   "rms_dbfs": -21.51,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -3.13,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3741822249,
+   "duration_s": 6.737,
+   "snr_db": 1.0,
+   "babble_offset_s": 19.044,
+   "clatter_offset_s": 30.914,
+   "pink_seed": 1594338602,
+   "file": "v2/cafe/t17_cafe.wav",
+   "order_id": "t17",
+   "level": "v2",
+   "peak_dbfs": -1.3,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3741822249,
+   "duration_s": 6.737,
+   "snr_db": 5.0,
+   "babble_offset_s": 19.044,
+   "clatter_offset_s": 30.914,
+   "pink_seed": 1594338602,
+   "file": "cafe/t17_cafe.wav",
+   "order_id": "t17",
+   "level": "v1_stress",
+   "peak_dbfs": -2.82,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2345537228,
+   "duration_s": 6.737,
+   "snr_db": 8.0,
+   "babble_offset_s": 11.401,
+   "dropouts_s": [
+    [
+     2.084,
+     2.271
+    ],
+    [
+     3.927,
+     4.052
+    ],
+    [
+     5.808,
+     5.909
+    ]
+   ],
+   "file": "v2/bad_line/t17_bad_line.wav",
+   "order_id": "t17",
+   "level": "v2",
+   "peak_dbfs": -9.07,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2345537228,
+   "duration_s": 6.737,
+   "snr_db": 0.0,
+   "babble_offset_s": 11.401,
+   "dropouts_s": [
+    [
+     2.084,
+     2.271
+    ],
+    [
+     3.927,
+     4.052
+    ],
+    [
+     5.808,
+     5.909
+    ]
+   ],
+   "file": "bad_line/t17_bad_line.wav",
+   "order_id": "t17",
+   "level": "v1_stress",
+   "peak_dbfs": -7.88,
+   "clipped_samples": 0
+  },
+  {
+   "file": "clean/t18.wav",
+   "order_id": "t18",
+   "condition": "clean",
+   "voice": "sarah",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 7.102,
+   "rms_dbfs": -21.25,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -7.78,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 645736771,
+   "duration_s": 7.102,
+   "snr_db": 1.0,
+   "babble_offset_s": 27.269,
+   "clatter_offset_s": 9.237,
+   "pink_seed": 645736771,
+   "file": "v2/cafe/t18_cafe.wav",
+   "order_id": "t18",
+   "level": "v2",
+   "peak_dbfs": -2.24,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 645736771,
+   "duration_s": 7.102,
+   "snr_db": 5.0,
+   "babble_offset_s": 27.269,
+   "clatter_offset_s": 9.237,
+   "pink_seed": 645736771,
+   "file": "cafe/t18_cafe.wav",
+   "order_id": "t18",
+   "level": "v1_stress",
+   "peak_dbfs": -5.17,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2491187152,
+   "duration_s": 7.102,
+   "snr_db": 8.0,
+   "babble_offset_s": 6.576,
+   "dropouts_s": [
+    [
+     1.702,
+     1.889
+    ],
+    [
+     2.61,
+     2.814
+    ],
+    [
+     4.675,
+     4.891
+    ]
+   ],
+   "file": "v2/bad_line/t18_bad_line.wav",
+   "order_id": "t18",
+   "level": "v2",
+   "peak_dbfs": -7.66,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 2491187152,
+   "duration_s": 7.102,
+   "snr_db": 0.0,
+   "babble_offset_s": 6.576,
+   "dropouts_s": [
+    [
+     1.702,
+     1.889
+    ],
+    [
+     2.61,
+     2.814
+    ],
+    [
+     4.675,
+     4.891
+    ]
+   ],
+   "file": "bad_line/t18_bad_line.wav",
+   "order_id": "t18",
+   "level": "v1_stress",
+   "peak_dbfs": -6.46,
+   "clipped_samples": 0
+  },
+  {
+   "file": "clean/t19.wav",
+   "order_id": "t19",
+   "condition": "clean",
+   "voice": "brian",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 5.744,
+   "rms_dbfs": -21.31,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -2.18,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3335439088,
+   "duration_s": 5.744,
+   "snr_db": 1.0,
+   "babble_offset_s": 7.214,
+   "clatter_offset_s": 21.55,
+   "pink_seed": 1187955441,
+   "file": "v2/cafe/t19_cafe.wav",
+   "order_id": "t19",
+   "level": "v2",
+   "peak_dbfs": -0.56,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 3335439088,
+   "duration_s": 5.744,
+   "snr_db": 5.0,
+   "babble_offset_s": 7.214,
+   "clatter_offset_s": 21.55,
+   "pink_seed": 1187955441,
+   "file": "cafe/t19_cafe.wav",
+   "order_id": "t19",
+   "level": "v1_stress",
+   "peak_dbfs": -1.13,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 3638763390,
+   "duration_s": 5.744,
+   "snr_db": 8.0,
+   "babble_offset_s": 12.192,
+   "dropouts_s": [
+    [
+     1.457,
+     1.56
+    ],
+    [
+     3.018,
+     3.211
+    ],
+    [
+     3.83,
+     3.912
+    ]
+   ],
+   "file": "v2/bad_line/t19_bad_line.wav",
+   "order_id": "t19",
+   "level": "v2",
+   "peak_dbfs": -6.55,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 3638763390,
+   "duration_s": 5.744,
+   "snr_db": 0.0,
+   "babble_offset_s": 12.192,
+   "dropouts_s": [
+    [
+     1.457,
+     1.56
+    ],
+    [
+     3.018,
+     3.211
+    ],
+    [
+     3.83,
+     3.912
+    ]
+   ],
+   "file": "bad_line/t19_bad_line.wav",
+   "order_id": "t19",
+   "level": "v1_stress",
+   "peak_dbfs": -7.08,
+   "clipped_samples": 0
+  },
+  {
+   "file": "clean/t20.wav",
+   "order_id": "t20",
+   "condition": "clean",
+   "voice": "lily",
+   "tts_model": "elevenlabs/eleven-multilingual-v2",
+   "duration_s": 7.572,
+   "rms_dbfs": -21.37,
+   "active_rms_dbfs": -20.0,
+   "peak_dbfs": -3.95,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 2513850809,
+   "duration_s": 7.572,
+   "snr_db": 1.0,
+   "babble_offset_s": 26.965,
+   "clatter_offset_s": 17.422,
+   "pink_seed": 366367162,
+   "file": "v2/cafe/t20_cafe.wav",
+   "order_id": "t20",
+   "level": "v2",
+   "peak_dbfs": -2.41,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "cafe",
+   "seed": 2513850809,
+   "duration_s": 7.572,
+   "snr_db": 5.0,
+   "babble_offset_s": 26.965,
+   "clatter_offset_s": 17.422,
+   "pink_seed": 366367162,
+   "file": "cafe/t20_cafe.wav",
+   "order_id": "t20",
+   "level": "v1_stress",
+   "peak_dbfs": -3.52,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 357847728,
+   "duration_s": 7.572,
+   "snr_db": 8.0,
+   "babble_offset_s": 25.146,
+   "dropouts_s": [
+    [
+     0.95,
+     1.088
+    ],
+    [
+     1.509,
+     1.705
+    ],
+    [
+     3.707,
+     3.913
+    ]
+   ],
+   "file": "v2/bad_line/t20_bad_line.wav",
+   "order_id": "t20",
+   "level": "v2",
+   "peak_dbfs": -5.76,
+   "clipped_samples": 0
+  },
+  {
+   "condition": "bad_line",
+   "seed": 357847728,
+   "duration_s": 7.572,
+   "snr_db": 0.0,
+   "babble_offset_s": 25.146,
+   "dropouts_s": [
+    [
+     0.95,
+     1.088
+    ],
+    [
+     1.509,
+     1.705
+    ],
+    [
+     3.707,
+     3.913
+    ]
+   ],
+   "file": "bad_line/t20_bad_line.wav",
+   "order_id": "t20",
+   "level": "v1_stress",
+   "peak_dbfs": -6.48,
+   "clipped_samples": 0
+  }
+ ]
+}
