@@ -14,3 +14,5 @@ I wrote this after test run 1 (`results/test-20261227-015229/`, NO-GO on cafe 7/
 **Audio.** Same TTS model and voices through the Sprites OpenRouter connector, same decode and normalize step (−20 dBFS active), same noise chain and seed rule (`sha256("<id>|<cond>")`). Levels: cafe 1 dB and bad_line 8 dB (as in PREREG.md), plus the v1 levels cafe 5 dB and bad_line 0 dB as a stress row.
 
 **Gate.** One run: `scripts/gate.py --split test2`. GO needs, at 8/1 dB: ≥80% of rewrites all-fields exact in each condition, zero negation flips, ≥3 baseline failures recovered, regressions reported, and first result ≤15 s on every order. Nothing gets tuned after the numbers are in.
+
+**Hash note (added 27 Dec 2026, after a path-scrubbing history rewrite).** `affc48e` is now `4edf717`. The full map is in `results/HASHMAP.md`.

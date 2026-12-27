@@ -16,3 +16,5 @@ Everything else in both chains stays the same: same beds, seeds (`sha256("<id>|<
 **Disclosure.** The 8 dB level was proposed after the calib sweep's rewrite numbers had been seen, so the choice isn't fully blind to the method. The test split has not been seen at any level.
 
 **Plan.** Rebuild the noisy test files at 8 dB / 1 dB into `fixtures/v2/`, run `scripts/gate.py --split test` exactly once, and in the same run score the original 0 dB / 5 dB fixtures as a stress row. GO needs, on the 8/1 dB rows: ≥80% rewrites all-fields exact in each condition, zero negation flips, ≥3 baseline failures recovered, regressions reported, first result ≤15 s. Nothing gets tuned after the test numbers are seen.
+
+**Hash note (added 27 Dec 2026, after a path-scrubbing history rewrite).** `ac84768` is now `5689866`. The full map is in `results/HASHMAP.md`.
