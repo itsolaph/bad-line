@@ -235,6 +235,8 @@ class H(http.server.BaseHTTPRequestHandler):
             body = self._json()
         except Exception:
             return self._send(400, {"error": "bad json"})
+        if not isinstance(body, dict):
+            return self._send(400, {"error": "json body must be an object"})
         text = re.sub(r"\s+", " ", str(body.get("text", ""))).strip()
         if p == "/api/parse":
             if not text or len(text) > MAX_CHARS:

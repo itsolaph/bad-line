@@ -92,26 +92,34 @@ def stt(wav_path):
 
 
 def chat(model, messages, schema=None, temperature=0, max_tokens=2000, reasoning=None):
-    body = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens,
-            "usage": {"include": True}}
-    if reasoning:
-        body["reasoning"] = reasoning
-    if schema:
-        body["response_format"] = {"type": "json_schema",
-                                   "json_schema": {"name": "out", "strict": True, "schema": schema}}
-        body["provider"] = {"require_parameters": True}
-    raw, _ = http_post(OR + "/v1/chat/completions", json.dumps(body).encode(),
-                       {"Content-Type": "application/json"}, timeout=90)
-    j = json.loads(raw)
-    if "choices" not in j:
-        raise RuntimeError("llm error: %r" % (j.get("error") or j)[:300])
-    u = j.get("usage") or {}
-    _use(llm_calls=1, llm_prompt_tokens=u.get("prompt_tokens"), llm_completion_tokens=u.get("completion_tokens"),
-         llm_cost_usd=u.get("cost"))
-    content = j["choices"][0]["message"].get("content") or ""
-    if not content.strip():
+    cur_max, cur_reason = max_tokens, reasoning
+    for attempt in range(2):
+        body = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": cur_max,
+                "usage": {"include": True}}
+        if cur_reason is not None:
+            body["reasoning"] = cur_reason
+        if schema:
+            body["response_format"] = {"type": "json_schema",
+                                       "json_schema": {"name": "out", "strict": True, "schema": schema}}
+            body["provider"] = {"require_parameters": True}
+        raw, _ = http_post(OR + "/v1/chat/completions", json.dumps(body).encode(),
+                           {"Content-Type": "application/json"}, timeout=90)
+        j = json.loads(raw)
+        if "choices" not in j:
+            raise RuntimeError("llm error: %r" % (j.get("error") or j)[:300])
+        u = j.get("usage") or {}
+        _use(llm_calls=1, llm_prompt_tokens=u.get("prompt_tokens"), llm_completion_tokens=u.get("completion_tokens"),
+             llm_cost_usd=u.get("cost"))
+        content = j["choices"][0]["message"].get("content") or ""
+        finish = j["choices"][0].get("finish_reason")
+        if content.strip():
+            break
+        if attempt == 0 and finish == "length":
+            cur_max = max(cur_max * 2, 4000)
+            cur_reason = {"enabled": False}
+            continue
         raise RuntimeError("empty llm content (finish_reason=%s, completion_tokens=%s)" % (
-            j["choices"][0].get("finish_reason"), u.get("completion_tokens")))
+            finish, u.get("completion_tokens")))
     if not schema:
         return content
     m = re.search(r"\{.*\}", content, re.S)
@@ -335,7 +343,8 @@ def extract(transcript):
         return {"items": []}
     msgs = [{"role": "system", "content": EXTRACT_RULES}] + _fewshot() + \
            [{"role": "user", "content": "Transcript: " + transcript}]
-    return chat(EXTRACT_MODEL, msgs, schema=ORDER_SCHEMA, temperature=0)
+    return chat(EXTRACT_MODEL, msgs, schema=ORDER_SCHEMA, temperature=0, max_tokens=2000,
+                reasoning={"enabled": False})
 
 
 # ------------------------------------------------------------------ deterministic normalizer + comparator
@@ -731,7 +740,7 @@ def run_agent(order, clean_wav, run_id, log_path, pool, on_event=None):
                  guard=["too long: %d characters (limit %d)" % (len(scripts[i]), MAX_SCRIPT_CHARS)])
             attempts.append(dict(attempt=k, candidate=i, script=scripts[i], guard_ok=False, guard=["too long"]))
             feedback.append("Draft %d%s was %d characters; stay well under %d." % (
-                k, "abc"[i] if n_cand > 1 else "", len(scripts[i]), MAX_SCRIPT_CHARS))
+                k, chr(97 + i) if n_cand > 1 else "", len(scripts[i]), MAX_SCRIPT_CHARS))
         keep = [i for i in range(len(scripts)) if i not in long_i]
         if not keep:
             continue
@@ -747,7 +756,7 @@ def run_agent(order, clean_wav, run_id, log_path, pool, on_event=None):
             rejected.append((i, g))
         for i, g in rejected:
             ci = keep[i]
-            label = "%d%s" % (k, "abc"[ci] if n_cand > 1 else "")
+            label = "%d%s" % (k, chr(97 + ci) if n_cand > 1 else "")
             emit("rewrite_rejected", attempt=k, candidate=ci, script=scripts[i], guard=diff_text(g["diffs"]),
                  changes=rws[i]["changes"])
             attempts.append(dict(attempt=k, candidate=ci, script=scripts[i], guard_ok=False, guard=diff_text(g["diffs"])))
