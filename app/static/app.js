@@ -21,6 +21,7 @@
 
   let examples = [];
   let historyRows = [];
+  let showAllHistory = false;
   let selectedHistoryId = null;
   let lastParsedText = "";
   let currentLocked = null;
@@ -311,13 +312,13 @@
               <div class="compare-col ${oCls}">
                 <div class="col-top"><span class="col-who">Original wording</span>${oBadge}</div>
                 <p class="transcript">${esc(o?.transcript) || "(nothing transcribed)"}</p>
-                ${renderDiffs(o?.diffs)}
+                ${o?.exact ? '<p class="exact-caption">All locked order fields matched.</p>' : renderDiffs(o?.diffs)}
                 ${renderAudioMarkup(o?.audio, `original ${meta.label}`)}
               </div>
               <div class="compare-col ${rCls}">
                 <div class="col-top"><span class="col-who">Bad Line rewrite</span>${rBadge}</div>
                 <p class="transcript">${esc(r?.transcript) || "(no rewrite transcript)"}</p>
-                ${renderDiffs(r?.diffs)}
+                ${r?.exact ? '<p class="exact-caption">All locked order fields matched.</p>' : renderDiffs(r?.diffs)}
                 ${renderAudioMarkup(r?.audio, `rewrite ${meta.label}`)}
               </div>
             </div>
@@ -330,7 +331,7 @@
         <div class="rewrite-box">
           <div class="rewrite-head">
             <p class="rewrite-title">Winning noise-hardened script</p>
-            <button type="button" class="btn btn-secondary" id="copy-rewrite">Copy script</button>
+            <button type="button" class="pill-btn pill-btn-soft" id="copy-rewrite">Copy script</button>
           </div>
           <p class="rewrite-text">${esc(record.script)}</p>
         </div>`
@@ -350,8 +351,10 @@
         <p class="verdict-sub">${esc(timingParts.join(", "))}</p>
         ${orderLineHtml}
       </div>
-      <div class="noise-list">${noiseHtml}</div>
-      ${rewriteHtml}`;
+      <div class="noise-list">${noiseHtml}</div>`;
+
+    const scriptEl = $("#stage-script");
+    if (scriptEl) scriptEl.innerHTML = rewriteHtml;
 
     wireAudioPlayers(summaryEl);
 
@@ -444,9 +447,16 @@
       return;
     }
     const countExact = (obj) => Object.values(obj || {}).filter((v) => v && v.exact).length;
+    const shown = showAllHistory ? historyRows : historyRows.slice(0, 4);
+    const moreBtn =
+      historyRows.length > 4
+        ? `<div class="hist-more-wrap"><button type="button" class="pill-btn pill-btn-soft" id="hist-toggle">${
+            showAllHistory ? "Show fewer runs" : `Show all ${historyRows.length} runs`
+          }</button></div>`
+        : "";
     $("#hist").innerHTML =
       '<div class="hist-list">' +
-      historyRows
+      shown
         .map((x, idx) => {
           const dt = new Date(x.ts * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC";
           const o = countExact(x.check?.original);
@@ -470,7 +480,8 @@
             </button>`;
         })
         .join("") +
-      "</div>";
+      "</div>" +
+      moreBtn;
 
     $("#hist")
       .querySelectorAll(".hist-btn")
@@ -480,6 +491,14 @@
           if (row) selectHistoryRow(row, true);
         };
       });
+
+    const toggleBtn = $("#hist-toggle");
+    if (toggleBtn) {
+      toggleBtn.onclick = () => {
+        showAllHistory = !showAllHistory;
+        renderHistoryList();
+      };
+    }
   }
 
   async function loadSide(autoShowLatest) {

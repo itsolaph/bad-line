@@ -147,7 +147,7 @@ The web app runs one order at a time, with daily caps on runs (`BADLINE_DAILY_CA
 - Voices by [ElevenLabs](https://elevenlabs.io) (eleven-multilingual-v2), and LLM calls (`deepseek/deepseek-v4.1-flash-1214` parser, `google/gemini-4-hydrogen` rewriter), both through [OpenRouter](https://openrouter.ai).
 - Audio processing with [FFmpeg](https://ffmpeg.org) and the [opencore-amr](https://sourceforge.net/projects/opencore-amr/) AMR-NB codec (Apache-2.0).
 - Hosting on [Fly.io Sprites](https://sprites.dev).
-- Self-hosted typefaces: [Archivo](https://github.com/Omnibus-Type/Archivo) (Omnibus-Type, SIL OFL 1.1) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (JetBrains, SIL OFL 1.1), bundled via Fontsource.
+- Self-hosted typefaces: [Hanken Grotesk](https://github.com/hanken-co/Hanken-Grotesk) (Hanken Design Co., SIL OFL 1.1) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (JetBrains, SIL OFL 1.1), bundled via Fontsource.
 
 ## License
 

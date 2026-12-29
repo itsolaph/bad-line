@@ -5,74 +5,89 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bad Line: Fix noisy cafe orders for speech recognition</title>
 <meta name="description" content="Bad Line rewrites cafe orders so speech recognition hears every detail right, even in busy cafe or 8 kHz phone noise.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231844e0'/%3E%3Cpath d='M6 16h4l3-7 4 14 3-7h6' stroke='%23fcfdff' stroke-width='2.6' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%230f1318'/%3E%3Cpath d='M7 16h3.5l2.5-6 4 12 2.5-6H25' stroke='%23fcfdfe' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand-mark" href="#top">Bad Line</a>
-    <nav class="site-nav" aria-label="Primary">
+<header class="nav-shell">
+  <div class="nav-pill">
+    <a class="brand-mark" href="#top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="5" cy="12" r="2.2" fill="currentColor"/>
+        <circle cx="12" cy="7" r="2.2" fill="currentColor"/>
+        <circle cx="12" cy="17" r="2.2" fill="currentColor"/>
+        <circle cx="19" cy="12" r="2.2" fill="currentColor"/>
+      </svg>
+      <span>Bad Line</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
       <a href="#workbench">Try it</a>
       <a href="#results">Benchmark</a>
       <a href="#history">Past runs</a>
-      <a class="nav-cta" href="https://github.com/itsolaph/bad-line" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
+    <a class="nav-cta" href="https://github.com/itsolaph/bad-line" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </header>
 
 <main id="top">
   <section class="hero" aria-label="Introduction">
-    <img class="hero-bg" src="/static/hero.webp" alt="Matte black corded telephone handset beside a white espresso cup and studio condenser microphone on a concrete cafe counter" width="1600" height="900" loading="eager">
+    <img class="hero-bg" src="/static/hero-fluid.webp" alt="Fluid dark smoked glass and warm silver sculptural acoustic waves" width="1600" height="900" loading="eager">
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <h1 class="hero-title"><span>Fix orders before noise flips them.</span></h1>
-        <p class="hero-lead">Rewrites your order so speech recognition hears every detail in noise.</p>
+        <h1 class="hero-title">Fix orders before noise flips them.</h1>
+        <p class="hero-lead">Rewrites your cafe order so speech recognition hears every detail in noise.</p>
         <div class="hero-actions">
-          <a class="btn btn-hero" href="#workbench">
+          <a class="pill-btn pill-btn-white" href="#workbench">
+            <span class="pill-circle" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
             <span>Try a sample order</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
           </a>
-          <a class="btn btn-hero-ghost" href="#stage">Hear before and after</a>
+          <a class="pill-btn pill-btn-ghost" href="#stage">Hear before and after</a>
         </div>
       </div>
 
-      <aside class="hero-spotlight" aria-label="Instant audio flip proof">
-        <p class="spot-head">Real cafe-noise failure (1 dB SNR)</p>
-        <p class="spot-example">Spoken: “plain bagels, <span class="spot-ok">unsliced</span>”<br>Heard: “plain bagels, <span class="spot-bad">thin sliced</span>”</p>
-        <div class="spot-audio-row">
-          <button type="button" class="spot-play-btn spot-play-bad" id="hero-play-orig" aria-pressed="false" disabled>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>
-            <span>Play original</span>
-          </button>
-          <button type="button" class="spot-play-btn spot-play-ok" id="hero-play-rew" aria-pressed="false" disabled>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>
-            <span>Play rewrite</span>
-          </button>
-        </div>
-        <p class="spot-meta">Machine transcription only (Deepgram nova-3). Powered by a Fly Sprite.</p>
-      </aside>
+      <div class="hero-bottom-row">
+        <aside class="hero-dock" aria-label="Instant audio flip proof">
+          <p class="dock-head">Real cafe-noise failure (1 dB SNR)</p>
+          <p class="dock-quote">
+            Spoken: “plain bagels, <span class="tok-ok">unsliced</span>”<br>
+            Heard: “plain bagels, <span class="tok-bad">thin sliced</span>”
+          </p>
+          <div class="dock-audio">
+            <button type="button" class="dock-play dock-play-bad" id="hero-play-orig" aria-pressed="false" disabled>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>
+              <span>Play original</span>
+            </button>
+            <button type="button" class="dock-play dock-play-ok" id="hero-play-rew" aria-pressed="false" disabled>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>
+              <span>Play rewrite</span>
+            </button>
+          </div>
+          <p class="dock-meta">Machine transcription only (Deepgram nova-3). Powered by a Fly Sprite.</p>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <section class="band-periwinkle" id="workbench" aria-labelledby="workbench-heading">
+  <section class="band-mist" id="workbench" aria-labelledby="workbench-heading">
     <div class="wrap">
-      <div class="section-header">
+      <div class="section-head">
         <h2 class="section-title" id="workbench-heading">Test an order live</h2>
-        <p class="section-sub">Pick a sample or type your own. Bad Line locks key items automatically and proves the rewrite with real noisy audio.</p>
+        <p class="section-sub">Pick a sample or type your own. Bad Line locks key items automatically and proves the rewrite with noisy audio.</p>
       </div>
 
-      <div class="workbench-grid">
-        <div class="panel-form">
-          <div class="step-block">
-            <div class="step-label">
-              <span>1. Pick a sample or type an order</span>
-              <span class="step-hint" id="char-count">0 / 280</span>
+      <div class="workbench-shell">
+        <div class="composer">
+          <div class="group">
+            <div class="group-head">
+              <p class="group-title">1. Pick a sample or type an order</p>
+              <span class="group-meta" id="char-count">0 / 280</span>
             </div>
 
-            <div class="sample-strip" role="group" aria-label="Quick sample orders">
+            <div class="sample-pills" role="group" aria-label="Quick sample orders">
               <button type="button" class="sample-btn" data-sample="t08" aria-pressed="false">Unsliced bagels flip</button>
               <button type="button" class="sample-btn" data-sample="c01" aria-pressed="false">Oat milk lattes</button>
               <button type="button" class="sample-btn" data-sample="c03" aria-pressed="false">Don’t warm croissants</button>
@@ -81,7 +96,7 @@
             <label class="field-label" for="text">What the customer wants to say</label>
             <textarea id="text" rows="3" maxlength="280" placeholder="Hi, can I get two large oat milk lattes, extra hot, with no sugar please?"></textarea>
 
-            <div class="control-row">
+            <div class="select-grid">
               <div>
                 <label class="field-label" for="ex">All 26 benchmark examples</label>
                 <div class="select-wrap">
@@ -102,20 +117,19 @@
             </div>
           </div>
 
-          <div class="step-block">
-            <div class="step-label">
-              <span>2. Details that must survive</span>
-              <span class="step-hint" id="lock-status">Locked</span>
+          <div class="group">
+            <div class="group-head">
+              <p class="group-title">2. Details that must survive</p>
+              <span class="group-meta" id="lock-status">Locked</span>
             </div>
 
-            <div class="locked-box">
-              <ul class="locked-list" id="locked-chips">
-                <li class="empty-note">Pick a sample or type an order, then run.</li>
-              </ul>
-              <div class="stale-bar" id="stale-bar" hidden>
-                <p class="locked-stale" id="locked-stale">Order edited. Refreshes on run.</p>
-                <button type="button" class="btn btn-secondary" id="parse">Refresh now</button>
-              </div>
+            <ul class="locked-list" id="locked-chips">
+              <li class="empty-note">Pick a sample or type an order, then run.</li>
+            </ul>
+
+            <div class="stale-bar" id="stale-bar" hidden>
+              <p class="locked-stale" id="locked-stale">Order edited. Refreshes on run.</p>
+              <button type="button" class="pill-btn pill-btn-soft" id="parse">Refresh now</button>
             </div>
 
             <details class="disclosure" id="json-drawer">
@@ -127,9 +141,11 @@
             </details>
           </div>
 
-          <button type="button" class="btn btn-primary" id="run">
+          <button type="button" class="pill-btn pill-btn-dark" id="run">
             <span id="run-label">Test and fix order</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            <span class="pill-circle" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
           </button>
 
           <p class="form-error" id="form-error" role="alert" hidden></p>
@@ -137,7 +153,7 @@
           <p class="public-note">Public demo: orders and audio appear in Past runs below. Do not enter personal info. Measures machine transcription only.</p>
         </div>
 
-        <div class="panel-stage" id="stage" aria-live="polite">
+        <div class="stage-pane" id="stage" aria-live="polite">
           <div class="progress-bar" id="progress-track" data-live="false" aria-label="Agent pipeline status">
             <div class="progress-steps">
               <span class="prog-step" data-step="lock" data-state="idle">1. Lock</span>
@@ -146,7 +162,7 @@
               <span class="prog-step" data-step="final" data-state="idle">4. Check</span>
             </div>
             <span class="progress-compact" id="progress-compact">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span>4/4 checks complete</span>
             </span>
           </div>
@@ -154,12 +170,16 @@
           <div id="stage-summary">
             <p class="empty-note">Loading latest completed comparison…</p>
           </div>
+        </div>
+
+        <div class="workbench-footer">
+          <div id="stage-script"></div>
 
           <details class="disclosure" id="trace-drawer">
             <summary>Step-by-step agent trace (probes and tries)</summary>
             <div class="drawer-body">
               <div class="trace-list" id="log">
-                <p class="empty-note">Run an order on the left to watch each probe and rewrite stream live.</p>
+                <p class="empty-note">Run an order above to watch each probe and rewrite stream live.</p>
               </div>
             </div>
           </details>
@@ -168,86 +188,64 @@
     </div>
   </section>
 
-  <section class="band-stone" id="results" aria-labelledby="results-heading">
+  <section class="band-white" id="results" aria-labelledby="results-heading">
     <div class="wrap">
-      <div class="section-header">
-        <h2 class="section-title" id="results-heading">Held-out benchmark and limits</h2>
-        <p class="section-sub">20 unseen orders across 2 single runs with Deepgram nova-3 and zero API keys on the Sprite.</p>
+      <div class="section-head">
+        <h2 class="section-title" id="results-heading">Tested on 20 unseen orders</h2>
+        <p class="section-sub">Pre-registered held-out runs with Deepgram nova-3 and zero API keys stored on the Fly Sprite.</p>
       </div>
 
-      <div class="spec-rows">
-        <div class="spec-row">
-          <h3 class="spec-metric">Busy cafe (1 dB SNR)</h3>
-          <div class="spec-compare">
-            <div class="spec-pair">
-              <span class="spec-pair-label">Original</span>
-              <span class="spec-num-before">5/20</span>
-            </div>
-            <svg class="spec-arrow" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h18M14 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-            <div class="spec-pair">
-              <span class="spec-pair-label">Rewrite</span>
-              <span class="spec-num-after">15/20</span>
-            </div>
+      <div class="metric-strip">
+        <article class="metric-item">
+          <h3 class="metric-name">Busy cafe (1 dB SNR)</h3>
+          <div class="metric-compare">
+            <span class="metric-before">5/20</span>
+            <svg class="metric-arrow" width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M1 7h16M12 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="metric-after">15/20</span>
           </div>
-          <p class="spec-note">Exact field match under cafe babble, cup clatter, and pink noise.</p>
-        </div>
+          <p class="metric-note">Exact field match under cafe babble, cup clatter, and pink noise.</p>
+        </article>
 
-        <div class="spec-row">
-          <h3 class="spec-metric">Bad phone line (8 kHz)</h3>
-          <div class="spec-compare">
-            <div class="spec-pair">
-              <span class="spec-pair-label">Original</span>
-              <span class="spec-num-before">7/20</span>
-            </div>
-            <svg class="spec-arrow" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h18M14 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-            <div class="spec-pair">
-              <span class="spec-pair-label">Rewrite</span>
-              <span class="spec-num-after">15/20</span>
-            </div>
+        <article class="metric-item">
+          <h3 class="metric-name">Bad phone line (8 kHz)</h3>
+          <div class="metric-compare">
+            <span class="metric-before">7/20</span>
+            <svg class="metric-arrow" width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M1 7h16M12 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="metric-after">15/20</span>
           </div>
-          <p class="spec-note">8 dB babble through 300 to 3400 Hz bandpass, AMR-NB 4.75 kbps, and dropouts.</p>
-        </div>
+          <p class="metric-note">8 dB babble through 300 to 3400 Hz bandpass, AMR-NB 4.75 kbps, and dropouts.</p>
+        </article>
 
-        <div class="spec-row">
-          <h3 class="spec-metric">Negation flips</h3>
-          <div class="spec-compare">
-            <div class="spec-pair">
-              <span class="spec-pair-label">Original</span>
-              <span class="spec-num-before">3 flips</span>
-            </div>
-            <svg class="spec-arrow" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h18M14 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-            <div class="spec-pair">
-              <span class="spec-pair-label">Rewrite</span>
-              <span class="spec-num-after is-ok">0 flips</span>
-            </div>
+        <article class="metric-item">
+          <h3 class="metric-name">Negation flips</h3>
+          <div class="metric-compare">
+            <span class="metric-before">3 flips</span>
+            <svg class="metric-arrow" width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M1 7h16M12 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="metric-after is-ok">0 flips</span>
           </div>
-          <p class="spec-note">Zero flipped negations across 40 held-out checks (“unsliced” and “untoasted” fixed).</p>
-        </div>
+          <p class="metric-note">Zero flipped negations across 40 held-out checks (“unsliced” and “untoasted” fixed).</p>
+        </article>
+      </div>
 
-        <div class="spec-row">
-          <h3 class="spec-metric">0 dB phone wall</h3>
-          <div class="spec-compare">
-            <div class="spec-pair">
-              <span class="spec-pair-label">Original</span>
-              <span class="spec-num-before">0/20</span>
-            </div>
-            <svg class="spec-arrow" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h18M14 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
-            <div class="spec-pair">
-              <span class="spec-pair-label">Rewrite</span>
-              <span class="spec-num-after is-wall">0/20</span>
-            </div>
+      <div class="limit-banner">
+        <img class="limit-banner-bg" src="/static/hero-fluid.webp" alt="" width="1600" height="900" loading="eager">
+        <div class="limit-banner-scrim" aria-hidden="true"></div>
+        <div class="limit-banner-inner">
+          <p class="limit-quote">This measures machine transcription only, not human hearing. At 0 dB over an 8 kHz phone codec, both original and rewrite hit a wall.</p>
+          <div class="limit-stat">
+            <span class="limit-stat-label">0 dB phone stress wall</span>
+            <span class="limit-stat-val">0/20 to 0/20</span>
           </div>
-          <p class="spec-note">Machine transcription only, not human hearing. At 0 dB over 8 kHz, both fail.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band-white" id="history" aria-labelledby="history-heading">
+  <section class="band-mist" id="history" aria-labelledby="history-heading">
     <div class="wrap">
-      <div class="section-header">
-        <h2 class="section-title" id="history-heading">Past runs and per-voice record</h2>
-        <p class="section-sub">Click any past order to load its original and rewritten noisy audio into the player above.</p>
+      <div class="section-head">
+        <h2 class="section-title" id="history-heading">Past runs and voice record</h2>
+        <p class="section-sub">Click any past order to load its original and rewritten noisy audio straight into the player above.</p>
       </div>
 
       <div class="records-grid">
@@ -282,7 +280,7 @@
     </div>
     <div>
       <p class="footer-title">Scope and fonts</p>
-      <p class="footer-text">Machine transcription only. Self-hosted fonts (SIL OFL 1.1): Archivo and JetBrains Mono.</p>
+      <p class="footer-text">Machine transcription only. Self-hosted fonts (SIL OFL 1.1): Hanken Grotesk and JetBrains Mono.</p>
     </div>
   </div>
 </footer>

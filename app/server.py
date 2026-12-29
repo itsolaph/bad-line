@@ -214,6 +214,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 "styles.css": "text/css; charset=utf-8",
                 "app.js": "application/javascript; charset=utf-8",
                 "hero.webp": "image/webp",
+                "hero-fluid.webp": "image/webp",
             }
             ctype = mime_map.get(rel)
             if not ctype and re.fullmatch(r"fonts/[A-Za-z0-9_.\-]+\.woff2", rel):
