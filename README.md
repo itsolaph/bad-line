@@ -135,7 +135,7 @@ The web app runs one order at a time, with daily caps on runs (`BADLINE_DAILY_CA
 | path | what |
 |---|---|
 | `agent/badline.py` | connectors, noise chain, parser, comparator, rewrite loop |
-| `app/server.py`, `app/static/index.html` | the web service and the single page |
+| `app/server.py`, `app/static/` | the web service, frontend UI, custom audio players, hero visual, and self-hosted fonts |
 | `scripts/gate.py` | the held-out gate (baseline vs rewrite, both noise levels plus the stress row) |
 | `scripts/build_fixtures.py`, `build_v2.py`, `build_test2.py` | fixture audio |
 | `fixtures/` | orders, clean TTS, noisy versions at both levels, manifests with every seed |
@@ -147,6 +147,7 @@ The web app runs one order at a time, with daily caps on runs (`BADLINE_DAILY_CA
 - Voices by [ElevenLabs](https://elevenlabs.io) (eleven-multilingual-v2), and LLM calls (`deepseek/deepseek-v4.1-flash-1214` parser, `google/gemini-4-hydrogen` rewriter), both through [OpenRouter](https://openrouter.ai).
 - Audio processing with [FFmpeg](https://ffmpeg.org) and the [opencore-amr](https://sourceforge.net/projects/opencore-amr/) AMR-NB codec (Apache-2.0).
 - Hosting on [Fly.io Sprites](https://sprites.dev).
+- Self-hosted typefaces: [Archivo](https://github.com/Omnibus-Type/Archivo) (Omnibus-Type, SIL OFL 1.1) and [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) (JetBrains, SIL OFL 1.1), bundled via Fontsource.
 
 ## License
 

@@ -3,200 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bad Line</title>
-<style>
-  :root { --paper:#f3efe6; --ink:#17150f; --mute:#6d675b; --rule:#d8d0bf; --bad:#b8321c; --ok:#1d6b3a; --hi:#ffe9a8; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  header { padding:28px 32px 18px; border-bottom:2px solid var(--ink); display:flex; gap:24px; align-items:baseline; flex-wrap:wrap; }
-  header h1 { margin:0; font-size:44px; letter-spacing:-1.5px; line-height:1; font-weight:800; }
-  header p { margin:0; max-width:640px; color:var(--mute); }
-  main { display:grid; grid-template-columns:minmax(320px, 420px) 1fr; }
-  @media (max-width:900px) { main { grid-template-columns:1fr; } }
-  section { padding:22px 32px; }
-  .left { border-right:1px solid var(--rule); }
-  @media (max-width:900px) { .left { border-right:0; border-bottom:1px solid var(--rule); } }
-  h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.5px; margin:0 0 10px; color:var(--mute); font-weight:700; }
-  label { display:block; font-size:13px; color:var(--mute); margin:14px 0 4px; }
-  textarea, select, input { width:100%; font:inherit; background:#fffdf8; color:var(--ink); border:1px solid var(--ink); border-radius:0; padding:8px 10px; }
-  textarea.json { font:12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height:220px; }
-  button { font:inherit; font-weight:700; border:2px solid var(--ink); background:var(--ink); color:var(--paper); padding:8px 16px; cursor:pointer; border-radius:0; }
-  button.ghost { background:transparent; color:var(--ink); }
-  button:disabled { opacity:.45; cursor:wait; }
-  .row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
-  .note { font-size:12.5px; color:var(--mute); margin-top:10px; }
-  .ev { border-top:1px solid var(--rule); padding:14px 0; }
-  .ev:first-child { border-top:0; }
-  .ev h3 { margin:0 0 6px; font-size:15px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
-  .t { font:12px ui-monospace, Menlo, Consolas, monospace; color:var(--mute); }
-  .script { font-size:16px; background:#fffdf8; border-left:4px solid var(--ink); padding:8px 12px; margin:6px 0 10px; }
-  table { border-collapse:collapse; width:100%; font-size:13.5px; }
-  th, td { text-align:left; vertical-align:top; padding:6px 8px; border-bottom:1px solid var(--rule); }
-  th { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--mute); font-weight:700; }
-  .tr { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12.5px; }
-  .ok { color:var(--ok); font-weight:800; }
-  .bad { color:var(--bad); font-weight:800; }
-  .flip { background:var(--bad); color:#fff; padding:0 5px; font-weight:700; }
-  ul.d { margin:4px 0 0; padding-left:18px; color:var(--bad); font-size:12.5px; }
-  audio { height:30px; width:220px; max-width:100%; }
-  td audio { width:180px; min-width:180px; max-width:none; display:block; margin-top:4px; }
-  main > section, .cols > * { min-width:0; }
-  .tw { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-  .warn { font-size:12.5px; margin-top:8px; padding:6px 10px; border-left:4px solid var(--bad); background:#fffdf8; }
-  @media (max-width:600px) {
-    header { padding:20px 16px 14px; }
-    header h1 { font-size:36px; }
-    section { padding:16px; }
-    th, td { padding:5px 6px; }
-    .tw table { min-width:520px; }
-    td audio { width:150px; min-width:150px; }
-    .ev > audio { width:100%; }
-    .script { font-size:15px; }
-  }
-  .verdict { font-size:22px; font-weight:800; letter-spacing:-.4px; }
-  .wide { grid-column:1 / -1; border-top:2px solid var(--ink); }
-  .cols { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
-  @media (max-width:900px) { .cols { grid-template-columns:1fr; } }
-  .empty { color:var(--mute); font-style:italic; }
-</style>
+<title>Bad Line: Fix noisy cafe orders for speech recognition</title>
+<meta name="description" content="Bad Line rewrites cafe orders so speech recognition hears every detail right, even in busy cafe or 8 kHz phone noise.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231844e0'/%3E%3Cpath d='M6 16h4l3-7 4 14 3-7h6' stroke='%23fcfdff' stroke-width='2.6' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-<header>
-  <h1>Bad Line</h1>
-  <p>Type a cafe order. An agent on a Fly Sprite says it over a simulated bad phone line, checks what a speech recognizer actually got, and rewrites the message, up to three tries, until every locked field comes through. This measures machine transcription only, not how well a person would hear it.</p>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand-mark" href="#top">Bad Line</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#workbench">Try it</a>
+      <a href="#results">Benchmark</a>
+      <a href="#history">Past runs</a>
+      <a class="nav-cta" href="https://github.com/itsolaph/bad-line" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
 </header>
-<main>
-  <section class="left">
-    <h2>Order</h2>
-    <label for="ex">Start from an example</label>
-    <select id="ex"><option value="">(type your own)</option></select>
-    <label for="text">What the customer wants to say</label>
-    <textarea id="text" rows="4" maxlength="280" placeholder="Hi, can I get two large oat milk lattes, extra hot, with no sugar please?"></textarea>
-    <label for="voice">Voice</label>
-    <select id="voice"><option>george</option><option>sarah</option><option>brian</option><option>lily</option></select>
-    <div class="row"><button class="ghost" id="parse">Lock fields</button></div>
-    <label for="locked">Locked fields (edit if the parse got something wrong)</label>
-    <textarea id="locked" class="json" spellcheck="false"></textarea>
-    <div class="row"><button id="run">Run over the bad line</button></div>
-    <p class="warn">Orders and audio you run here are visible to other visitors. Don't type personal info.</p>
-    <p class="note">Two noise conditions: a busy cafe (babble, cup clatter, pink noise at 1 dB SNR) and a bad phone line (babble at 8 dB, 300–3400 Hz, AMR-NB 4.75 kbps, short dropouts). The agent tunes against its own probe noise; the final check uses fresh seeds it never saw.</p>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <img class="hero-bg" src="/static/hero.webp" alt="Matte black corded telephone handset beside a white espresso cup and studio condenser microphone on a concrete cafe counter" width="1600" height="900" loading="eager">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 class="hero-title"><span>Fix orders before noise flips them.</span></h1>
+        <p class="hero-lead">Rewrites your order so speech recognition hears every detail in noise.</p>
+        <div class="hero-actions">
+          <a class="btn btn-hero" href="#workbench">
+            <span>Try a sample order</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </a>
+          <a class="btn btn-hero-ghost" href="#stage">Hear before and after</a>
+        </div>
+      </div>
+
+      <aside class="hero-spotlight" aria-label="Instant audio flip proof">
+        <p class="spot-head">Real cafe-noise failure (1 dB SNR)</p>
+        <p class="spot-example">Spoken: “plain bagels, <span class="spot-ok">unsliced</span>”<br>Heard: “plain bagels, <span class="spot-bad">thin sliced</span>”</p>
+        <div class="spot-audio-row">
+          <button type="button" class="spot-play-btn spot-play-bad" id="hero-play-orig" aria-pressed="false" disabled>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>
+            <span>Play original</span>
+          </button>
+          <button type="button" class="spot-play-btn spot-play-ok" id="hero-play-rew" aria-pressed="false" disabled>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>
+            <span>Play rewrite</span>
+          </button>
+        </div>
+        <p class="spot-meta">Machine transcription only (Deepgram nova-3). Powered by a Fly Sprite.</p>
+      </aside>
+    </div>
   </section>
-  <section>
-    <h2>Live attempt log</h2>
-    <div id="log"><p class="empty">Nothing running yet.</p></div>
+
+  <section class="band-periwinkle" id="workbench" aria-labelledby="workbench-heading">
+    <div class="wrap">
+      <div class="section-header">
+        <h2 class="section-title" id="workbench-heading">Test an order live</h2>
+        <p class="section-sub">Pick a sample or type your own. Bad Line locks key items automatically and proves the rewrite with real noisy audio.</p>
+      </div>
+
+      <div class="workbench-grid">
+        <div class="panel-form">
+          <div class="step-block">
+            <div class="step-label">
+              <span>1. Pick a sample or type an order</span>
+              <span class="step-hint" id="char-count">0 / 280</span>
+            </div>
+
+            <div class="sample-strip" role="group" aria-label="Quick sample orders">
+              <button type="button" class="sample-btn" data-sample="t08" aria-pressed="false">Unsliced bagels flip</button>
+              <button type="button" class="sample-btn" data-sample="c01" aria-pressed="false">Oat milk lattes</button>
+              <button type="button" class="sample-btn" data-sample="c03" aria-pressed="false">Don’t warm croissants</button>
+            </div>
+
+            <label class="field-label" for="text">What the customer wants to say</label>
+            <textarea id="text" rows="3" maxlength="280" placeholder="Hi, can I get two large oat milk lattes, extra hot, with no sugar please?"></textarea>
+
+            <div class="control-row">
+              <div>
+                <label class="field-label" for="ex">All 26 benchmark examples</label>
+                <div class="select-wrap">
+                  <select id="ex"><option value="">Type your own order</option></select>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="voice">Voice</label>
+                <div class="select-wrap">
+                  <select id="voice">
+                    <option value="sarah">sarah</option>
+                    <option value="george">george</option>
+                    <option value="brian">brian</option>
+                    <option value="lily">lily</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-label">
+              <span>2. Details that must survive</span>
+              <span class="step-hint" id="lock-status">Locked</span>
+            </div>
+
+            <div class="locked-box">
+              <ul class="locked-list" id="locked-chips">
+                <li class="empty-note">Pick a sample or type an order, then run.</li>
+              </ul>
+              <div class="stale-bar" id="stale-bar" hidden>
+                <p class="locked-stale" id="locked-stale">Order edited. Refreshes on run.</p>
+                <button type="button" class="btn btn-secondary" id="parse">Refresh now</button>
+              </div>
+            </div>
+
+            <details class="disclosure" id="json-drawer">
+              <summary>Edit locked fields (JSON)</summary>
+              <div class="drawer-body">
+                <label class="sr-only" for="locked">Locked fields JSON</label>
+                <textarea id="locked" class="json-box" spellcheck="false"></textarea>
+              </div>
+            </details>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="run">
+            <span id="run-label">Test and fix order</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+          </button>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <p class="public-note">Public demo: orders and audio appear in Past runs below. Do not enter personal info. Measures machine transcription only.</p>
+        </div>
+
+        <div class="panel-stage" id="stage" aria-live="polite">
+          <div class="progress-bar" id="progress-track" data-live="false" aria-label="Agent pipeline status">
+            <div class="progress-steps">
+              <span class="prog-step" data-step="lock" data-state="idle">1. Lock</span>
+              <span class="prog-step" data-step="orig" data-state="idle">2. Original</span>
+              <span class="prog-step" data-step="rewrite" data-state="idle">3. Rewrite</span>
+              <span class="prog-step" data-step="final" data-state="idle">4. Check</span>
+            </div>
+            <span class="progress-compact" id="progress-compact">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+              <span>4/4 checks complete</span>
+            </span>
+          </div>
+
+          <div id="stage-summary">
+            <p class="empty-note">Loading latest completed comparison…</p>
+          </div>
+
+          <details class="disclosure" id="trace-drawer">
+            <summary>Step-by-step agent trace (probes and tries)</summary>
+            <div class="drawer-body">
+              <div class="trace-list" id="log">
+                <p class="empty-note">Run an order on the left to watch each probe and rewrite stream live.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
   </section>
-  <section class="wide">
-    <div class="cols">
-      <div><h2>Past orders</h2><div id="hist"></div></div>
-      <div><h2>Per-voice record (final checks)</h2><div id="stats"></div></div>
+
+  <section class="band-stone" id="results" aria-labelledby="results-heading">
+    <div class="wrap">
+      <div class="section-header">
+        <h2 class="section-title" id="results-heading">Held-out benchmark and limits</h2>
+        <p class="section-sub">20 unseen orders across 2 single runs with Deepgram nova-3 and zero API keys on the Sprite.</p>
+      </div>
+
+      <div class="spec-rows">
+        <div class="spec-row">
+          <h3 class="spec-metric">Busy cafe (1 dB SNR)</h3>
+          <div class="spec-compare">
+            <div class="spec-pair">
+              <span class="spec-pair-label">Original</span>
+              <span class="spec-num-before">5/20</span>
+            </div>
+            <svg class="spec-arrow" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h18M14 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            <div class="spec-pair">
+              <span class="spec-pair-label">Rewrite</span>
+              <span class="spec-num-after">15/20</span>
+            </div>
+          </div>
+          <p class="spec-note">Exact field match under cafe babble, cup clatter, and pink noise.</p>
+        </div>
+
+        <div class="spec-row">
+          <h3 class="spec-metric">Bad phone line (8 kHz)</h3>
+          <div class="spec-compare">
+            <div class="spec-pair">
+              <span class="spec-pair-label">Original</span>
+              <span class="spec-num-before">7/20</span>
+            </div>
+            <svg class="spec-arrow" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h18M14 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            <div class="spec-pair">
+              <span class="spec-pair-label">Rewrite</span>
+              <span class="spec-num-after">15/20</span>
+            </div>
+          </div>
+          <p class="spec-note">8 dB babble through 300 to 3400 Hz bandpass, AMR-NB 4.75 kbps, and dropouts.</p>
+        </div>
+
+        <div class="spec-row">
+          <h3 class="spec-metric">Negation flips</h3>
+          <div class="spec-compare">
+            <div class="spec-pair">
+              <span class="spec-pair-label">Original</span>
+              <span class="spec-num-before">3 flips</span>
+            </div>
+            <svg class="spec-arrow" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h18M14 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            <div class="spec-pair">
+              <span class="spec-pair-label">Rewrite</span>
+              <span class="spec-num-after is-ok">0 flips</span>
+            </div>
+          </div>
+          <p class="spec-note">Zero flipped negations across 40 held-out checks (“unsliced” and “untoasted” fixed).</p>
+        </div>
+
+        <div class="spec-row">
+          <h3 class="spec-metric">0 dB phone wall</h3>
+          <div class="spec-compare">
+            <div class="spec-pair">
+              <span class="spec-pair-label">Original</span>
+              <span class="spec-num-before">0/20</span>
+            </div>
+            <svg class="spec-arrow" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M1 8h18M14 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            <div class="spec-pair">
+              <span class="spec-pair-label">Rewrite</span>
+              <span class="spec-num-after is-wall">0/20</span>
+            </div>
+          </div>
+          <p class="spec-note">Machine transcription only, not human hearing. At 0 dB over 8 kHz, both fail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-white" id="history" aria-labelledby="history-heading">
+    <div class="wrap">
+      <div class="section-header">
+        <h2 class="section-title" id="history-heading">Past runs and per-voice record</h2>
+        <p class="section-sub">Click any past order to load its original and rewritten noisy audio into the player above.</p>
+      </div>
+
+      <div class="records-grid">
+        <div>
+          <h3 class="sub-heading">Past orders</h3>
+          <p class="sub-caption">Scored on fresh noise seeds the agent never probed.</p>
+          <div id="hist"><p class="empty-note">Loading past orders…</p></div>
+        </div>
+        <div>
+          <h3 class="sub-heading">Per-voice record</h3>
+          <p class="sub-caption">Final-check accuracy and flips across public runs.</p>
+          <div id="stats"><p class="empty-note">Loading voice stats…</p></div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
-<script>
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const COND = {cafe:"busy cafe", bad_line:"bad phone line"};
-let examples = [];
 
-function diffLine(d) {
-  const e = esc(d.expected), g = esc(d.got);
-  switch (d.kind) {
-    case "mismatch": return `${esc(d.field)}: wanted <b>${e}</b>, got <b>${g || "nothing"}</b>`;
-    case "negation_flip": return `<span class="flip">FLIP</span> “${e}” came through as “${g}”`;
-    case "negation_omitted": return `negation lost: “${e}”`;
-    case "modifier_missing": return `modifier lost: “${e}”`;
-    case "value_changed": return `“${e}” became “${g}”`;
-    case "item_missing": return `item lost: ${e}`;
-    default: return `added, never ordered: “${g}”`;
-  }
-}
-const diffs = ds => ds && ds.length ? `<ul class="d">${ds.map(d => `<li>${diffLine(d)}</li>`).join("")}</ul>` : "";
-const mark = ok => ok ? `<span class="ok">exact</span>` : `<span class="bad">wrong</span>`;
-const player = a => a ? `<audio controls preload="none" src="/data/${esc(a)}"></audio>` : "";
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-title">Bad Line</p>
+      <p class="footer-text">Running on a Fly Sprite. Deepgram (custom API) and OpenRouter credentials stay outside the Sprite via Sprites Connectors.</p>
+    </div>
+    <div>
+      <p class="footer-title">Links</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/itsolaph/bad-line" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+        <li><a href="https://github.com/itsolaph/bad-line/blob/main/README.md" target="_blank" rel="noopener noreferrer">Benchmark report</a></li>
+        <li><a href="#workbench">Back to workbench</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Scope and fonts</p>
+      <p class="footer-text">Machine transcription only. Self-hosted fonts (SIL OFL 1.1): Archivo and JetBrains Mono.</p>
+    </div>
+  </div>
+</footer>
 
-function probeTable(ps) {
-  return `<div class="tw"><table><tr><th>noise</th><th>result</th><th>what the recognizer heard</th><th>audio</th></tr>` +
-    ps.map(p => `<tr><td>${COND[p.condition] || p.condition}<div class="t">probe ${p.probe + 1}</div></td><td>${mark(p.exact)}</td>
-      <td class="tr">${esc(p.transcript) || "<i>(nothing)</i>"}${diffs(p.diffs)}</td><td>${player(p.audio)}</td></tr>`).join("") + `</table></div>`;
-}
-
-function render(ev) {
-  const t = ev.t != null ? `<span class="t">+${ev.t.toFixed(1)}s</span>` : "";
-  switch (ev.stage) {
-    case "tts_original": return `<div class="ev"><h3>Speaking the original ${t}</h3><div class="t">voice: ${esc(ev.voice)}</div></div>`;
-    case "original_audio": return `<div class="ev"><h3>Original, clean ${t}</h3>${player(ev.audio)}</div>`;
-    case "start": return "";
-    case "original_probe": return `<div class="ev"><h3>Original wording under probe noise ${t} <span class="t">${ev.probes_exact}/${ev.probes.length} exact</span></h3>${probeTable(ev.probes)}</div>`;
-    case "rewrite_rejected": return `<div class="ev"><h3>Try ${ev.attempt}${ev.candidate != null ? " draft " + "ABC"[ev.candidate] : ""}: thrown away before sending ${t}</h3><div class="script">${esc(ev.script)}</div><ul class="d">${ev.guard.map(g => `<li>${esc(g)}</li>`).join("")}</ul></div>`;
-    case "attempt": return `<div class="ev"><h3>Try ${ev.attempt} ${t} <span class="t">${ev.probes_exact}/${ev.probes_total} probes exact · ${ev.duration_s.toFixed(1)}s of speech</span></h3>
-      <div class="script">${esc(ev.script)}</div>${player(ev.audio)}${probeTable(ev.probes)}</div>`;
-    case "done": return `<div class="ev"><h3>${ev.accepted ? "Accepted" : "Retry cap hit, keeping the best try"} ${t}</h3><div class="t">chose try ${ev.chosen ?? "none"} · first verified result at ${ev.first_result_s ?? "?"}s</div></div>`;
-    case "final_check": {
-      const c = ev.check, rows = Object.keys(COND).map(k => {
-        const o = c.original[k], r = c.rewrite[k];
-        return `<tr><td>${COND[k]}</td><td>${o ? mark(o.exact) : ""}<div class="tr">${esc(o?.transcript)}</div>${diffs(o?.diffs)}${player(o?.audio)}</td>
-          <td>${r ? mark(r.exact) : "<i>no rewrite</i>"}<div class="tr">${esc(r?.transcript)}</div>${diffs(r?.diffs)}${player(r?.audio)}</td></tr>`;
-      }).join("");
-      const won = Object.keys(COND).filter(k => c.rewrite[k]?.exact).length, base = Object.keys(COND).filter(k => c.original[k]?.exact).length;
-      return `<div class="ev"><h3>Final check on fresh noise ${t}</h3><div class="verdict">original ${base}/2 · rewrite ${won}/2</div>
-        <div class="tw"><table><tr><th>noise</th><th>original</th><th>rewrite</th></tr>${rows}</table></div></div>`;
-    }
-    case "error": return `<div class="ev"><h3 class="bad">Error</h3><div class="tr">${esc(ev.error)}</div></div>`;
-  }
-  return "";
-}
-
-async function api(path, body) {
-  const r = await fetch(path, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {});
-  const j = await r.json();
-  if (!r.ok) throw new Error(j.error || r.status);
-  return j;
-}
-
-async function loadSide() {
-  const [h, s] = await Promise.all([api("/api/history"), api("/api/stats")]);
-  $("#hist").innerHTML = h.length ? `<div class="tw"><table><tr><th>order</th><th>voice</th><th>original</th><th>rewrite</th></tr>` + h.map(x => {
-    const n = w => Object.values(x.check[w] || {}).filter(v => v.exact).length;
-    return `<tr><td>${esc(x.text)}<div class="t">${new Date(x.ts * 1000).toISOString().slice(0,16).replace("T"," ")} UTC · ${x.attempts} tries</div></td><td>${esc(x.voice)}</td><td>${n("original")}/2</td><td>${n("rewrite")}/2</td></tr>`;
-  }).join("") + `</table></div>` : `<p class="empty">No orders yet.</p>`;
-  const v = Object.entries(s.voices);
-  $("#stats").innerHTML = v.length ? `<div class="tw"><table><tr><th>voice</th><th>runs</th><th>original exact</th><th>rewrite exact</th><th>flips (orig → rew)</th><th>original loses most</th></tr>` + v.map(([k, x]) => {
-    const top = Object.entries(x.original_failed_fields).sort((a, b) => b[1] - a[1]).slice(0, 2).map(e => `${e[0]} ×${e[1]}`).join(", ");
-    return `<tr><td>${esc(k)}</td><td>${x.runs}</td><td>${x.original_exact}/${x.checks}</td><td>${x.rewrite_exact}/${x.checks}</td><td>${x.original_flips} → ${x.rewrite_flips}</td><td>${esc(top) || "–"}</td></tr>`;
-  }).join("") + `</table></div>` : `<p class="empty">Builds up as orders run.</p>`;
-}
-
-async function init() {
-  examples = await api("/api/examples");
-  $("#ex").innerHTML += examples.map((e, i) => `<option value="${i}">${esc(e.id)} · ${esc(e.text.slice(0, 48))}…</option>`).join("");
-  $("#ex").onchange = () => {
-    const e = examples[$("#ex").value]; if (!e) return;
-    $("#text").value = e.text; $("#voice").value = e.voice; $("#locked").value = JSON.stringify(e.locked, null, 2);
-  };
-  $("#parse").onclick = async () => {
-    $("#parse").disabled = true;
-    try { const j = await api("/api/parse", {text: $("#text").value}); $("#locked").value = JSON.stringify(j.locked, null, 2); }
-    catch (e) { alert(e.message); } finally { $("#parse").disabled = false; }
-  };
-  $("#run").onclick = async () => {
-    let locked; try { locked = JSON.parse($("#locked").value); } catch { return alert("Locked fields aren't valid JSON. Hit 'Lock fields' first."); }
-    $("#run").disabled = true; $("#log").innerHTML = "";
-    try {
-      const {job} = await api("/api/run", {text: $("#text").value, voice: $("#voice").value, locked});
-      let next = 0, done = false;
-      while (!done) {
-        await new Promise(r => setTimeout(r, 700));
-        const j = await api(`/api/job/${job}?since=${next}`);
-        next = j.next; done = j.done;
-        for (const ev of j.events) $("#log").insertAdjacentHTML("beforeend", render(ev));
-      }
-      loadSide();
-    } catch (e) { $("#log").insertAdjacentHTML("beforeend", `<div class="ev"><h3 class="bad">${esc(e.message)}</h3></div>`); }
-    finally { $("#run").disabled = false; }
-  };
-  loadSide();
-}
-init();
-</script>
+<script src="/static/app.js"></script>
 </body>
 </html>

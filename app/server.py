@@ -185,11 +185,14 @@ class H(http.server.BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
-        for k, v in (extra or {}).items():
+        extra_headers = extra or {}
+        if not any(k.lower() == "cache-control" for k in extra_headers):
+            self.send_header("Cache-Control", "no-store")
+        for k, v in extra_headers.items():
             self.send_header(k, v)
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
 
     def _json(self):
         n = int(self.headers.get("Content-Length") or 0)
@@ -197,11 +200,29 @@ class H(http.server.BaseHTTPRequestHandler):
             raise ValueError("body too large")
         return json.loads(self.rfile.read(n) or b"{}")
 
+    def do_HEAD(self):
+        self.do_GET()
+
     def do_GET(self):
         p = self.path.split("?")[0]
         q = dict(x.split("=", 1) for x in self.path.split("?", 1)[1].split("&") if "=" in x) if "?" in self.path else {}
         if p in ("/", "/index.html"):
             return self._send(200, open(os.path.join(STATIC, "index.html"), "rb").read(), "text/html; charset=utf-8")
+        if p.startswith("/static/"):
+            rel = p[len("/static/"):]
+            mime_map = {
+                "styles.css": "text/css; charset=utf-8",
+                "app.js": "application/javascript; charset=utf-8",
+                "hero.webp": "image/webp",
+            }
+            ctype = mime_map.get(rel)
+            if not ctype and re.fullmatch(r"fonts/[A-Za-z0-9_.\-]+\.woff2", rel):
+                ctype = "font/woff2"
+            if ctype:
+                fpath = os.path.join(STATIC, rel)
+                if os.path.isfile(fpath):
+                    return self._send(200, open(fpath, "rb").read(), ctype, {"Cache-Control": "max-age=86400"})
+            return self._send(404, {"error": "not found"})
         if p == "/api/examples":
             return self._send(200, [dict(id=o["id"], voice=o["voice"], text=o["spoken_text"], locked=o["locked"])
                                     for o in B.load_orders()])
@@ -226,7 +247,29 @@ class H(http.server.BaseHTTPRequestHandler):
         if m:
             f = os.path.join(B.DATA, "audio", m.group(1))
             if os.path.exists(f):
-                return self._send(200, open(f, "rb").read(), "audio/wav", {"Cache-Control": "max-age=86400"})
+                raw = open(f, "rb").read()
+                total = len(raw)
+                rng = self.headers.get("Range")
+                if rng:
+                    rm = re.fullmatch(r"bytes=(\d*)-(\d*)", rng.strip())
+                    if rm:
+                        s_str, e_str = rm.groups()
+                        start = int(s_str) if s_str else max(0, total - int(e_str or 0))
+                        end = int(e_str) if e_str else total - 1
+                        end = min(end, total - 1)
+                        if 0 <= start <= end < total:
+                            return self._send(
+                                206,
+                                raw[start:end + 1],
+                                "audio/wav",
+                                {
+                                    "Accept-Ranges": "bytes",
+                                    "Content-Range": "bytes %d-%d/%d" % (start, end, total),
+                                    "Cache-Control": "max-age=86400",
+                                },
+                            )
+                        return self._send(416, b"", "audio/wav", {"Content-Range": "bytes */%d" % total})
+                return self._send(200, raw, "audio/wav", {"Accept-Ranges": "bytes", "Cache-Control": "max-age=86400"})
         return self._send(404, {"error": "not found"})
 
     def do_POST(self):
