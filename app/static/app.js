@@ -124,7 +124,7 @@
       case "mismatch":
         return `${esc(d.field)}: wanted <strong>${e}</strong>, got <strong>${g || "nothing"}</strong>`;
       case "negation_flip":
-        return `<span class="flip-tag">FLIP</span> “${e}” came through as “${g}”`;
+        return `<span class="flip-tag">Flipped:</span> “${e}” came through as “${g}”`;
       case "negation_omitted":
         return `Negation lost: “${e}”`;
       case "modifier_missing":

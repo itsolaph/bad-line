@@ -66,14 +66,14 @@
   --hairline: rgba(15, 19, 24, 0.09);
   --hairline-strong: rgba(15, 19, 24, 0.16);
 
-  --ok: #126b3f;
-  --ok-bg: #e4f4eb;
-  --bad: #b42323;
-  --bad-bg: #fae9e9;
+  --surface-win: #f7f9fb;
+  --surface-fail: #f1f3f5;
+  --signal-err: #9e2a2b;
+  --signal-err-soft: rgba(158, 42, 43, 0.1);
   --accent: #0f1318;
   --accent-hover: #252e38;
-  --focus-ring: #2558d9;
-  --link: #1c4ed8;
+  --focus-ring: #0f1318;
+  --link: #0f1318;
 
   --shadow-nav: 0 10px 30px rgba(10, 14, 20, 0.14);
   --shadow-dock: 0 18px 48px rgba(10, 14, 20, 0.24);
@@ -494,25 +494,20 @@ textarea {
 
 .tok-ok,
 .tok-bad {
-  display: inline-block;
-  border-radius: var(--r-pill);
-  padding-top: 1px;
-  padding-right: 10px;
-  padding-bottom: 1px;
-  padding-left: 10px;
   font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .tok-ok {
-  background-color: var(--ok-bg);
-  color: var(--ok);
+  color: var(--ink);
 }
 
 .tok-bad {
-  background-color: var(--bad-bg);
-  color: var(--bad);
+  color: var(--signal-err);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
 }
 
 .dock-audio {
@@ -548,24 +543,24 @@ textarea {
 }
 
 .dock-play-bad {
-  background-color: var(--bad-bg);
-  color: var(--bad);
+  background-color: var(--surface-soft);
+  color: var(--ink);
 }
 
 .dock-play-bad:hover,
 .dock-play-bad[aria-pressed="true"] {
-  background-color: var(--bad);
+  background-color: var(--ink);
   color: var(--ink-inverse);
 }
 
 .dock-play-ok {
-  background-color: var(--ok-bg);
-  color: var(--ok);
+  background-color: var(--ink);
+  color: var(--ink-inverse);
 }
 
 .dock-play-ok:hover,
 .dock-play-ok[aria-pressed="true"] {
-  background-color: var(--ok);
+  background-color: var(--accent-hover);
   color: var(--ink-inverse);
 }
 
@@ -834,8 +829,9 @@ select {
 }
 
 .chip-neg {
-  background-color: var(--bad-bg);
-  color: var(--bad);
+  background-color: transparent;
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink);
 }
 
 .stale-bar {
@@ -913,8 +909,8 @@ details.disclosure > summary:hover {
   padding-bottom: 12px;
   padding-left: 16px;
   border-radius: var(--r-field);
-  background-color: var(--bad-bg);
-  color: var(--bad);
+  background-color: var(--signal-err-soft);
+  color: var(--signal-err);
   font-size: 14px;
   font-weight: 600;
 }
@@ -965,13 +961,13 @@ details.disclosure > summary:hover {
 }
 
 .prog-step[data-state="done"] {
-  background-color: var(--ok-bg);
-  color: var(--ok);
+  background-color: var(--surface-soft);
+  color: var(--ink);
 }
 
 .prog-step[data-state="error"] {
-  background-color: var(--bad-bg);
-  color: var(--bad);
+  background-color: var(--signal-err-soft);
+  color: var(--signal-err);
 }
 
 .progress-compact {
@@ -983,8 +979,8 @@ details.disclosure > summary:hover {
   padding-right: 12px;
   padding-bottom: 4px;
   padding-left: 12px;
-  background-color: var(--ok-bg);
-  color: var(--ok);
+  background-color: var(--surface-soft);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 600;
 }
@@ -1059,21 +1055,22 @@ details.disclosure > summary:hover {
 .compare-col {
   min-width: 0;
   border-radius: var(--r-card);
-  padding-top: 18px;
-  padding-right: 18px;
-  padding-bottom: 18px;
-  padding-left: 18px;
-  background-color: var(--canvas);
+  padding-top: 20px;
+  padding-right: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  background-color: var(--surface-fail);
   display: flex;
   flex-direction: column;
 }
 
 .compare-col.is-ok {
-  background-color: var(--ok-bg);
+  background-color: var(--surface-win);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
 }
 
 .compare-col.is-bad {
-  background-color: var(--bad-bg);
+  background-color: var(--surface-fail);
 }
 
 .col-top {
@@ -1081,7 +1078,7 @@ details.disclosure > summary:hover {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .col-who {
@@ -1093,28 +1090,21 @@ details.disclosure > summary:hover {
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  border-radius: var(--r-pill);
-  font-size: 12.5px;
+  gap: 5px;
+  font-size: 13px;
   font-weight: 600;
-  padding-top: 3px;
-  padding-right: 10px;
-  padding-bottom: 3px;
-  padding-left: 10px;
 }
 
 .status-ok {
-  background-color: var(--ok);
-  color: var(--ink-inverse);
+  color: var(--ink);
 }
 
 .status-bad {
-  background-color: var(--bad);
-  color: var(--ink-inverse);
+  color: var(--signal-err);
 }
 
 .transcript {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.55;
@@ -1123,17 +1113,18 @@ details.disclosure > summary:hover {
 }
 
 .exact-caption {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   font-size: 12.5px;
   font-weight: 500;
-  color: var(--ok);
+  color: var(--ink-muted);
 }
 
 .diff-list {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   padding-left: 18px;
   font-size: 13px;
-  color: var(--bad);
+  line-height: 1.5;
+  color: var(--signal-err);
 }
 
 .diff-list li {
@@ -1141,16 +1132,8 @@ details.disclosure > summary:hover {
 }
 
 .flip-tag {
-  display: inline-block;
-  border-radius: var(--r-pill);
-  background-color: var(--bad);
-  color: var(--ink-inverse);
-  font-size: 11.5px;
   font-weight: 700;
-  padding-top: 1px;
-  padding-right: 8px;
-  padding-bottom: 1px;
-  padding-left: 8px;
+  color: var(--signal-err);
   margin-right: 4px;
 }
 
@@ -1187,25 +1170,25 @@ details.disclosure > summary:hover {
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
 .audio-play-btn:active {
   transform: scale(0.97);
 }
 
-.compare-col.is-ok .audio-play-btn {
-  background-color: var(--ok);
-  color: var(--ink-inverse);
+.compare-col.is-bad .audio-play-btn {
+  background-color: var(--surface-soft);
+  color: var(--ink);
 }
 
-.compare-col.is-bad .audio-play-btn {
-  background-color: var(--bad);
+.compare-col.is-bad .audio-play-btn:hover {
+  background-color: var(--ink);
   color: var(--ink-inverse);
 }
 
 .audio-play-btn:hover {
-  background-color: var(--ink);
+  background-color: var(--accent-hover);
   color: var(--ink-inverse);
 }
 
@@ -1221,7 +1204,7 @@ details.disclosure > summary:hover {
 
 .audio-rail {
   width: 100%;
-  height: 5px;
+  height: 4px;
   border-radius: var(--r-pill);
   background-color: var(--surface-soft);
   position: relative;
@@ -1237,12 +1220,8 @@ details.disclosure > summary:hover {
   transform: scaleX(0);
 }
 
-.compare-col.is-ok .audio-fill {
-  background-color: var(--ok);
-}
-
 .compare-col.is-bad .audio-fill {
-  background-color: var(--bad);
+  background-color: var(--signal-err);
 }
 
 .audio-time {
@@ -1317,7 +1296,7 @@ details.disclosure > summary:hover {
 }
 
 .is-error-head {
-  color: var(--bad);
+  color: var(--signal-err);
 }
 
 .ev-time {
@@ -1396,7 +1375,7 @@ details.disclosure > summary:hover {
 }
 
 .metric-after.is-ok {
-  color: var(--ok);
+  color: var(--ink);
 }
 
 .metric-arrow {
@@ -1570,15 +1549,15 @@ details.disclosure > summary:hover {
 }
 
 .score-rew {
-  color: var(--ok);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .score-action {
   font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--link);
+  color: var(--ink-muted);
 }
 
 .table-wrap {
