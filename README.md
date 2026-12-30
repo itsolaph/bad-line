@@ -5,6 +5,7 @@ You type a coffee order. An agent running on a [Fly Sprite](https://sprites.dev)
 All of this is about **machine transcription**. Nothing here says a human barista would hear the rewrite better. We never tested that.
 
 - Live app: https://badline-b6vmo.sprites.app
+- Demo post (video): https://x.com/olaph_lol/status/2138105150887936403
 
 ## What happens when you hit Run
 
